@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff01e8bcb5df1c49b939d6dc527fc51, type: 3}
+  m_Name: Route_Test3Stations
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.RouteConfig
+  lineName: "\u0422\u0435\u0441\u0442: 3 \u0441\u0442\u0430\u043D\u0446\u0438\u0438"
+  legs:
+  - segment: {fileID: 11400000, guid: 51d442659b32b434aafe4348b3985667, type: 2}
+    destination: {fileID: 11400000, guid: 30fbde1aa8659304aa15d906642737e5, type: 2}
+  - segment: {fileID: 11400000, guid: c72b86ee575f5014ebb78b9be97f6036, type: 2}
+    destination: {fileID: 11400000, guid: 5269a5446a328d843b2494899cf7bca4, type: 2}
+  - segment: {fileID: 11400000, guid: 35ba1a043ce95f14fb354f6ffb4c5c3e, type: 2}
+    destination: {fileID: 11400000, guid: 5bc6e280f5416e54299ea7e7dd8e32e1, type: 2}

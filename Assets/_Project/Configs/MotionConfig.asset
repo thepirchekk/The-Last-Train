@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecaea443cdf579f46b2318132af0526c, type: 3}
+  m_Name: MotionConfig
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.MotionConfig
+  maxPitch: 8
+  maxRoll: 6
+  maxAngularSpeed: 20
+  pitchPerAcceleration: 3
+  rollPerLateralAcceleration: 4
+  smoothingTime: 0.25
+  returnToNeutralSpeed: 10
+  crawlerLandingImpulse: 0.6
+  roofTremor: 0.1
+  bruteImpactImpulse: 1
+  emergencyBrakeImpulse: 0.5
+  impulseDecayTime: 0.35

@@ -1,0 +1,24 @@
+{
+    "name": "LastTrain.Tests.PlayMode",
+    "rootNamespace": "LastTrain.Tests",
+    "references": [
+        "LastTrain.Runtime",
+        "Unity.Splines",
+        "Unity.Mathematics",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

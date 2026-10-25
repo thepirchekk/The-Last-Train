@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f806af3bce7d7e47a033cbd45be1b3f, type: 3}
+  m_Name: ToolsConfig
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.ToolsConfig
+  shockCharges: 3
+  shockRechargeTime: 15
+  shockCooldown: 3
+  shockTractionCut: 1.5
+  hornAirCapacity: 100
+  hornAirDrainPerSecond: 20
+  hornAirRegenPerSecond: 4
+  hornRange: 60
+  hornStunHoldNear: 0.8
+  hornStunHoldFar: 1.5
+  bruteStunDuration: 6
+  crawlerAttractChance: 0.25
+  stationRefillsTools: 1

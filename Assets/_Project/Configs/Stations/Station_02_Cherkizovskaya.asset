@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4d20e75efdc56d4db973db1137b78c8, type: 3}
+  m_Name: Station_02_Cherkizovskaya
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.StationConfig
+  displayName: "\u0427\u0435\u0440\u043A\u0438\u0437\u043E\u0432\u0441\u043A\u0430\u044F"
+  order: 2
+  isFinal: 0
+  moduleVariant: 1
+  accentColor: {r: 0.75, g: 0.8, b: 0.85, a: 1}
+  platformSide: 1
+  platformLength: 100
+  overrunAllowance: 15
+  stopTolerance: 2.5
+  passengerCount: 4
+  boardingTime: 8
+  lateBoardingMultiplier: 1.5
+  restoresTools: 1

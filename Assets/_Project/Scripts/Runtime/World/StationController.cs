@@ -1,0 +1,79 @@
+using LastTrain.Config;
+using LastTrain.Train;
+using UnityEngine;
+
+namespace LastTrain.World
+{
+    public enum StopQuality
+    {
+        /// <summary>Голова поезда дальше допуска до знака «СТОП» — двери закрыты, нужен подъезд малым ходом.</summary>
+        Short,
+        /// <summary>В допуске — обычная посадка.</summary>
+        Precise,
+        /// <summary>Проскочил знак, но в пределах платформы — посадка медленнее.</summary>
+        Overrun,
+        /// <summary>Вне зоны станции.</summary>
+        OutOfZone
+    }
+
+    /// <summary>
+    /// Станция на пути: точка остановки головы поезда (знак «СТОП»), допуск и параметры из StationConfig.
+    /// Геометрия станции (платформа, колонны, табло) — дочерние объекты.
+    /// </summary>
+    public sealed class StationController : MonoBehaviour
+    {
+        [SerializeField] StationConfig config;
+        [Tooltip("Расстояние по пути до знака «СТОП» (голова поезда)")]
+        [SerializeField] float stopDistance;
+        [Tooltip("Зона перед знаком, в которой короткая остановка считается подъездом к станции, м")]
+        [SerializeField, Min(5f)] float approachZone = 120f;
+        [SerializeField] TextMesh[] nameSigns;
+
+        public StationConfig Config => config;
+        public float StopDistance => stopDistance;
+        public float Tolerance => config != null ? config.stopTolerance : 2.5f;
+        public float OverrunAllowance => config != null ? config.overrunAllowance : 15f;
+        public DoorSide PlatformSide => config != null ? config.platformSide : DoorSide.Right;
+        public bool IsFinal => config != null && config.isFinal;
+        public string DisplayName => config != null ? config.displayName : name;
+
+        /// <summary>Крайняя точка, дальше которой голова поезда проехать не должна.</summary>
+        public float StopLimit => stopDistance + OverrunAllowance;
+
+        public void Configure(StationConfig stationConfig, float distance)
+        {
+            config = stationConfig;
+            stopDistance = distance;
+        }
+
+        /// <summary>Положение головы поезда относительно знака: минус — не доехал, плюс — проскочил.</summary>
+        public float Offset(float headDistance) => headDistance - stopDistance;
+
+        public StopQuality Evaluate(float headDistance)
+        {
+            var offset = Offset(headDistance);
+            if (offset < -approachZone || offset > OverrunAllowance + 0.01f)
+                return StopQuality.OutOfZone;
+            if (offset < -Tolerance)
+                return StopQuality.Short;
+            return offset <= Tolerance ? StopQuality.Precise : StopQuality.Overrun;
+        }
+
+        void Awake()
+        {
+            if (config == null || nameSigns == null)
+                return;
+            foreach (var sign in nameSigns)
+            {
+                if (sign != null)
+                    sign.text = config.displayName;
+            }
+        }
+
+        void OnDrawGizmos()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireCube(transform.position + Vector3.up, new Vector3(0.3f, 2f, 0.3f));
+        }
+    }
+}

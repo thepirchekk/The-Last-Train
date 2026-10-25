@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bootstrap.unity
+    guid: 798702759ce5a53438e7614da9b960c2
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: 4406a58b684d8e045831d0c8d021bf87
+  - enabled: 1
+    path: Assets/_Project/Scenes/Metro.unity
+    guid: fb9b6b9f8d5fd524083b62c43fbbd2ec
+  - enabled: 0
+    path: Assets/_Project/Scenes/Tests/Phase2_CockpitTest.unity
+    guid: 8a0bbfb719372ee43a33113a88320c21
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 47c4e78f8a6846847af865f1e89ff983, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 76311ad14441137408f9592d9f4daaa9, type: 2}
+  m_UseUCBPForAssetBundles: 0

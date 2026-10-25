@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff01e8bcb5df1c49b939d6dc527fc51, type: 3}
+  m_Name: Route_Sokolnicheskaya
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.RouteConfig
+  lineName: "\u0421\u043E\u043A\u043E\u043B\u044C\u043D\u0438\u0447\u0435\u0441\u043A\u0430\u044F
+    \u043B\u0438\u043D\u0438\u044F"
+  legs:
+  - segment: {fileID: 11400000, guid: 51d442659b32b434aafe4348b3985667, type: 2}
+    destination: {fileID: 11400000, guid: 30fbde1aa8659304aa15d906642737e5, type: 2}
+  - segment: {fileID: 11400000, guid: 82925d7a23d94484aad07c0a4643a564, type: 2}
+    destination: {fileID: 11400000, guid: d809dde4f7d862c41a4efb5e73ae47c7, type: 2}
+  - segment: {fileID: 11400000, guid: 7683923c515a2fd42b45a4aeac62575a, type: 2}
+    destination: {fileID: 11400000, guid: 2e8d19fcf1d4c36408a23cfc4436798b, type: 2}
+  - segment: {fileID: 11400000, guid: a9ae01886e4ab0a4ca711dc36b076de4, type: 2}
+    destination: {fileID: 11400000, guid: a3985134c43d9724a8a7bfe32fbddf47, type: 2}
+  - segment: {fileID: 11400000, guid: 5a988d97b12dba241a626de06aa1dead, type: 2}
+    destination: {fileID: 11400000, guid: 1e0d080cd9df0fb4b8bb63116c14ec4a, type: 2}
+  - segment: {fileID: 11400000, guid: ee6c942b610a1f74798dc565cbc2b597, type: 2}
+    destination: {fileID: 11400000, guid: 47bcd1ba8af1e0c4c800bf93dea8ae79, type: 2}
+  - segment: {fileID: 11400000, guid: c72b86ee575f5014ebb78b9be97f6036, type: 2}
+    destination: {fileID: 11400000, guid: 5269a5446a328d843b2494899cf7bca4, type: 2}
+  - segment: {fileID: 11400000, guid: 4333cbf6c80e0f44a8201dd59e94d960, type: 2}
+    destination: {fileID: 11400000, guid: 618c7d75f2fbcc4489e065e28a96a688, type: 2}
+  - segment: {fileID: 11400000, guid: d2cb6beeb7d2e5c4cbcb5f86209ae78d, type: 2}
+    destination: {fileID: 11400000, guid: b99ed5e275c7a3441b4e5641033190a6, type: 2}
+  - segment: {fileID: 11400000, guid: 2398ffca964d3054db0314fbc7774a0a, type: 2}
+    destination: {fileID: 11400000, guid: fc9d9f37f1f2a3e48acd3b7a39842f0c, type: 2}
+  - segment: {fileID: 11400000, guid: bfb4118142268364fa669cfff246774d, type: 2}
+    destination: {fileID: 11400000, guid: 9eacecf903c0c9d43b89bdb7a12c2459, type: 2}
+  - segment: {fileID: 11400000, guid: 9bc31fcafd98acd48b381dcb19b095a9, type: 2}
+    destination: {fileID: 11400000, guid: 2a6de8dfc1a2bc94486575f6eb1d64c3, type: 2}
+  - segment: {fileID: 11400000, guid: 35ba1a043ce95f14fb354f6ffb4c5c3e, type: 2}
+    destination: {fileID: 11400000, guid: 5bc6e280f5416e54299ea7e7dd8e32e1, type: 2}

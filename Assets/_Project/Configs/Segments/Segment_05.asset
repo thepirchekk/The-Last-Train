@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca59db0a11cb7f74eb65357c4ed101ad, type: 3}
+  m_Name: Segment_05
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.SegmentConfig
+  index: 5
+  stage: 2
+  plannedLength: 700
+  isQuiet: 0
+  crawlerCount: 4
+  bruteCount: 1
+  maxActive: 3
+  spawnIntervalMin: 8
+  spawnIntervalMax: 14
+  aggressionMultiplier: 1.15
+  tunnelLightLevel: 0.25
+  flickeringLights: 0
+  scareEventIntervalMin: 10
+  scareEventIntervalMax: 20
