@@ -38,6 +38,16 @@ namespace LastTrain.Cockpit
             mode = value;
         }
 
+        /// <summary>Обесточить: лампа сразу гаснет полностью и больше не обновляется (поезд разрушен).</summary>
+        public void PowerOff()
+        {
+            mode = LampMode.Off;
+            _errorUntil = 0f;
+            _block ??= new MaterialPropertyBlock();
+            Apply(0f);
+            enabled = false;
+        }
+
         /// <summary>Частое мигание поверх текущего режима — реакция на ошибочное нажатие.</summary>
         public void FlashError(float duration)
         {

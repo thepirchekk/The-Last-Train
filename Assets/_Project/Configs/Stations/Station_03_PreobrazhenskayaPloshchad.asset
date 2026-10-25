@@ -26,3 +26,5 @@ MonoBehaviour:
   boardingTime: 9
   lateBoardingMultiplier: 1.5
   restoresTools: 1
+  arrivalAnnouncement: {fileID: 8300000, guid: f960b301d2a050e4e95a29e4ffe5981a, type: 3}
+  departureAnnouncement: {fileID: 8300000, guid: f9b0fc82c8db6ee448c746c12c6d19aa, type: 3}

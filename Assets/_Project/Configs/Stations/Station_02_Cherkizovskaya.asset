@@ -17,7 +17,7 @@ MonoBehaviour:
   isFinal: 0
   moduleVariant: 1
   accentColor: {r: 0.75, g: 0.8, b: 0.85, a: 1}
-  platformSide: 1
+  platformSide: 0
   platformLength: 100
   overrunAllowance: 15
   stopTolerance: 2.5
@@ -25,3 +25,5 @@ MonoBehaviour:
   boardingTime: 8
   lateBoardingMultiplier: 1.5
   restoresTools: 1
+  arrivalAnnouncement: {fileID: 8300000, guid: d6fdf51088c6783418cdbd729fc32d4f, type: 3}
+  departureAnnouncement: {fileID: 8300000, guid: d62f91eb89c59424ab73e0494672fe11, type: 3}

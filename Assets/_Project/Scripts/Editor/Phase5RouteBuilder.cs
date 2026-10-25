@@ -29,8 +29,8 @@ namespace LastTrain.EditorTools
         // Боковые смещения станций и изгибы перегонов: S-образные кривые, без резких поворотов.
         static readonly float[] StationOffsets = { 0f, 8f, -6f, 4f, -8f, 6f, 0f, -4f, 8f, -6f, 4f, 0f, -5f };
         static readonly float[] Bends = { 6f, -12f, 10f, -10f, 12f, -8f, 10f, -12f, 8f, -10f, 12f, -10f, 8f };
-        // Островные платформы слева по ходу, две станции с боковой платформой справа — для обеих групп кнопок дверей.
-        static readonly HashSet<int> RightPlatformStations = new() { 2, 5 };
+        // На Сокольнической линии по ходу поезда платформы всех станций слева.
+        static readonly HashSet<int> RightPlatformStations = new();
 
         public static void Build()
         {
@@ -43,6 +43,8 @@ namespace LastTrain.EditorTools
             ApplyPlatformSides(route);
 
             var scene = EditorSceneManager.OpenScene(ProjectPaths.Scene(SceneNames.Metro));
+            // Открытие сцены выгружает ассеты без ссылок: маршрут загружаем заново, иначе в RouteManager попадёт пустая ссылка.
+            route = AssetDatabase.LoadAssetAtPath<RouteConfig>(RoutePath);
             var train = GameObject.Find("Train").GetComponent<TrainController>();
             var routeGo = GameObject.Find("Route Spline");
             var track = routeGo.GetComponent<SplineTrack>();

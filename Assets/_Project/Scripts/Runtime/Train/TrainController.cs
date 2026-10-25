@@ -39,6 +39,9 @@ namespace LastTrain.Train
         /// <summary>Ограничение скорости, м/с (подъезд малым ходом). PositiveInfinity — без ограничения.</summary>
         public float SpeedLimit { get; set; } = float.PositiveInfinity;
 
+        /// <summary>Принудительное экстренное торможение (поезд разрушен).</summary>
+        public bool ForceBrake { get; set; }
+
         /// <summary>Точка пути, которую поезд не должен проехать (станция). PositiveInfinity — только конец пути.</summary>
         public float StopLimitDistance { get; set; } = float.PositiveInfinity;
 
@@ -83,7 +86,7 @@ namespace LastTrain.Train
                 notch = Notch,
                 tractionAllowed = TractionAllowed,
                 deadmanBrake = DeadmanBraking,
-                protectionBrake = ProtectionBraking,
+                protectionBrake = ProtectionBraking || ForceBrake,
                 speedLimit = float.IsPositiveInfinity(SpeedLimit) ? null : SpeedLimit
             };
             _dynamics.Step(dt, command);
@@ -108,6 +111,12 @@ namespace LastTrain.Train
         {
             var pose = track.EvaluatePose(Distance);
             transform.SetPositionAndRotation(pose.position, pose.rotation);
+        }
+
+        /// <summary>Удар (таран Громилы): поезд резко теряет долю скорости.</summary>
+        public void ApplyImpact(float speedLossFraction)
+        {
+            _dynamics.Reset(Speed * (1f - Mathf.Clamp01(speedLossFraction)));
         }
 
         /// <summary>Поставить поезд в точку пути (новая поездка, станции).</summary>

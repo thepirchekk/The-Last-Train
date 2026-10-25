@@ -34,6 +34,17 @@ namespace LastTrain.Config
         [Min(0f)] public float breachDamage = 15f;
         [Min(0f)] public float landingDamage = 2f;
         [Min(0f)] public float roofCrawlSpeed = 1.2f;
+        [Tooltip("Множитель урона в секунду после пробития")]
+        [Min(0f)] public float breachedDamageMultiplier = 1.5f;
+        [Tooltip("С какой дистанции до поезда Ползун начинает бег вдоль вагона, м")]
+        [Min(5f)] public float stalkTriggerDistance = 35f;
+        [Min(0.1f)] public float leapDuration = 0.55f;
+        [Tooltip("Доля ожидающих пассажиров, теряемая, если двери закрыли с Ползуном на крыше")]
+        [Range(0f, 1f)] public float passengerLossFraction = 0.5f;
+
+        [Header("Общее")]
+        [Tooltip("Если поезд ушёл дальше этой дистанции от монстра, тот исчезает без гибели, м")]
+        [Min(10f)] public float despawnBehindDistance = 60f;
 
         [Header("Громила: пути")]
         [Min(0f)] public float ramDamage = 35f;

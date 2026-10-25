@@ -37,5 +37,11 @@ namespace LastTrain.Config
 
         [Header("Пополнение")]
         public bool restoresTools = true;
+
+        [Header("Информатор")]
+        [Tooltip("«Станция …» — на подъезде к этой станции")]
+        public AudioClip arrivalAnnouncement;
+        [Tooltip("«Осторожно, двери закрываются. Следующая станция …» — перед отправлением с этой станции")]
+        public AudioClip departureAnnouncement;
     }
 }

@@ -28,6 +28,9 @@ namespace LastTrain.World
         [Tooltip("Зона перед знаком, в которой короткая остановка считается подъездом к станции, м")]
         [SerializeField, Min(5f)] float approachZone = 120f;
         [SerializeField] TextMesh[] nameSigns;
+        [Tooltip("Расстояние от оси пути до края платформы и ширина платформы, м")]
+        [SerializeField, Min(0.5f)] float platformEdge = 1.45f;
+        [SerializeField, Min(1f)] float platformWidth = 5f;
 
         public StationConfig Config => config;
         public float StopDistance => stopDistance;
@@ -44,6 +47,18 @@ namespace LastTrain.World
         {
             config = stationConfig;
             stopDistance = distance;
+        }
+
+        public float PlatformWidth => platformWidth;
+
+        /// <summary>
+        /// Точка на платформе: along — вдоль пути от знака «СТОП» (минус — назад, к хвосту поезда),
+        /// fromEdge — от края платформы вглубь. Корень станции стоит на пути в точке знака.
+        /// </summary>
+        public Vector3 PlatformPoint(float along, float fromEdge)
+        {
+            var side = PlatformSide == DoorSide.Right ? 1f : -1f;
+            return transform.TransformPoint(new Vector3(side * (platformEdge + fromEdge), 0f, along));
         }
 
         /// <summary>Положение головы поезда относительно знака: минус — не доехал, плюс — проскочил.</summary>

@@ -32,6 +32,9 @@ namespace LastTrain.DebugTools
                 if (cam == null)
                     return;
                 var ray = cam.ScreenPointToRay(mouse.position.ReadValue());
+                // Поезд двигается в Update, а коллайдеры кабины догоняют его только на шаге физики:
+                // на ходу луч бил бы в место, где кнопка была кадр назад.
+                Physics.SyncTransforms();
                 if (Physics.Raycast(ray, out var hit, maxDistance, layers, QueryTriggerInteraction.Collide))
                 {
                     _held = hit.collider.GetComponentInParent<CockpitButton>();

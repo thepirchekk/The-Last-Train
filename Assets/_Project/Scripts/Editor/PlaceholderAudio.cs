@@ -23,6 +23,21 @@ namespace LastTrain.EditorTools
         public const string EmergencyBrake = ProjectPaths.Audio + "/Placeholder/sfx_emergency_brake.wav";
         public const string DoorOpen = ProjectPaths.Audio + "/Placeholder/sfx_doors_open.wav";
         public const string DoorClose = ProjectPaths.Audio + "/Placeholder/sfx_doors_close.wav";
+        public const string ShockZap = ProjectPaths.Audio + "/Placeholder/sfx_shock_zap.wav";
+        public const string HornLoop = ProjectPaths.Audio + "/Placeholder/sfx_horn_loop.wav";
+        public const string HornEmpty = ProjectPaths.Audio + "/Placeholder/sfx_horn_empty.wav";
+        public const string PowerDown = ProjectPaths.Audio + "/Placeholder/sfx_power_down.wav";
+        public const string CrawlerRustle = ProjectPaths.Audio + "/Placeholder/sfx_crawler_rustle_loop.wav";
+        public const string CrawlerSteps = ProjectPaths.Audio + "/Placeholder/sfx_crawler_steps_loop.wav";
+        public const string CrawlerLand = ProjectPaths.Audio + "/Placeholder/sfx_crawler_land.wav";
+        public const string CrawlerShriek = ProjectPaths.Audio + "/Placeholder/sfx_crawler_shriek.wav";
+        public const string RoofBreach = ProjectPaths.Audio + "/Placeholder/sfx_roof_breach.wav";
+        public const string BruteRoar = ProjectPaths.Audio + "/Placeholder/sfx_brute_roar.wav";
+        public const string BruteStunned = ProjectPaths.Audio + "/Placeholder/sfx_brute_stunned.wav";
+        public const string BruteImpact = ProjectPaths.Audio + "/Placeholder/sfx_brute_impact.wav";
+        public const string TunnelKnock = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_knock.wav";
+        public const string TunnelGrowl = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_growl.wav";
+        public const string TunnelScrape = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_scrape.wav";
 
         public static void CreateAll()
         {
@@ -61,6 +76,91 @@ namespace LastTrain.EditorTools
                 var slam = t > 2.2f ? 0.5f * Mathf.Sin(2f * Mathf.PI * 80f * t) * Decay(t - 2.2f, 0.04f) : 0f;
                 return chime + hissPart + slam;
             });
+            // Разряд: треск дуги с гулом 100 Гц.
+            var crackle = 0f;
+            Write(ShockZap, 0.9f, 12, (t, noise) =>
+            {
+                if (noise > 0.93f || noise < -0.93f)
+                    crackle = noise;
+                crackle *= 0.97f;
+                var hum = 0.35f * Mathf.Sign(Mathf.Sin(2f * Mathf.PI * 100f * t)) * Decay(t, 0.35f);
+                return (0.8f * crackle + 0.3f * noise * Decay(t, 0.08f) + hum) * Mathf.Clamp01((0.9f - t) / 0.15f);
+            });
+            // Гудок: аккорд 310 + 370 Гц с вибрато 5 Гц, ровно 1 с — бесшовная петля.
+            Write(HornLoop, 1f, 13, (t, _) =>
+            {
+                var vibrato = 1f + 0.004f * Mathf.Sin(2f * Mathf.PI * 5f * t);
+                var a = Mathf.Sin(2f * Mathf.PI * 310f * t * vibrato);
+                var b = Mathf.Sin(2f * Mathf.PI * 370f * t * vibrato);
+                return 0.32f * (float)Math.Tanh(2.5f * (a + 0.8f * b));
+            }, loopable: true);
+            // Воздух кончился: гудок захлёбывается.
+            Write(HornEmpty, 0.5f, 14, (t, noise) =>
+                0.3f * (float)Math.Tanh(2f * Mathf.Sin(2f * Mathf.PI * Mathf.Lerp(300f, 120f, t / 0.5f) * t)) * Decay(t, 0.15f) + 0.15f * noise * Decay(t, 0.2f));
+            // Обесточивание: удар, затем падающий вой двигателя.
+            Write(PowerDown, 2.5f, 15, (t, noise) =>
+            {
+                var clunk = 0.6f * Mathf.Sin(2f * Mathf.PI * 60f * t) * Decay(t, 0.08f) + 0.3f * noise * Decay(t, 0.03f);
+                var frequency = Mathf.Lerp(420f, 40f, Mathf.Sqrt(t / 2.5f));
+                var whine = 0.25f * Mathf.Sin(2f * Mathf.PI * frequency * t) * Mathf.Clamp01((2.5f - t) / 1.5f);
+                return clunk + whine;
+            });
+            // Ползун: шорох когтей по бетону (петля 2 с), шаги по крыше (петля 1 с, 5 ударов), удар о крышу, визг.
+            var scrape = 0f;
+            Write(CrawlerRustle, 2f, 16, (t, noise) =>
+            {
+                scrape += (noise - scrape) * 0.18f;
+                var envelope = 0.5f + 0.5f * Mathf.Sin(2f * Mathf.PI * 3f * t) * Mathf.Sin(2f * Mathf.PI * 0.5f * t);
+                return 0.5f * scrape * envelope;
+            }, loopable: true);
+            Write(CrawlerSteps, 1f, 17, (t, noise) =>
+            {
+                var local = t % 0.2f;
+                return 0.55f * noise * Decay(local, 0.006f) + 0.4f * Mathf.Sin(2f * Mathf.PI * 140f * local) * Decay(local, 0.02f);
+            }, loopable: true);
+            Write(CrawlerLand, 0.9f, 18, (t, noise) =>
+                0.9f * Mathf.Sin(2f * Mathf.PI * 55f * t) * Decay(t, 0.12f) + 0.5f * noise * Decay(t, 0.05f) + 0.2f * Mathf.Sin(2f * Mathf.PI * 410f * t) * Decay(t, 0.3f));
+            Write(CrawlerShriek, 0.9f, 19, (t, noise) =>
+            {
+                var frequency = 900f + 500f * Mathf.Sin(2f * Mathf.PI * 7f * t) + 300f * t;
+                return 0.35f * (float)Math.Tanh(3f * Mathf.Sin(2f * Mathf.PI * frequency * t)) * Mathf.Clamp01(t / 0.05f) * Mathf.Clamp01((0.9f - t) / 0.3f) + 0.1f * noise;
+            });
+            Write(RoofBreach, 1.4f, 20, (t, noise) =>
+            {
+                var tear = 0.4f * (float)Math.Tanh(4f * Mathf.Sin(2f * Mathf.PI * Mathf.Lerp(260f, 90f, t / 1.4f) * t)) * Decay(t, 0.6f);
+                return tear + 0.5f * noise * Decay(t, 0.15f) + 0.7f * Mathf.Sin(2f * Mathf.PI * 48f * t) * Decay(t, 0.1f);
+            });
+            // Громила: низкий рёв с хрипом, стон оглушения, лобовой удар.
+            var rasp = 0f;
+            Write(BruteRoar, 1.8f, 21, (t, noise) =>
+            {
+                rasp += (noise - rasp) * 0.3f;
+                var frequency = 70f + 25f * Mathf.Sin(2f * Mathf.PI * 1.3f * t);
+                var envelope = Mathf.Clamp01(t / 0.25f) * Mathf.Clamp01((1.8f - t) / 0.6f);
+                return envelope * (0.5f * (float)Math.Tanh(3f * Mathf.Sin(2f * Mathf.PI * frequency * t)) + 0.35f * rasp);
+            });
+            Write(BruteStunned, 1.4f, 22, (t, noise) =>
+                0.4f * Mathf.Sin(2f * Mathf.PI * Mathf.Lerp(150f, 60f, t / 1.4f) * t) * Mathf.Clamp01(t / 0.1f) * Decay(t, 0.7f) + 0.1f * noise * Decay(t, 0.4f));
+            Write(BruteImpact, 1.2f, 23, (t, noise) =>
+                0.9f * Mathf.Sin(2f * Mathf.PI * 40f * t) * Decay(t, 0.2f) + 0.7f * noise * Decay(t, 0.08f) + 0.3f * Mathf.Sin(2f * Mathf.PI * 230f * t) * Decay(t, 0.45f));
+            // Директор ужаса: стук по металлу, далёкий рык, скрежет.
+            Write(TunnelKnock, 1.2f, 24, (t, noise) =>
+            {
+                var local = t % 0.4f;
+                return t < 1.2f ? 0.5f * Mathf.Sin(2f * Mathf.PI * 180f * local) * Decay(local, 0.04f) + 0.3f * noise * Decay(local, 0.01f) : 0f;
+            });
+            var growl = 0f;
+            Write(TunnelGrowl, 2.2f, 25, (t, noise) =>
+            {
+                growl += (noise - growl) * 0.05f;
+                return 0.6f * growl * Mathf.Sin(Mathf.PI * t / 2.2f) + 0.15f * Mathf.Sin(2f * Mathf.PI * 55f * t) * Mathf.Sin(Mathf.PI * t / 2.2f);
+            });
+            var metal = 0f;
+            Write(TunnelScrape, 1.6f, 26, (t, noise) =>
+            {
+                metal += (noise - metal) * 0.4f;
+                return (0.3f * metal + 0.2f * Mathf.Sin(2f * Mathf.PI * (900f + 200f * Mathf.Sin(2f * Mathf.PI * 2f * t)) * t)) * Mathf.Sin(Mathf.PI * t / 1.6f);
+            });
             var lowpass = 0f;
             Write(GateOpen, 3.5f, 7, (t, noise) =>
             {
@@ -75,7 +175,8 @@ namespace LastTrain.EditorTools
 
         static float Decay(float t, float tau) => Mathf.Exp(-t / tau);
 
-        static void Write(string assetPath, float duration, int seed, Func<float, float, float> synth)
+        /// <param name="loopable">Без затухания в конце: для бесшовной петли частоты должны давать целое число периодов.</param>
+        static void Write(string assetPath, float duration, int seed, Func<float, float, float> synth, bool loopable = false)
         {
             if (File.Exists(assetPath))
                 return;
@@ -87,7 +188,7 @@ namespace LastTrain.EditorTools
             {
                 var t = i / (float)SampleRate;
                 var noise = (float)(random.NextDouble() * 2.0 - 1.0);
-                var fadeOut = Mathf.Clamp01((count - i) / (SampleRate * 0.003f));
+                var fadeOut = loopable ? 1f : Mathf.Clamp01((count - i) / (SampleRate * 0.003f));
                 samples[i] = (short)(Mathf.Clamp(synth(t, noise) * fadeOut, -1f, 1f) * short.MaxValue);
             }
 

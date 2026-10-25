@@ -17,10 +17,20 @@ namespace LastTrain.DebugTools
         float _nextRefresh;
         readonly StringBuilder _text = new();
 
+        TrainHull _hull;
+        LastTrain.Monsters.SegmentManager _segments;
+
         void Awake()
         {
             if (train == null)
                 train = GetComponentInParent<TrainController>();
+            _hull = GetComponentInParent<TrainHull>();
+        }
+
+        void Start()
+        {
+            // Менеджер перегонов — объект сцены, табло — в префабе кабины.
+            _segments = FindAnyObjectByType<LastTrain.Monsters.SegmentManager>();
         }
 
         void Update()
@@ -35,12 +45,23 @@ namespace LastTrain.DebugTools
             _text.Append("DIST ").Append(train.Distance.ToString("0")).Append(" m   LEFT ")
                 .Append(train.RemainingDistance.ToString("0")).Append(" m").AppendLine();
             _text.Append("ACC ").Append(train.Acceleration.ToString("+0.00;-0.00")).Append(" m/s2");
+            if (_hull != null && _hull.Health != null)
+                _text.Append("   HULL ").Append((_hull.Health.Fraction * 100f).ToString("0")).Append('%');
             if (!train.TractionAllowed)
                 _text.Append("   TRACTION LOCKED");
             if (train.DeadmanBraking)
                 _text.Append("   DEADMAN BRAKE");
             if (train.ProtectionBraking)
                 _text.Append("   END OF TRACK");
+            if (_segments != null && _segments.LegIndex >= 0)
+            {
+                var leg = _segments.Current;
+                _text.AppendLine().Append("LEG ").Append(_segments.LegIndex + 1);
+                if (leg != null)
+                    _text.Append(" STAGE ").Append(leg.stage).Append(leg.isQuiet ? " QUIET" : $" C{leg.crawlerCount} B{leg.bruteCount} MAX{leg.maxActive}");
+                _text.Append(_segments.SegmentActive ? $"  SPAWNED {_segments.SpawnedThisLeg}/{_segments.Planned}" : "  AT STATION")
+                    .Append("  ACTIVE ").Append(LastTrain.Monsters.MonsterController.Active.Count);
+            }
             label.text = _text.ToString();
         }
     }

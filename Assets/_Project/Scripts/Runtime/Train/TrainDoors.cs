@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace LastTrain.Train
@@ -103,6 +104,25 @@ namespace LastTrain.Train
                 return;
             SetState(side, state, DoorState.Closing);
             Play(closeClip);
+        }
+
+        /// <summary>
+        /// Мировые центры дверных проёмов стороны (по закрытым створкам, пары «передняя/задняя»).
+        /// Высота — середина створки; для точек на полу её нужно заменить на высоту пола.
+        /// </summary>
+        public void GetDoorCenters(DoorSide side, List<Vector3> result)
+        {
+            result.Clear();
+            var leaves = side == DoorSide.Left ? leftLeaves : rightLeaves;
+            var closed = Get(side).Closed ?? Capture(leaves);
+            for (var i = 0; i + 1 < leaves.Length; i += 2)
+            {
+                var a = leaves[i].transform;
+                var b = leaves[i + 1].transform;
+                if (a == null || b == null)
+                    continue;
+                result.Add((a.parent.TransformPoint(closed[i]) + b.parent.TransformPoint(closed[i + 1])) * 0.5f);
+            }
         }
 
         /// <summary>Немедленно закрыть всё (новая поездка, разрушение поезда).</summary>
