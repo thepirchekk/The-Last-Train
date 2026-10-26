@@ -120,11 +120,26 @@ namespace LastTrain.Monsters
                     transform.localPosition = _roofLocal + new Vector3(_fallSide * 1.8f * t, -2.6f * t * t, 0f);
                     body.localRotation = Quaternion.Euler(0f, 0f, -_fallSide * 90f * t);
                     body.localPosition = Random.insideUnitSphere * (0.05f * (1f - t));
-                    if (t >= 1f)
+                    if (t < 1f)
+                        break;
+                    if (_health.IsDestroyed)
                         Despawn(true);
+                    else
+                        RecoverFromFall();
                     break;
                 }
             }
+        }
+
+        /// <summary>Пережил разряд: слезает с вагона на пути позади кабины и снова начинает погоню.</summary>
+        void RecoverFromFall()
+        {
+            transform.SetParent(null, true);
+            TrackDistance = _context.Train.Distance - 25f;
+            body.localRotation = Quaternion.identity;
+            body.localPosition = Vector3.zero;
+            PlayLoop(rustleLoop);
+            SetState(MonsterState.Stalk);
         }
 
         void BeginLeap()
@@ -195,9 +210,9 @@ namespace LastTrain.Monsters
         {
             if (!OnRoof)
                 return;
+            // Разряд всегда сбрасывает Ползуна с крыши (GDD, таблица инструментов). Здоровье выше 1 на поздних перегонах значит,
+            // что он переживёт падение и снова догонит поезд, а не останется грызть крышу.
             _health.TakeDamage(new DamageInfo(1f, DamageType.Shock, _context.Shock != null ? _context.Shock.gameObject : null, transform.position));
-            if (!_health.IsDestroyed)
-                return;
 
             if (_context.Shock != null)
                 _context.Shock.UnregisterRoofOccupant(this);

@@ -89,7 +89,9 @@ namespace LastTrain.Monsters
             TrackDistance = trackDistance;
             Lateral = lateral;
             Height = height;
-            _health.Configure(HealthKind.Monster, config.maxHealth * _aggression);
+            // Здоровье растёт ступенями, а не дробно: иначе 1.15 HP уже требовали второго разряда с 5-го перегона.
+            // Ползуну с 1 HP второй разряд нужен только при агрессии от ~1.6 (финальный перегон).
+            _health.Configure(HealthKind.Monster, Mathf.Max(config.maxHealth, Mathf.Floor(config.maxHealth * _aggression + 0.4f)));
             body.localPosition = Vector3.zero;
             body.localRotation = Quaternion.identity;
             if (!ActiveMonsters.Contains(this))

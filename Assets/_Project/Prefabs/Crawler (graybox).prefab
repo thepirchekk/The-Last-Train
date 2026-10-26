@@ -805,7 +805,7 @@ AudioSource:
   m_GameObject: {fileID: 6145878300895992513}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1651620268030226348, guid: 861c290795866134b8d8d42344e0695f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -902,7 +902,7 @@ AudioSource:
   m_GameObject: {fileID: 6145878300895992513}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -1651620268030226348, guid: 861c290795866134b8d8d42344e0695f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1030,6 +1030,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64c332fca8ac7f42bdf356eba31953e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Monsters.MonsterController
+  roarClip: {fileID: 0}
+  stunnedClip: {fileID: 0}
+  impactClip: {fileID: 0}
   body: {fileID: 15969395665556091}
   voice: {fileID: 8932813273442356789}
   loop: {fileID: 8474395763185612338}

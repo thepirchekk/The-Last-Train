@@ -38,6 +38,12 @@ namespace LastTrain.EditorTools
         public const string TunnelKnock = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_knock.wav";
         public const string TunnelGrowl = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_growl.wav";
         public const string TunnelScrape = ProjectPaths.Audio + "/Placeholder/sfx_tunnel_scrape.wav";
+        public const string MenuMusic = ProjectPaths.Audio + "/Placeholder/music_menu_drone_loop.wav";
+        public const string WheelsLoop = ProjectPaths.Audio + "/Placeholder/sfx_wheels_loop.wav";
+        public const string RailJoint = ProjectPaths.Audio + "/Placeholder/sfx_rail_joint.wav";
+        public const string BrakeSqueal = ProjectPaths.Audio + "/Placeholder/sfx_brake_squeal_loop.wav";
+        public const string AlarmBeep = ProjectPaths.Audio + "/Placeholder/sfx_alarm_low_hull.wav";
+        public const string ProximityTick = ProjectPaths.Audio + "/Placeholder/sfx_proximity_tick.wav";
 
         public static void CreateAll()
         {
@@ -161,6 +167,26 @@ namespace LastTrain.EditorTools
                 metal += (noise - metal) * 0.4f;
                 return (0.3f * metal + 0.2f * Mathf.Sin(2f * Mathf.PI * (900f + 200f * Mathf.Sin(2f * Mathf.PI * 2f * t)) * t)) * Mathf.Sin(Mathf.PI * t / 1.6f);
             });
+            // Гул колёс: низкочастотный шум и гармоники мотора, петля 2 с.
+            var rumble = 0f;
+            Write(WheelsLoop, 2f, 28, (t, noise) =>
+            {
+                rumble += (noise - rumble) * 0.04f;
+                return 0.9f * rumble + 0.12f * Mathf.Sin(2f * Mathf.PI * 50f * t) + 0.06f * Mathf.Sin(2f * Mathf.PI * 150f * t);
+            }, loopable: true);
+            // Стык: глухой удар колеса и короткий металлический отзвук.
+            Write(RailJoint, 0.18f, 29, (t, noise) => 0.7f * Mathf.Sin(2f * Mathf.PI * 65f * t) * Decay(t, 0.03f) + 0.25f * noise * Decay(t, 0.006f) + 0.15f * Mathf.Sin(2f * Mathf.PI * 900f * t) * Decay(t, 0.02f));
+            // Визг тормозов: высокий тон с дрожанием.
+            Write(BrakeSqueal, 2f, 30, (t, noise) => 0.22f * Mathf.Sin(2f * Mathf.PI * (2600f + 40f * Mathf.Sin(2f * Mathf.PI * 3f * t)) * t) + 0.05f * noise, loopable: true);
+            // Сирена низкой прочности: два тона.
+            Write(AlarmBeep, 0.8f, 31, (t, _) => 0.35f * Mathf.Sign(Mathf.Sin(2f * Mathf.PI * (t < 0.4f ? 880f : 620f) * t)) * Mathf.Clamp01((0.4f - t % 0.4f) / 0.03f) * Mathf.Clamp01(t % 0.4f / 0.01f));
+            // Тикание приближения Громилы.
+            Write(ProximityTick, 0.06f, 32, (t, _) => 0.5f * Mathf.Sin(2f * Mathf.PI * 1400f * t) * Decay(t, 0.015f));
+            // Тревожный гул меню: два расстроенных низких тона с медленной пульсацией, период 8 с для бесшовной петли.
+            Write(MenuMusic, 8f, 27, (t, _) =>
+                0.22f * Mathf.Sin(2f * Mathf.PI * 55f * t) * (0.7f + 0.3f * Mathf.Sin(2f * Mathf.PI * 0.25f * t))
+                + 0.12f * Mathf.Sin(2f * Mathf.PI * 82.5f * t) * (0.6f + 0.4f * Mathf.Sin(2f * Mathf.PI * 0.125f * t))
+                + 0.05f * Mathf.Sin(2f * Mathf.PI * 220f * t) * Mathf.Max(0f, Mathf.Sin(2f * Mathf.PI * 0.5f * t)), loopable: true);
             var lowpass = 0f;
             Write(GateOpen, 3.5f, 7, (t, noise) =>
             {

@@ -45,6 +45,44 @@ namespace LastTrain.EditorTools
 
         public static Material Material(string path) => AssetDatabase.LoadAssetAtPath<Material>(path);
 
+        public const string TextMaterial = ProjectPaths.Materials + "/M_Text3D.mat";
+
+        /// <summary>
+        /// Материал TextMesh, который учитывает глубину. Встроенный материал шрифта рисуется с ZTest Always,
+        /// и надписи кабины просвечивали сквозь пульты, стены и экран результатов.
+        /// </summary>
+        public static Material GetOrCreateTextMaterial()
+        {
+            var shader = Shader.Find("LastTrain/Text3D");
+            var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var material = AssetDatabase.LoadAssetAtPath<Material>(TextMaterial);
+            if (material == null)
+            {
+                material = new Material(shader) { name = "M_Text3D" };
+                AssetDatabase.CreateAsset(material, TextMaterial);
+            }
+            if (material.shader != shader)
+                material.shader = shader;
+            material.mainTexture = font.material.mainTexture;
+            return material;
+        }
+
+        /// <summary>Переводит все TextMesh под корнем на материал с глубиной. Возвращает число изменённых.</summary>
+        public static int FixTextDepth(GameObject root)
+        {
+            var material = GetOrCreateTextMaterial();
+            var changed = 0;
+            foreach (var text in root.GetComponentsInChildren<TextMesh>(true))
+            {
+                var renderer = text.GetComponent<MeshRenderer>();
+                if (renderer == null || renderer.sharedMaterial == material)
+                    continue;
+                renderer.sharedMaterial = material;
+                changed++;
+            }
+            return changed;
+        }
+
         /// <summary>Материал фирменного цвета станции (полоса у края платформы, таблички).</summary>
         public static string AccentMaterial(int order, Color color)
         {
@@ -85,7 +123,7 @@ namespace LastTrain.EditorTools
             var label = go.AddComponent<TextMesh>();
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             label.font = font;
-            go.GetComponent<MeshRenderer>().sharedMaterial = font.material;
+            go.GetComponent<MeshRenderer>().sharedMaterial = GetOrCreateTextMaterial();
             label.fontSize = 64;
             label.characterSize = characterSize;
             label.anchor = TextAnchor.MiddleCenter;
@@ -95,7 +133,7 @@ namespace LastTrain.EditorTools
             return label;
         }
 
-        static void GetOrCreateMaterial(string path, Color color, float metallic, float smoothness, bool emissive = false, Color? emission = null)
+        internal static void GetOrCreateMaterial(string path, Color color, float metallic, float smoothness, bool emissive = false, Color? emission = null)
         {
             if (AssetDatabase.LoadAssetAtPath<Material>(path) != null)
                 return;

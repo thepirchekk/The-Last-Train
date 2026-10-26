@@ -25,6 +25,11 @@ namespace LastTrain.World
         [SerializeField, Min(1)] int lampEvery = 5;
         [SerializeField, Min(1)] int emergencyLightEvery = 20;
 
+        [Header("Детали тоннеля (Фаза 15): доля сегментов")]
+        [SerializeField, Range(0f, 0.3f)] float passageChance = 0.06f;
+        [SerializeField, Range(0f, 0.3f)] float ventChance = 0.05f;
+        [SerializeField, Range(0f, 0.3f)] float labChance = 0.025f;
+
         readonly Dictionary<int, GameObject> _active = new();
         readonly Stack<GameObject> _pool = new();
         readonly List<int> _release = new();
@@ -82,6 +87,11 @@ namespace LastTrain.World
             SetChildActive(segment, "Lamp L", shell && index % lampEvery == 0 && index / lampEvery % 2 == 0);
             SetChildActive(segment, "Lamp R", shell && index % lampEvery == 0 && index / lampEvery % 2 == 1);
             SetChildActive(segment, "Emergency Light", shell && index % emergencyLightEvery == emergencyLightEvery / 2);
+            // Детали выбираются по номеру сегмента, поэтому тоннель одинаков при каждом проезде и в каждой поездке.
+            var roll = DetailRoll(index);
+            SetChildActive(segment, "Detail Passage", shell && roll < passageChance);
+            SetChildActive(segment, "Detail Vent", shell && roll >= passageChance && roll < passageChance + ventChance);
+            SetChildActive(segment, "Detail Lab", shell && roll >= passageChance + ventChance && roll < passageChance + ventChance + labChance);
             segment.SetActive(true);
             return segment;
         }
@@ -103,6 +113,21 @@ namespace LastTrain.World
                     return true;
             }
             return false;
+        }
+
+        /// <summary>Детерминированное псевдослучайное число 0..1 для сегмента (перемешивание битов, без System.Random).</summary>
+        public static float DetailRoll(int index)
+        {
+            unchecked
+            {
+                var h = (uint)index;
+                h ^= h >> 16;
+                h *= 0x7feb352du;
+                h ^= h >> 15;
+                h *= 0x846ca68bu;
+                h ^= h >> 16;
+                return (h & 0xFFFFFFu) / 16777216f;
+            }
         }
 
         static void SetChildActive(GameObject segment, string child, bool active)

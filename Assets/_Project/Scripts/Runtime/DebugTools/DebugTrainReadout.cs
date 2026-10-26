@@ -19,6 +19,7 @@ namespace LastTrain.DebugTools
 
         TrainHull _hull;
         LastTrain.Monsters.SegmentManager _segments;
+        LastTrain.Motion.MotionPlatformAdapter _motion;
 
         void Awake()
         {
@@ -31,6 +32,7 @@ namespace LastTrain.DebugTools
         {
             // Менеджер перегонов — объект сцены, табло — в префабе кабины.
             _segments = FindAnyObjectByType<LastTrain.Monsters.SegmentManager>();
+            _motion = FindAnyObjectByType<LastTrain.Motion.MotionPlatformAdapter>();
         }
 
         void Update()
@@ -61,6 +63,13 @@ namespace LastTrain.DebugTools
                     _text.Append(" STAGE ").Append(leg.stage).Append(leg.isQuiet ? " QUIET" : $" C{leg.crawlerCount} B{leg.bruteCount} MAX{leg.maxActive}");
                 _text.Append(_segments.SegmentActive ? $"  SPAWNED {_segments.SpawnedThisLeg}/{_segments.Planned}" : "  AT STATION")
                     .Append("  ACTIVE ").Append(LastTrain.Monsters.MonsterController.Active.Count);
+            }
+            if (_motion != null && _motion.Platform != null)
+            {
+                _text.AppendLine().Append("MOTION ").Append(_motion.Platform.DisplayName)
+                    .Append(_motion.Platform.IsConnected ? "" : " OFFLINE")
+                    .Append("  P ").Append(_motion.Pitch.ToString("+0.0;-0.0")).Append("  R ").Append(_motion.Roll.ToString("+0.0;-0.0"))
+                    .Append(_motion.NeutralRequested ? "  NEUTRAL" : "");
             }
             label.text = _text.ToString();
         }

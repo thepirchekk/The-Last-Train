@@ -51,6 +51,9 @@ namespace LastTrain.Cockpit
         public int CurrentStepIndex { get; private set; }
         public int StepCount => steps.Length;
         public bool IsComplete => CurrentStepIndex >= steps.Length;
+
+        /// <summary>Кнопка текущего шага; null, когда запуск завершён (для отладочного бота баланса).</summary>
+        public CockpitButton CurrentButton => IsComplete ? null : steps[CurrentStepIndex].button;
         public int WrongPressCount { get; private set; }
 
         void Awake()

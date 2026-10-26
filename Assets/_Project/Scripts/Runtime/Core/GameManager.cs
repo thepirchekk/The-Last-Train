@@ -53,6 +53,11 @@ namespace LastTrain.Core
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
+            // FutuRift V2 подключится здесь по официальному SDK; до этого — Mock, игра работает и без платформы.
+            var platform = new GameObject("Motion Platform (Mock)");
+            platform.transform.SetParent(transform, false);
+            platform.AddComponent<LastTrain.Motion.MockMotionPlatform>();
+
             Save = new SaveService();
             Save.Load();
             Save.Data.launchCount++;
@@ -87,6 +92,19 @@ namespace LastTrain.Core
                 return true;
             Debug.LogWarning($"[GameManager] Недопустимый переход {State} → {next}");
             return false;
+        }
+
+        /// <summary>Настройки изменились и уже сохранены на диск.</summary>
+        public event Action<SettingsData> SettingsChanged;
+
+        /// <summary>Меняет настройки, ограничивает значения, сразу сохраняет и оповещает слушателей (громкость микшера).</summary>
+        public void ChangeSettings(Action<SettingsData> change)
+        {
+            var settings = Save.Data.settings;
+            change(settings);
+            settings.Clamp();
+            Save.Save();
+            SettingsChanged?.Invoke(settings);
         }
 
         public void GoToMainMenu()

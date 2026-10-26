@@ -73,9 +73,22 @@ namespace LastTrain.Monsters
         /// <summary>Детерминированный план (тесты, воспроизводимые прогоны).</summary>
         public void SetSeed(int seed) => _random = new System.Random(seed);
 
+        /// <summary>Поездка закончилась (поезд разрушен): новых монстров нет, активные убираются без гибели.</summary>
+        public void Halt()
+        {
+            Halted = true;
+            SegmentActive = false;
+            _ambushAt = -1f;
+            _plan.Clear();
+            for (var i = MonsterController.Active.Count - 1; i >= 0; i--)
+                MonsterController.Active[i].Retire();
+        }
+
+        public bool Halted { get; private set; }
+
         void Update()
         {
-            if (route == null || train == null)
+            if (route == null || train == null || Halted)
                 return;
             if (MonsterController.Active.Count > 0)
                 LastMonsterTime = Time.time;

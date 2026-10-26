@@ -29,5 +29,7 @@ namespace LastTrain.Config
         [Range(0f, 1f)] public float bruteImpactImpulse = 1f;
         [Range(0f, 1f)] public float emergencyBrakeImpulse = 0.5f;
         [Min(0.01f)] public float impulseDecayTime = 0.35f;
+        [Tooltip("Ограничение скорости изменения угла для толчков, град/с: быстрее движения поезда, но без рывка")]
+        [Min(0.1f)] public float impulseAngularSpeed = 90f;
     }
 }
