@@ -21,7 +21,7 @@ MonoBehaviour:
   maxActive: 4
   spawnIntervalMin: 8
   spawnIntervalMax: 14
-  aggressionMultiplier: 1.65
+  aggressionMultiplier: 1.55
   tunnelLightLevel: 0.08
   flickeringLights: 1
   scareEventIntervalMin: 10

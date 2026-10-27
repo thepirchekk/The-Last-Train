@@ -4,7 +4,8 @@
     "references": [
         "Unity.InputSystem",
         "Unity.Splines",
-        "Unity.Mathematics"
+        "Unity.Mathematics",
+        "Futurift"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

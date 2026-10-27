@@ -53,10 +53,17 @@ namespace LastTrain.Core
             Instance = this;
             DontDestroyOnLoad(gameObject);
 
-            // FutuRift V2 подключится здесь по официальному SDK; до этого — Mock, игра работает и без платформы.
-            var platform = new GameObject("Motion Platform (Mock)");
+            // FutuRift V2 по официальному SDK, если включена в Resources/FutuRiftSettings; иначе Mock — игра работает и без платформы.
+            var futuRift = LastTrain.Motion.FutuRiftSettings.Load();
+            var useFutuRift = futuRift != null && futuRift.enabled;
+            var platform = new GameObject(useFutuRift ? "Motion Platform (FutuRift)" : "Motion Platform (Mock)");
+            platform.SetActive(false);
             platform.transform.SetParent(transform, false);
-            platform.AddComponent<LastTrain.Motion.MockMotionPlatform>();
+            if (useFutuRift)
+                platform.AddComponent<LastTrain.Motion.FutuRiftPlatform>().Configure(futuRift);
+            else
+                platform.AddComponent<LastTrain.Motion.MockMotionPlatform>();
+            platform.SetActive(true);
 
             Save = new SaveService();
             Save.Load();

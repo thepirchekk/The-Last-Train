@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 125bdd8b49ea7f04c99be6a309439566, type: 3}
+  m_Name: FutuRiftSettings
+  m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Motion.FutuRiftSettings
+  enabled: 0
+  ip: 127.0.0.1
+  port: 6065
+  sendIntervalMs: 100

@@ -28,8 +28,10 @@ MonoBehaviour:
   emergencyDeceleration: 2.5
   coastDeceleration: 0.08
   maxJerk: 1.5
+  emergencyJerkMultiplier: 4
+  tractionApproachBand: 1.5
   deadmanTimeout: 3
   serviceBrakeDeceleration: 1
   creepSpeed: 1.5
   maxHull: 100
-  stationRepairFraction: 0.1
+  stationRepairFraction: 0.15

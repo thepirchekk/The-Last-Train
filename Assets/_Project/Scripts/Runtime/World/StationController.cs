@@ -28,6 +28,8 @@ namespace LastTrain.World
         [Tooltip("Зона перед знаком, в которой короткая остановка считается подъездом к станции, м")]
         [SerializeField, Min(5f)] float approachZone = 120f;
         [SerializeField] TextMesh[] nameSigns;
+        [Tooltip("Писать название заглавными, как на настоящих вывесках станции")]
+        [SerializeField] bool upperCaseSigns;
         [Tooltip("Расстояние от оси пути до края платформы и ширина платформы, м")]
         [SerializeField, Min(0.5f)] float platformEdge = 1.45f;
         [SerializeField, Min(1f)] float platformWidth = 5f;
@@ -81,7 +83,7 @@ namespace LastTrain.World
             foreach (var sign in nameSigns)
             {
                 if (sign != null)
-                    sign.text = config.displayName;
+                    sign.text = upperCaseSigns ? config.displayName.ToUpperInvariant() : config.displayName;
             }
         }
 
