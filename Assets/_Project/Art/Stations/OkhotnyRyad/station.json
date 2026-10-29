@@ -1,0 +1,208 @@
+{
+  "sectionLength": 6.5,
+  "farWall": -24.9,
+  "hallTop": 6.7,
+  "sign": {
+    "textX": 2.3,
+    "y": 2.1,
+    "characterSize": 0.045,
+    "color": [
+      0.95,
+      0.95,
+      0.92
+    ],
+    "upper": true,
+    "lineBreak": false
+  },
+  "endMaterial": "M_OkhotnyRyad_YellowTiles",
+  "key": "OkhotnyRyad",
+  "order": 10,
+  "tunnelHeight": 3.9,
+  "fbx": "OkhotnyRyad.fbx",
+  "materials": [
+    {
+      "name": "M_OkhotnyRyad_Lamp",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": [
+        6.0,
+        5.82,
+        5.4
+      ]
+    },
+    {
+      "name": "M_OkhotnyRyad_Checker",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.65,
+      "texture": "T_OkhotnyRyad_Checker.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_Edge",
+      "color": [
+        0.85,
+        0.82,
+        0.72
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_WhiteMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.75,
+      "texture": "T_OkhotnyRyad_WhiteMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_DarkMarble",
+      "color": [
+        0.15,
+        0.15,
+        0.16
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_NicheMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_OkhotnyRyad_NicheMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_Plaster",
+      "color": [
+        0.9,
+        0.88,
+        0.82
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_Coffers",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "texture": "T_OkhotnyRyad_Coffers.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_SideVault",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": "T_OkhotnyRyad_SideVault.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_YellowTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.85,
+      "texture": "T_OkhotnyRyad_YellowTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_DarkGranite",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_OkhotnyRyad_DarkGranite.png",
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_SignBlack",
+      "color": [
+        0.04,
+        0.05,
+        0.06
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_OkhotnyRyad_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

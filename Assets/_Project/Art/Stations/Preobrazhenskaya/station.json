@@ -1,0 +1,188 @@
+{
+  "sectionLength": 4.0,
+  "farWall": -15.299999999999999,
+  "hallTop": 4.6,
+  "sign": {
+    "textX": 2.3,
+    "y": 2.35,
+    "characterSize": 0.04,
+    "color": [
+      0.82,
+      0.82,
+      0.78
+    ],
+    "upper": true,
+    "lineBreak": true
+  },
+  "endMaterial": "M_Preobrazhenskaya_WhitePanels",
+  "key": "Preobrazhenskaya",
+  "order": 3,
+  "tunnelHeight": 3.9,
+  "fbx": "Preobrazhenskaya.fbx",
+  "materials": [
+    {
+      "name": "M_Preobrazhenskaya_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_GreenMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.75,
+      "texture": "T_Preobrazhenskaya_GreenMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_WhitePanels",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": "T_Preobrazhenskaya_WhitePanels.png",
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_Ceiling",
+      "color": [
+        0.85,
+        0.85,
+        0.83
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": null,
+      "emission": [
+        0.108,
+        0.108,
+        0.1056
+      ]
+    },
+    {
+      "name": "M_Preobrazhenskaya_Floor",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_Preobrazhenskaya_Floor.png",
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_RedGranite",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_Preobrazhenskaya_RedGranite.png",
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_BlackBand",
+      "color": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_ColumnBase",
+      "color": [
+        0.85,
+        0.82,
+        0.75
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_Edge",
+      "color": [
+        0.8,
+        0.72,
+        0.45
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_Lamp",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": [
+        5.0,
+        4.9,
+        4.699999999999999
+      ]
+    },
+    {
+      "name": "M_Preobrazhenskaya_SignGreen",
+      "color": [
+        0.1,
+        0.17,
+        0.14
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Preobrazhenskaya_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

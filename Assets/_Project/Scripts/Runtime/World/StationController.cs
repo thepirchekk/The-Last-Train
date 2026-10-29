@@ -30,6 +30,8 @@ namespace LastTrain.World
         [SerializeField] TextMesh[] nameSigns;
         [Tooltip("Писать название заглавными, как на настоящих вывесках станции")]
         [SerializeField] bool upperCaseSigns;
+        [Tooltip("Название в две строки: первый пробел заменяется переносом")]
+        [SerializeField] bool signLineBreak;
         [Tooltip("Расстояние от оси пути до края платформы и ширина платформы, м")]
         [SerializeField, Min(0.5f)] float platformEdge = 1.45f;
         [SerializeField, Min(1f)] float platformWidth = 5f;
@@ -83,8 +85,16 @@ namespace LastTrain.World
             foreach (var sign in nameSigns)
             {
                 if (sign != null)
-                    sign.text = upperCaseSigns ? config.displayName.ToUpperInvariant() : config.displayName;
+                    sign.text = SignText(config.displayName, upperCaseSigns, signLineBreak);
             }
+        }
+
+        /// <summary>Текст вывески: заглавные буквы и перенос по первому пробелу — как на плитах станций.</summary>
+        public static string SignText(string name, bool upper, bool lineBreak)
+        {
+            var text = upper ? name.ToUpperInvariant() : name;
+            var space = text.IndexOf(' ');
+            return lineBreak && space > 0 ? text.Substring(0, space) + "\n" + text.Substring(space + 1) : text;
         }
 
         void OnDrawGizmos()

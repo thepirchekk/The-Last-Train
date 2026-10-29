@@ -1,0 +1,197 @@
+{
+  "sectionLength": 6.5,
+  "farWall": -25.299999999999997,
+  "hallTop": 6.7,
+  "sign": {
+    "textX": 2.36,
+    "y": 2.2,
+    "characterSize": 0.045,
+    "color": [
+      0.15,
+      0.15,
+      0.15
+    ],
+    "upper": true,
+    "lineBreak": false,
+    "noBar": true
+  },
+  "endMaterial": "M_KrasnyeVorota_WhiteTiles",
+  "key": "KrasnyeVorota",
+  "order": 7,
+  "tunnelHeight": 3.9,
+  "fbx": "KrasnyeVorota.fbx",
+  "materials": [
+    {
+      "name": "M_KrasnyeVorota_Lamp",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": [
+        6.0,
+        5.82,
+        5.4
+      ]
+    },
+    {
+      "name": "M_KrasnyeVorota_Checker",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.65,
+      "texture": "T_KrasnyeVorota_Checker.png",
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_Edge",
+      "color": [
+        0.85,
+        0.8,
+        0.7
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_RedMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.8,
+      "texture": "T_KrasnyeVorota_RedMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_BlackMarble",
+      "color": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.75,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_NicheGranite",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": "T_KrasnyeVorota_NicheGranite.png",
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_Plaster",
+      "color": [
+        0.86,
+        0.85,
+        0.8
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_Coffers",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "texture": "T_KrasnyeVorota_Coffers.png",
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_SideVault",
+      "color": [
+        0.85,
+        0.84,
+        0.8
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.25,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_WhiteTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.8,
+      "texture": "T_KrasnyeVorota_WhiteTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_BlackTiles",
+      "color": [
+        0.06,
+        0.06,
+        0.07
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.75,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_KrasnyeVorota_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

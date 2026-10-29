@@ -1,0 +1,176 @@
+{
+  "sectionLength": 4.0,
+  "farWall": -15.299999999999999,
+  "hallTop": 4.6,
+  "sign": {
+    "textX": 2.3,
+    "y": 2.0,
+    "characterSize": 0.045,
+    "color": [
+      0.95,
+      0.95,
+      0.92
+    ],
+    "upper": true,
+    "lineBreak": false
+  },
+  "endMaterial": "M_Sokolniki_CreamTiles",
+  "key": "Sokolniki",
+  "order": 4,
+  "tunnelHeight": 3.9,
+  "fbx": "Sokolniki.fbx",
+  "materials": [
+    {
+      "name": "M_Sokolniki_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_BlueMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.75,
+      "texture": "T_Sokolniki_BlueMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_CreamTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.85,
+      "texture": "T_Sokolniki_CreamTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_BlueTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.8,
+      "texture": "T_Sokolniki_BlueTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_Ceiling",
+      "color": [
+        0.88,
+        0.88,
+        0.86
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": null,
+      "emission": [
+        0.09000000000000001,
+        0.09000000000000001,
+        0.08800000000000001
+      ]
+    },
+    {
+      "name": "M_Sokolniki_Checker",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.65,
+      "texture": "T_Sokolniki_Checker.png",
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_Edge",
+      "color": [
+        0.85,
+        0.83,
+        0.75
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_ColumnBase",
+      "color": [
+        0.88,
+        0.86,
+        0.8
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_Lamp",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": [
+        5.0,
+        4.9,
+        4.699999999999999
+      ]
+    },
+    {
+      "name": "M_Sokolniki_SignBlack",
+      "color": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sokolniki_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

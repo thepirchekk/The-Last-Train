@@ -1,0 +1,161 @@
+{
+  "sectionLength": 6.0,
+  "farWall": -15.3,
+  "hallTop": 5.7,
+  "sign": {
+    "textX": 1.71,
+    "y": 2.2,
+    "characterSize": 0.05,
+    "color": [
+      0.95,
+      0.78,
+      0.3
+    ],
+    "upper": true,
+    "lineBreak": false
+  },
+  "endMaterial": "M_Cherkizovskaya_Vault",
+  "mosaic": true,
+  "key": "Cherkizovskaya",
+  "order": 2,
+  "tunnelHeight": 3.9,
+  "fbx": "Cherkizovskaya.fbx",
+  "materials": [
+    {
+      "name": "M_Cherkizovskaya_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Slats",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.7,
+      "smoothness": 0.55,
+      "texture": "T_Cherkizovskaya_Slats.png",
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Rib",
+      "color": [
+        0.5,
+        0.38,
+        0.22
+      ],
+      "metallic": 0.85,
+      "smoothness": 0.65,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Vault",
+      "color": [
+        0.86,
+        0.85,
+        0.82
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": null,
+      "emission": [
+        0.135,
+        0.132,
+        0.126
+      ]
+    },
+    {
+      "name": "M_Cherkizovskaya_Floor",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.55,
+      "texture": "T_Cherkizovskaya_Floor.png",
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_DarkGranite",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_Cherkizovskaya_DarkGranite.png",
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Edge",
+      "color": [
+        0.75,
+        0.73,
+        0.68
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_SignBrown",
+      "color": [
+        0.25,
+        0.18,
+        0.12
+      ],
+      "metallic": 0.3,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cherkizovskaya_Mosaic",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": "T_Cherkizovskaya_Mosaic.png",
+      "emission": null
+    }
+  ]
+}

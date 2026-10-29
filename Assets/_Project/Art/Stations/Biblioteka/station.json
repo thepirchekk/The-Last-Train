@@ -1,0 +1,176 @@
+{
+  "sectionLength": 6.0,
+  "farWall": -14.299999999999999,
+  "hallTop": 5.8,
+  "sign": {
+    "textX": 2.3,
+    "y": 2.35,
+    "characterSize": 0.036,
+    "color": [
+      0.85,
+      0.82,
+      0.72
+    ],
+    "upper": true,
+    "lineBreak": false
+  },
+  "endMaterial": "M_Biblioteka_YellowTiles",
+  "key": "Biblioteka",
+  "order": 11,
+  "tunnelHeight": 3.9,
+  "fbx": "Biblioteka.fbx",
+  "materials": [
+    {
+      "name": "M_Biblioteka_TrackBed",
+      "color": [
+        0.11,
+        0.1,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_YellowTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.85,
+      "texture": "T_Biblioteka_YellowTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_GreenTiles",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.85,
+      "texture": "T_Biblioteka_GreenTiles.png",
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_BrownMarble",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": "T_Biblioteka_BrownMarble.png",
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Coffers",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": "T_Biblioteka_Coffers.png",
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Cornice",
+      "color": [
+        0.92,
+        0.92,
+        0.9
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": [
+        0.38,
+        0.38,
+        0.36000000000000004
+      ]
+    },
+    {
+      "name": "M_Biblioteka_Floor",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.65,
+      "texture": "T_Biblioteka_Floor.png",
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Edge",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Lamp",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": [
+        6.0,
+        5.82,
+        5.4
+      ]
+    },
+    {
+      "name": "M_Biblioteka_SignBronze",
+      "color": [
+        0.32,
+        0.3,
+        0.28
+      ],
+      "metallic": 0.6,
+      "smoothness": 0.55,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Biblioteka_Portal",
+      "color": [
+        0.04,
+        0.04,
+        0.045
+      ],
+      "metallic": 0.2,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}
