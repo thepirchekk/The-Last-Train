@@ -125718,6 +125718,35 @@ MonoBehaviour:
   doors: {fileID: 261382968}
   carBody: {fileID: 261382969}
   prefab: {fileID: 3611967966100322006, guid: aea28b394cecd8c4ea7b6e77c972078d, type: 3}
+  guests:
+  - stationOrder: 6
+    displayName: "\u042D\u043B\u044F"
+    visual: {fileID: 2748191710254561560, guid: b470355f5d696154a86125b2bea1c945, type: 3}
+  - stationOrder: 8
+    displayName: "\u041C\u0430\u0440\u0438\u043D\u0430"
+    visual: {fileID: 3488114207188949336, guid: fe9d8f8a63aa3fc4cab1b9df9c43d579, type: 3}
+  - stationOrder: 2
+    displayName: "\u041D\u0438\u043A\u0438\u0442\u0430"
+    visual: {fileID: 6535007082074173696, guid: b31eef943871dcf45bbf7f1c9300245b, type: 3}
+  - stationOrder: 3
+    displayName: "\u0420\u0430\u0438\u043B\u044C"
+    visual: {fileID: 3020634896267316862, guid: 62794abc9a2929e4382cb79acdacd6ae, type: 3}
+  - stationOrder: 11
+    displayName: "\u0421\u0430\u0448\u0430"
+    visual: {fileID: 7634013145172106402, guid: da5e70ba40589db4581666a5cff4183b, type: 3}
+  crowd:
+  - {fileID: 7568875974106550629, guid: 2863c29c15eb2c646bb3cdceb36ace72, type: 3}
+  - {fileID: 1344027444680277583, guid: 09413671343cab24c937a7261b34ae9b, type: 3}
+  - {fileID: 747094479900702464, guid: 0aefeebf5b0a43543b4f592d4c30aca2, type: 3}
+  - {fileID: 8810391404739724164, guid: 7fad5850afa80d948a54319d8ccf9f43, type: 3}
+  - {fileID: 1670852978673994541, guid: cf99df70f0639214fa8013cf27e70125, type: 3}
+  - {fileID: 1182519061976772161, guid: 4f7db89986266f246b12bfa05a09e839, type: 3}
+  - {fileID: 4547926194910150146, guid: f1088fcb7d6eb2341a9cc3538dff8fd1, type: 3}
+  - {fileID: 6048361759443706914, guid: ba8e973d313821e47a67740e8e546ca6, type: 3}
+  - {fileID: 6467937326381013167, guid: fe1ae9d2f57cfb74ea12b82142111856, type: 3}
+  - {fileID: 1811277174867447607, guid: aac2c1bfa570bc847a895b0c0f8c6fb9, type: 3}
+  - {fileID: 4945003619983016643, guid: af65bb1c60e36f3488ec0c3a837e8ae9, type: 3}
+  - {fileID: 2110918716666841363, guid: 99cf2388a2fbba54abcec8b634712afe, type: 3}
   seatSlots:
   - {x: -0.99999994, y: 0, z: -6.95}
   - {x: -0.99999994, y: 0, z: -6.35}

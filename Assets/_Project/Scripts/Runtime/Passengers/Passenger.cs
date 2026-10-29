@@ -38,6 +38,41 @@ namespace LastTrain.Passengers
         public Vector3 WaitSpot => _waitSpot;
         public object Tag { get; set; }
 
+        /// <summary>Пасхалка: облик гостя (а не случайный из толпы).</summary>
+        public bool IsGuest { get; private set; }
+
+        GameObject _guest;
+
+        /// <summary>Облик пассажира (модель из толпы или гостя) вместо капсулы-заглушки, до возврата в пул.</summary>
+        public void SetAppearance(GameObject visual, bool guest)
+        {
+            ClearGuest();
+            IsGuest = guest && visual != null;
+            if (visual == null)
+                return;
+            foreach (var r in renderers)
+            {
+                if (r != null)
+                    r.enabled = false;
+            }
+            _guest = Instantiate(visual, transform);
+            _guest.transform.localPosition = Vector3.zero;
+        }
+
+        void ClearGuest()
+        {
+            IsGuest = false;
+            if (_guest == null)
+                return;
+            Destroy(_guest);
+            _guest = null;
+            foreach (var r in renderers)
+            {
+                if (r != null)
+                    r.enabled = true;
+            }
+        }
+
         public void Spawn(Vector3 position, Quaternion rotation, int variant)
         {
             transform.SetParent(null, true);
@@ -104,6 +139,7 @@ namespace LastTrain.Passengers
 
         public void ReturnToPool(Transform poolRoot)
         {
+            ClearGuest();
             _onPathComplete = null;
             Tag = null;
             State = PassengerState.Pooled;

@@ -21,12 +21,24 @@ namespace LastTrain.Passengers
     /// </summary>
     public sealed class PassengerSystem : MonoBehaviour
     {
+        [Serializable]
+        public struct Guest
+        {
+            public int stationOrder;
+            public string displayName;
+            public GameObject visual;
+        }
+
         [SerializeField] RouteManager route;
         [SerializeField] TrainController train;
         [SerializeField] TrainDoors doors;
         [Tooltip("Кузов вагона: пассажиры на борту становятся его дочерними объектами")]
         [SerializeField] Transform carBody;
         [SerializeField] Passenger prefab;
+        [Tooltip("Пасхалки: на станции с этим номером первый ожидающий выглядит как гость")]
+        [SerializeField] Guest[] guests = Array.Empty<Guest>();
+        [Tooltip("Облики обычных пассажиров; каждый ожидающий получает случайный")]
+        [SerializeField] GameObject[] crowd = Array.Empty<GameObject>();
         [Tooltip("Места в вагоне в локальных координатах кузова")]
         [SerializeField] Vector3[] seatSlots = Array.Empty<Vector3>();
         [SerializeField, Min(0)] int prewarm = 24;
@@ -174,6 +186,11 @@ namespace LastTrain.Passengers
                 var fromEdge = 0.8f + (float)random.NextDouble() * 2.6f;
                 var passenger = Get();
                 passenger.Spawn(station.PlatformPoint(along, fromEdge), facing, random.Next());
+                var guest = i == 0 ? GuestFor(config.order) : null;
+                if (guest != null)
+                    passenger.SetAppearance(guest, true);
+                else if (crowd.Length > 0)
+                    passenger.SetAppearance(crowd[random.Next(crowd.Length)], false);
                 passenger.Tag = station;
                 _waiting.Add(passenger);
             }
@@ -334,6 +351,16 @@ namespace LastTrain.Passengers
             if (_doorBuffer.Count == 0)
                 doors.GetDoorCenters(_boardingAt != null ? _boardingAt.PlatformSide : DoorSide.Left, _doorBuffer);
             return (Nearest(from) - from).sqrMagnitude;
+        }
+
+        GameObject GuestFor(int stationOrder)
+        {
+            foreach (var guest in guests)
+            {
+                if (guest.stationOrder == stationOrder)
+                    return guest.visual;
+            }
+            return null;
         }
 
         Passenger Get()

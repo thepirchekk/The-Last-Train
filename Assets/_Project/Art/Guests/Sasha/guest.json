@@ -1,0 +1,97 @@
+{
+  "key": "Sasha",
+  "name": "Саша",
+  "order": 11,
+  "height": 1.75,
+  "fbx": "Sasha.fbx",
+  "materials": [
+    {
+      "name": "M_Sasha_Skin",
+      "color": [
+        0.86,
+        0.68,
+        0.56
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": [
+        0.301,
+        0.238,
+        0.196
+      ]
+    },
+    {
+      "name": "M_Sasha_Hair",
+      "color": [
+        0.25,
+        0.18,
+        0.12
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sasha_Top",
+      "color": [
+        0.2,
+        0.25,
+        0.35
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sasha_Bottom",
+      "color": [
+        0.15,
+        0.15,
+        0.17
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sasha_Shoes",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sasha_Eyes",
+      "color": [
+        0.12,
+        0.08,
+        0.06
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Sasha_Metal",
+      "color": [
+        0.78,
+        0.78,
+        0.8
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

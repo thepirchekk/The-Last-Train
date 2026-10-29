@@ -1,0 +1,58 @@
+{
+  "key": "Brute",
+  "fbx": "Brute.fbx",
+  "materials": [
+    {
+      "name": "M_Brute_BruteSkin",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": "T_Brute_BruteSkin.png",
+      "emission": null
+    },
+    {
+      "name": "M_Brute_BrutePlate",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.1,
+      "smoothness": 0.6,
+      "texture": "T_Brute_BrutePlate.png",
+      "emission": null
+    },
+    {
+      "name": "M_Brute_BruteBone",
+      "color": [
+        0.82,
+        0.78,
+        0.66
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Brute_BruteEye",
+      "color": [
+        1.0,
+        0.2,
+        0.1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": [
+        10.0,
+        1.5,
+        0.5
+      ]
+    }
+  ]
+}

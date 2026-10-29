@@ -1,0 +1,109 @@
+{
+  "key": "Crowd11",
+  "name": "Пассажир 11",
+  "order": 0,
+  "height": 1.68,
+  "fbx": "Crowd11.fbx",
+  "materials": [
+    {
+      "name": "M_Crowd11_Skin",
+      "color": [
+        0.86,
+        0.68,
+        0.56
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": [
+        0.301,
+        0.238,
+        0.196
+      ]
+    },
+    {
+      "name": "M_Crowd11_Hair",
+      "color": [
+        0.08,
+        0.06,
+        0.05
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Top",
+      "color": [
+        0.3,
+        0.2,
+        0.15
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Bottom",
+      "color": [
+        0.25,
+        0.27,
+        0.32
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Shoes",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Eyes",
+      "color": [
+        0.12,
+        0.08,
+        0.06
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Outer",
+      "color": [
+        0.25,
+        0.22,
+        0.2
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.15,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crowd11_Metal",
+      "color": [
+        0.78,
+        0.78,
+        0.8
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

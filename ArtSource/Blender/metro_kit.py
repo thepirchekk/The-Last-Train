@@ -496,3 +496,32 @@ def flared(mesh, mat, cx, cy, r0, r1, z0, z1, segments=8):
         j = (i + 1) % segments
         mid = ((low[i][0] + low[j][0]) / 2 - cx, (low[i][1] + low[j][1]) / 2 - cy, -(r1 - r0) / max(z1 - z0, 1e-3))
         mesh.face(mat, [low[i], low[j], high[j], high[i]], _v(mid))
+
+
+def segment(mesh, mat, a, b, radius_a, radius_b=None, sides=6):
+    """Конечность/кость: призма от точки a до точки b, радиус может сужаться к концу."""
+    from mathutils import Vector
+    radius_b = radius_a if radius_b is None else radius_b
+    a, b = Vector(a), Vector(b)
+    axis = (b - a).normalized()
+    helper = Vector((0, 0, 1)) if abs(axis.z) < 0.9 else Vector((1, 0, 0))
+    u = axis.cross(helper).normalized()
+    v = axis.cross(u).normalized()
+    ring_a = [a + (u * math.cos(2 * math.pi * i / sides) + v * math.sin(2 * math.pi * i / sides)) * radius_a for i in range(sides)]
+    ring_b = [b + (u * math.cos(2 * math.pi * i / sides) + v * math.sin(2 * math.pi * i / sides)) * radius_b for i in range(sides)]
+    for i in range(sides):
+        j = (i + 1) % sides
+        out = (ring_a[i] + ring_a[j]) / 2 - a
+        mesh.face(mat, [tuple(ring_a[i]), tuple(ring_a[j]), tuple(ring_b[j]), tuple(ring_b[i])], out)
+    mesh.face(mat, [tuple(p) for p in ring_a], -axis)
+    mesh.face(mat, [tuple(p) for p in ring_b], axis)
+
+
+def ellipsoid(mesh, mat, center, radii, segments=10, rings=7):
+    """Эллипсоид (туловище, голова, мышцы)."""
+    from mathutils import Matrix
+    before = set(mesh.bm.faces)
+    matrix = Matrix.Translation(center) @ Matrix.Diagonal((*radii, 1.0))
+    bmesh.ops.create_uvsphere(mesh.bm, u_segments=segments, v_segments=rings, radius=1.0, matrix=matrix)
+    for f in set(mesh.bm.faces) - before:
+        f.material_index = mesh.slot(mat)

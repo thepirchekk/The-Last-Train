@@ -1,0 +1,97 @@
+{
+  "key": "Rail",
+  "name": "Раиль",
+  "order": 3,
+  "height": 1.78,
+  "fbx": "Rail.fbx",
+  "materials": [
+    {
+      "name": "M_Rail_Skin",
+      "color": [
+        0.86,
+        0.68,
+        0.56
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": [
+        0.301,
+        0.238,
+        0.196
+      ]
+    },
+    {
+      "name": "M_Rail_Hair",
+      "color": [
+        0.38,
+        0.28,
+        0.2
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Rail_Top",
+      "color": [
+        0.72,
+        0.73,
+        0.74
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Rail_Bottom",
+      "color": [
+        0.25,
+        0.27,
+        0.32
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Rail_Shoes",
+      "color": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Rail_Eyes",
+      "color": [
+        0.12,
+        0.08,
+        0.06
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Rail_Metal",
+      "color": [
+        0.78,
+        0.78,
+        0.8
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

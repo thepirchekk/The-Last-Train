@@ -1,0 +1,58 @@
+{
+  "key": "Crawler",
+  "fbx": "Crawler.fbx",
+  "materials": [
+    {
+      "name": "M_Crawler_CrawlerSkin",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.45,
+      "texture": "T_Crawler_CrawlerSkin.png",
+      "emission": null
+    },
+    {
+      "name": "M_Crawler_CrawlerDark",
+      "color": [
+        0.18,
+        0.15,
+        0.15
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crawler_CrawlerBone",
+      "color": [
+        0.85,
+        0.82,
+        0.7
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Crawler_CrawlerEye",
+      "color": [
+        1.0,
+        0.85,
+        0.3
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": [
+        8.0,
+        6.0,
+        1.6
+      ]
+    }
+  ]
+}

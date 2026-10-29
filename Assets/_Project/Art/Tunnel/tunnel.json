@@ -1,0 +1,126 @@
+{
+  "key": "Tunnel",
+  "fbx": "Tunnel.fbx",
+  "materials": [
+    {
+      "name": "M_Tunnel_Concrete",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "texture": "T_Tunnel_Concrete.png",
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_RibConcrete",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "texture": "T_Tunnel_RibConcrete.png",
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Floor",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.05,
+      "texture": "T_Tunnel_Floor.png",
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Sleeper",
+      "color": [
+        0.48,
+        0.46,
+        0.43
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.1,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Rail",
+      "color": [
+        0.45,
+        0.45,
+        0.47
+      ],
+      "metallic": 0.9,
+      "smoothness": 0.55,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_RailWeb",
+      "color": [
+        0.3,
+        0.2,
+        0.15
+      ],
+      "metallic": 0.3,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_ContactCover",
+      "color": [
+        0.55,
+        0.45,
+        0.22
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.3,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Cable",
+      "color": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Bracket",
+      "color": [
+        0.4,
+        0.41,
+        0.42
+      ],
+      "metallic": 0.8,
+      "smoothness": 0.5,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Tunnel_Drain",
+      "color": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.7,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}
