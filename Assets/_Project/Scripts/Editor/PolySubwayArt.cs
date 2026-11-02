@@ -8,12 +8,11 @@ using UnityEngine.Rendering;
 namespace LastTrain.EditorTools
 {
     /// <summary>
-    /// Сторонние модели: круглый тоннель из ArtSource/Blender/metro_tube.py и набор POLY - Survival Subway.
+    /// Круглый тоннель из ArtSource/Blender/metro_tube.py, торцы станций и шрифты кабины.
     /// Повторный запуск безопасен.
     /// </summary>
     public static class PolySubwayArt
     {
-        public const string PolyRoot = "Assets/POLY - Survival Subway";
         const string TubeFolder = ProjectPaths.Root + "/Art/MetroTube";
         const string SegmentPrefabPath = ProjectPaths.Prefabs + "/Tunnel Segment (graybox).prefab";
         const string TubeArtName = "Art (Blender)";
@@ -36,71 +35,6 @@ namespace LastTrain.EditorTools
         {
             public string fbx;
             public TubeMaterial[] materials;
-        }
-
-        /// <summary>Материалы набора написаны под встроенный Standard: переводит их на URP Lit, текстуры и цвета сохраняет.</summary>
-        [MenuItem("Last Train/Art/Convert POLY Materials")]
-        public static void ConvertMaterials()
-        {
-            var lit = Shader.Find("Universal Render Pipeline/Lit");
-            var converted = 0;
-            foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { PolyRoot }))
-            {
-                var path = AssetDatabase.GUIDToAssetPath(guid);
-                if (!path.EndsWith(".mat", StringComparison.OrdinalIgnoreCase))
-                    continue;
-                var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-                if (material == null || material.shader == lit)
-                    continue;
-                var map = material.HasProperty("_MainTex") ? material.GetTexture("_MainTex") : null;
-                var color = material.HasProperty("_Color") ? material.GetColor("_Color") : Color.white;
-                var metallic = material.HasProperty("_Metallic") ? material.GetFloat("_Metallic") : 0f;
-                var smoothness = material.HasProperty("_Glossiness") ? material.GetFloat("_Glossiness") : 0.3f;
-                var normal = material.HasProperty("_BumpMap") ? material.GetTexture("_BumpMap") : null;
-                var emissionMap = material.HasProperty("_EmissionMap") ? material.GetTexture("_EmissionMap") : null;
-                var emission = material.HasProperty("_EmissionColor") ? material.GetColor("_EmissionColor") : Color.black;
-                var emissive = material.IsKeywordEnabled("_EMISSION");
-                var cutout = material.HasProperty("_Mode") && Mathf.Approximately(material.GetFloat("_Mode"), 1f);
-                var blend = material.HasProperty("_Mode") && material.GetFloat("_Mode") >= 2f;
-
-                material.shader = lit;
-                material.enableInstancing = true;
-                material.SetTexture("_BaseMap", map);
-                material.SetColor("_BaseColor", color);
-                material.SetFloat("_Metallic", metallic);
-                material.SetFloat("_Smoothness", smoothness);
-                if (normal != null)
-                {
-                    material.SetTexture("_BumpMap", normal);
-                    material.EnableKeyword("_NORMALMAP");
-                }
-                if (emissive)
-                {
-                    material.SetTexture("_EmissionMap", emissionMap);
-                    material.SetColor("_EmissionColor", emission);
-                    material.EnableKeyword("_EMISSION");
-                    material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-                }
-                if (cutout)
-                {
-                    material.SetFloat("_AlphaClip", 1f);
-                    material.EnableKeyword("_ALPHATEST_ON");
-                    material.renderQueue = (int)RenderQueue.AlphaTest;
-                }
-                else if (blend)
-                {
-                    material.SetFloat("_Surface", 1f);
-                    material.SetFloat("_ZWrite", 0f);
-                    material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-                    material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-                    material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-                    material.renderQueue = (int)RenderQueue.Transparent;
-                }
-                EditorUtility.SetDirty(material);
-                converted++;
-            }
-            AssetDatabase.SaveAssets();
-            Debug.Log($"[Art] POLY: переведено на URP материалов: {converted}");
         }
 
         /// <summary>Круглый тоннель вместо прямоугольного модуля; ближние сегменты полные, дальние упрощённые.</summary>
@@ -377,117 +311,6 @@ namespace LastTrain.EditorTools
             material.SetFloat("_Cull", (float)CullMode.Off);
             EditorUtility.SetDirty(material);
             return material;
-        }
-
-        // --- Пропсы на платформах ---
-
-        static readonly string[] PlatformProps =
-        {
-            "Interiors/SM_Bench", "Exteriors/SM_Trash_Can_01", "Exteriors/SM_Vending_Machine_Soda", "Exteriors/SM_Payphone",
-            "Props/SM_Cardboard_Box_01", "Interiors/SM_Bench", "Exteriors/SM_Trash_Can_03", "Exteriors/SM_Ticket_Vending_Machine",
-            "Props/SM_Suitcase_01", "Exteriors/SM_Trash_Bag_01", "Interiors/SM_Bench", "Exteriors/SM_Vending_Machine_Food",
-            "Props/SM_Cardboard_Box_02", "Exteriors/SM_Mailbox", "Props/SM_Barrel_01", "Props/SM_Open_Suitcase_01",
-            "Exteriors/SM_ATM_Machne", "Exteriors/SM_Trash_Bag_03", "Props/SM_Newspaper_01", "Props/SM_Shopping_Cart"
-        };
-
-        /// <summary>Длина зоны платформы перед точкой остановки, где у дверей вагона ждут пассажиры.</summary>
-        const float QueueZone = 26f;
-
-        /// <summary>Детали POLY вдоль платформ: за зоной, где ждут пассажиры, не задевая колонны и пилоны.</summary>
-        [MenuItem("Last Train/Art/Apply Station Props")]
-        public static void ApplyProps()
-        {
-            var placed = 0;
-            foreach (var station in UnityEngine.Object.FindObjectsByType<LastTrain.World.StationController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                var art = station.transform.Find(StationArtRoot);
-                if (art == null || station.Config == null)
-                    continue;
-                var old = station.transform.Find("Decor (POLY)");
-                if (old != null)
-                    UnityEngine.Object.DestroyImmediate(old.gameObject);
-                var root = new GameObject("Decor (POLY)").transform;
-                root.SetParent(station.transform, false);
-
-                var temp = new System.Collections.Generic.List<MeshCollider>();
-                foreach (var filter in art.GetComponentsInChildren<MeshFilter>())
-                {
-                    if (filter.sharedMesh != null && filter.GetComponent<Collider>() == null)
-                        temp.Add(filter.gameObject.AddComponent<MeshCollider>());
-                }
-                Physics.SyncTransforms();
-                var random = new System.Random(station.Config.order * 4099 + 17);
-                var kind = station.Config.order * 3;
-                for (var along = -station.Config.platformLength + 4f; along < -3f; along += 3.5f + (float)random.NextDouble() * 3f)
-                {
-                    var name = PlatformProps[kind++ % PlatformProps.Length];
-                    if (PlaceProp(station.transform, root, name, along, temp, random))
-                        placed++;
-                }
-                foreach (var collider in temp)
-                    UnityEngine.Object.DestroyImmediate(collider);
-                EditorUtility.SetDirty(station.gameObject);
-            }
-            Physics.SyncTransforms();
-            UnityEditor.SceneManagement.EditorSceneManager.MarkAllScenesDirty();
-            UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
-            Debug.Log($"[Art] POLY: на платформах расставлено деталей: {placed}");
-        }
-
-        static bool PlaceProp(Transform station, Transform root, string name, float along, System.Collections.Generic.List<MeshCollider> hall, System.Random random)
-        {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{PolyRoot}/Prefab/{name}.prefab");
-            if (prefab == null)
-            {
-                Debug.LogWarning("[Art] В POLY нет " + name);
-                return false;
-            }
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root);
-            PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            foreach (var collider in go.GetComponentsInChildren<Collider>(true))
-                UnityEngine.Object.DestroyImmediate(collider);
-
-            // Платформа слева, край -1.45. Пассажиры ждут у дверей в зоне остановки, до 3.4 м от края:
-            // там детали стоят за ними, на остальной платформе — ближе к краю, чтобы их было видно из кабины.
-            var spots = along > -QueueZone ? new[] { -5.3f, -5.9f, -6.6f, -4.95f } : new[] { -3.1f, -3.6f, -2.75f, -4.3f, -5.3f };
-            foreach (var x in spots)
-            {
-                go.transform.localPosition = new Vector3(x, 0f, along);
-                go.transform.localRotation = Quaternion.Euler(0f, 90f + (float)random.NextDouble() * 6f - 3f, 0f);
-                var bounds = Bounds(go);
-                go.transform.position += Vector3.up * (station.TransformPoint(Vector3.zero).y - bounds.min.y);
-                bounds = Bounds(go);
-                if (!FloorUnder(bounds.center) || Blocked(bounds, hall))
-                    continue;
-                return true;
-            }
-            UnityEngine.Object.DestroyImmediate(go);
-            return false;
-        }
-
-        static Bounds Bounds(GameObject go)
-        {
-            var bounds = new Bounds(go.transform.position, Vector3.zero);
-            foreach (var renderer in go.GetComponentsInChildren<Renderer>())
-                bounds.Encapsulate(renderer.bounds);
-            return bounds;
-        }
-
-        static bool FloorUnder(Vector3 point)
-        {
-            return Physics.Raycast(point + Vector3.up * 0.5f, Vector3.down, out var hit, 4f) && hit.point.y > point.y - 3f && Mathf.Abs(hit.normal.y) > 0.9f;
-        }
-
-        static bool Blocked(Bounds bounds, System.Collections.Generic.List<MeshCollider> hall)
-        {
-            var center = bounds.center + Vector3.up * 0.1f;
-            var half = bounds.extents + new Vector3(0.15f, -0.08f, 0.15f);
-            foreach (var hit in Physics.OverlapBox(center, half))
-            {
-                if (hit is MeshCollider mesh && hall.Contains(mesh))
-                    return true;
-            }
-            return false;
         }
 
         // --- Шрифт экранов ---
