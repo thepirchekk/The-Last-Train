@@ -1,0 +1,33 @@
+{
+  "fbx": "MetroTube.fbx",
+  "materials": [
+    {
+      "name": "metro_decor",
+      "baseMap": "metro_decor_base.jpg",
+      "normalMap": "metro_decor_normal.jpg",
+      "emissionMap": "metro_decor_emission.jpg",
+      "maskMap": "metro_decor_mask.png"
+    },
+    {
+      "name": "pipes",
+      "baseMap": "pipes_base.jpg",
+      "normalMap": "pipes_normal.jpg",
+      "emissionMap": "",
+      "maskMap": "pipes_mask.png"
+    },
+    {
+      "name": "ground_part",
+      "baseMap": "ground_part_base.jpg",
+      "normalMap": "ground_part_normal.jpg",
+      "emissionMap": "",
+      "maskMap": "ground_part_mask.png"
+    },
+    {
+      "name": "walls",
+      "baseMap": "walls_base.jpg",
+      "normalMap": "walls_normal.jpg",
+      "emissionMap": "",
+      "maskMap": "walls_mask.png"
+    }
+  ]
+}

@@ -43,14 +43,14 @@ namespace LastTrain.Cockpit
             }
             else
             {
-                _text.Append(station.IsFinal ? "КОНЕЧНАЯ: " : "СЛЕДУЮЩАЯ: ").AppendLine(station.DisplayName);
+                _text.AppendLine(station.IsFinal ? "КОНЕЧНАЯ:" : "СЛЕДУЮЩАЯ:").AppendLine(station.DisplayName);
                 var distance = route.DistanceToStop;
                 if (distance >= 0f)
-                    _text.Append("ДО ОСТАНОВКИ ").Append(distance.ToString(distance < 20f ? "0.0" : "0")).Append(" м");
+                    _text.Append("ДО ОСТАНОВКИ ").Append(distance.ToString(distance < 20f ? "0.0" : "0")).AppendLine(" м");
                 else
-                    _text.Append("ПЕРЕКАТ +").Append((-distance).ToString("0.0")).Append(" м");
-                _text.AppendLine(station.PlatformSide == DoorSide.Right ? "   ДВЕРИ ПРАВЫЕ" : "   ДВЕРИ ЛЕВЫЕ");
-                _text.Append(Status(station));
+                    _text.Append("ПЕРЕКАТ +").Append((-distance).ToString("0.0")).AppendLine(" м");
+                var status = Status(station);
+                _text.Append(string.IsNullOrEmpty(status) ? (station.PlatformSide == DoorSide.Right ? "ДВЕРИ ПРАВЫЕ" : "ДВЕРИ ЛЕВЫЕ") : status);
             }
 
             if (label != null)

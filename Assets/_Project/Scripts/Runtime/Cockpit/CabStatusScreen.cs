@@ -38,8 +38,8 @@ namespace LastTrain.Cockpit
             if (horn != null)
                 _text.Append("ВОЗДУХ  ").Append(Mathf.RoundToInt(horn.AirFraction * 100f)).Append('%').AppendLine();
             if (doors != null)
-                _text.Append("ДВЕРИ  Л: ").Append(DoorText(doors.GetState(DoorSide.Left)))
-                    .Append("  П: ").Append(DoorText(doors.GetState(DoorSide.Right))).AppendLine();
+                _text.Append("ДВЕРИ Л: ").AppendLine(DoorText(doors.GetState(DoorSide.Left)))
+                    .Append("ДВЕРИ П: ").AppendLine(DoorText(doors.GetState(DoorSide.Right)));
             _text.Append("КРЫША  ").Append(RoofText());
             label.text = _text.ToString();
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace LastTrain.Cockpit
 {
     /// <summary>
-    /// Короткие сообщения в поле зрения (GDD, раздел 17): «ПЕРЕГОН N», «СТАНЦИЯ …», финал.
+    /// Короткие сообщения в поле зрения (GDD, раздел 17).
     /// Источники не знают про экран: CabMessageDisplay подписывается сам.
     /// </summary>
     public static class CabMessages

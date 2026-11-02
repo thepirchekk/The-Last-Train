@@ -14,11 +14,5 @@ namespace LastTrain.Tests
             Assert.That(DriverInstruments.NotchText(-3), Is.EqualTo("ТОРМОЗ 3"));
             Assert.That(DriverInstruments.NotchText(ThrottleNotch.Emergency), Is.EqualTo("ЭКСТРЕННОЕ"));
         }
-
-        [Test]
-        public void RunMessages_FormatSegments()
-        {
-            Assert.That(RunMessages.SegmentText(0), Is.EqualTo("ПЕРЕГОН 1"));
-        }
     }
 }

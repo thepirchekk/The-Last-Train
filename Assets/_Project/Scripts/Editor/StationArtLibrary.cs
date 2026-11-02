@@ -149,6 +149,23 @@ namespace LastTrain.EditorTools
         const float RightScreenX = 0.37f;
         const float ScreenTextInset = 0.135f;
 
+        /// <summary>Текст центрального и правого экранов: отступ от центра экрана и высоты строк на центральном.</summary>
+        public static void PlaceScreenText(Transform cab, float centerInset, float rightInset, float stationAlong, float passengersAlong, float hintAlong)
+        {
+            var station = cab.Find("Station Display");
+            if (station != null)
+                station.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - centerInset, stationAlong), ScreenTilt);
+            var passengers = cab.Find("Passenger Display");
+            if (passengers != null)
+                passengers.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - centerInset, passengersAlong), ScreenTilt);
+            var hint = cab.Find("Hint Display");
+            if (hint != null)
+                hint.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - centerInset, hintAlong), ScreenTilt);
+            var status = cab.Find("Status Screen");
+            if (status != null)
+                status.SetLocalPositionAndRotation(ScreenPoint(RightScreenX - rightInset, 0f), ScreenTilt);
+        }
+
         static readonly string[] CabHidden =
         {
             "Shell/Dash", "Shell/Seat", "Throttle Pedestal/Body", "Debug Readout", "Roof Threat Panel",

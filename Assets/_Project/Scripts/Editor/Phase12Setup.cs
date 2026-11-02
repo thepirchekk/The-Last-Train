@@ -1,6 +1,5 @@
 using LastTrain.Cockpit;
 using LastTrain.Core;
-using LastTrain.Monsters;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -115,15 +114,6 @@ namespace LastTrain.EditorTools
                 var so = new SerializedObject(display);
                 so.FindProperty("label").objectReferenceValue = label;
                 so.ApplyModifiedPropertiesWithoutUndo();
-            }
-
-            if (Object.FindAnyObjectByType<RunMessages>() == null)
-            {
-                var segments = Object.FindAnyObjectByType<SegmentManager>();
-                var go = new GameObject("Run Messages");
-                if (segments != null)
-                    go.transform.SetParent(segments.transform.parent, false);
-                go.AddComponent<RunMessages>();
             }
 
             EditorSceneManager.MarkSceneDirty(scene);

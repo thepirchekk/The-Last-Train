@@ -1224,7 +1224,7 @@ Transform:
   m_GameObject: {fileID: 680389694021163153}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.028}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.028}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1255,7 +1255,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1289,18 +1289,18 @@ TextMesh:
   m_GameObject: {fileID: 680389694021163153}
   m_Text: "\u041F\u0418\u0422\u0410\u041D\u0418\u0415"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &683123951674928698
 GameObject:
   m_ObjectHideFlags: 0
@@ -1449,7 +1449,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1483,18 +1483,18 @@ TextMesh:
   m_GameObject: {fileID: 765553878236242228}
   m_Text: "\u0411\u0414\u0418\u0422\u0415\u041B\u042C\u041D\u041E\u0421\u0422\u042C"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &782474945500451716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1643,7 +1643,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1677,18 +1677,18 @@ TextMesh:
   m_GameObject: {fileID: 815694187227251165}
   m_Text: 3
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287430528
+    rgba: 3864947051
 --- !u!1 &841032925566658983
 GameObject:
   m_ObjectHideFlags: 0
@@ -2084,7 +2084,7 @@ Transform:
   m_GameObject: {fileID: 960811060455320354}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.185, y: 0.001, z: 0.095}
+  m_LocalPosition: {x: 0.185, y: -0.0115, z: 0.095}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2115,7 +2115,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2149,18 +2149,18 @@ TextMesh:
   m_GameObject: {fileID: 960811060455320354}
   m_Text: "\u0413\u041E\u0422\u041E\u0412"
   m_OffsetZ: 0
-  m_CharacterSize: 0.002
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &984893078420594435
 GameObject:
   m_ObjectHideFlags: 0
@@ -2587,7 +2587,7 @@ Transform:
   m_GameObject: {fileID: 1071629417684147172}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.024}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2618,7 +2618,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2652,18 +2652,18 @@ TextMesh:
   m_GameObject: {fileID: 1071629417684147172}
   m_Text: "\u0417\u0410\u041A\u0420. \u041B"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &1101506504179711244
 GameObject:
   m_ObjectHideFlags: 0
@@ -3001,7 +3001,7 @@ Transform:
   m_GameObject: {fileID: 1158392478716152799}
   serializedVersion: 2
   m_LocalRotation: {x: 0.34202015, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: 0.235, y: 0.952716, z: 0.815808}
+  m_LocalPosition: {x: 0.255, y: 0.952716, z: 0.815808}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3032,7 +3032,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3066,18 +3066,18 @@ TextMesh:
   m_GameObject: {fileID: 1158392478716152799}
   m_Text: "\u0420\u0410\u0417\u0420\u042F\u0414"
   m_OffsetZ: 0
-  m_CharacterSize: 0.003
-  m_LineSpacing: 1.25
+  m_CharacterSize: 0.0072
+  m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4289986457
+    rgba: 4284940096
 --- !u!114 &154417361270148453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3489,7 +3489,7 @@ Transform:
   m_GameObject: {fileID: 1345311367479477718}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.024}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3520,7 +3520,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3554,18 +3554,18 @@ TextMesh:
   m_GameObject: {fileID: 1345311367479477718}
   m_Text: "\u041E\u0422\u041A\u0420. \u041B"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &1403963844266332137
 GameObject:
   m_ObjectHideFlags: 0
@@ -3943,7 +3943,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3977,18 +3977,18 @@ TextMesh:
   m_GameObject: {fileID: 1495855679471398266}
   m_Text: 1
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287430528
+    rgba: 3864947051
 --- !u!1 &1500978388569229402
 GameObject:
   m_ObjectHideFlags: 0
@@ -4406,10 +4406,10 @@ MonoBehaviour:
   hullLabel: {fileID: 7795690368378675774}
   train: {fileID: 0}
   hull: {fileID: 0}
-  tractionColor: {r: 0.45, g: 1, b: 0.45, a: 1}
-  coastColor: {r: 0.85, g: 0.85, b: 0.8, a: 1}
-  brakeColor: {r: 1, g: 0.6, b: 0.2, a: 1}
-  emergencyColor: {r: 1, g: 0.2, b: 0.15, a: 1}
+  tractionColor: {r: 0.25, g: 1, b: 0.4, a: 1}
+  coastColor: {r: 0.25, g: 1, b: 0.4, a: 1}
+  brakeColor: {r: 0.25, g: 1, b: 0.4, a: 1}
+  emergencyColor: {r: 0.25, g: 1, b: 0.4, a: 1}
   refreshInterval: 0.1
 --- !u!114 &7764009555716444875
 MonoBehaviour:
@@ -6277,7 +6277,7 @@ Transform:
   m_GameObject: {fileID: 2498651390017510644}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.028}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.028}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6308,7 +6308,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6342,18 +6342,18 @@ TextMesh:
   m_GameObject: {fileID: 2498651390017510644}
   m_Text: "\u0422\u041E\u0420\u041C\u041E\u0417\n\u0413\u041E\u0422\u041E\u0412"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &2543176217641287617
 GameObject:
   m_ObjectHideFlags: 0
@@ -6651,7 +6651,7 @@ Transform:
   m_GameObject: {fileID: 2709602948572241679}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.07, y: 0.001, z: 0.088}
+  m_LocalPosition: {x: 0.07, y: -0.0115, z: 0.088}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6682,7 +6682,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6716,18 +6716,18 @@ TextMesh:
   m_GameObject: {fileID: 2709602948572241679}
   m_Text: "\u0412\u041E\u0417\u0414\u0423\u0425"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &2715282584441324945
 GameObject:
   m_ObjectHideFlags: 0
@@ -12819,7 +12819,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12853,18 +12853,18 @@ TextMesh:
   m_GameObject: {fileID: 3209923436208454125}
   m_Text: B2
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4285762815
+    rgba: 3864947051
 --- !u!1 &3227889855497606122
 GameObject:
   m_ObjectHideFlags: 0
@@ -13193,7 +13193,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13227,18 +13227,18 @@ TextMesh:
   m_GameObject: {fileID: 3253869701888336765}
   m_Text: E
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4285762815
+    rgba: 3864947051
 --- !u!1 &3316837072900722919
 GameObject:
   m_ObjectHideFlags: 0
@@ -13647,7 +13647,7 @@ Transform:
   m_GameObject: {fileID: 3473148850270702393}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.026}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.026}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13678,7 +13678,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -13712,18 +13712,18 @@ TextMesh:
   m_GameObject: {fileID: 3473148850270702393}
   m_Text: "\u0418\u041D\u0424\u041E\u0420\u041C\u0410\u0422\u041E\u0420"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &3485951281662324266
 GameObject:
   m_ObjectHideFlags: 0
@@ -14015,7 +14015,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14049,18 +14049,18 @@ TextMesh:
   m_GameObject: {fileID: 3498302894448319803}
   m_Text: "\u0422\u042F\u0413\u0410"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0018
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &3555841710494352016
 GameObject:
   m_ObjectHideFlags: 0
@@ -14178,7 +14178,7 @@ Transform:
   m_GameObject: {fileID: 3593852368888446264}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.028}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.028}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14209,7 +14209,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14243,18 +14243,18 @@ TextMesh:
   m_GameObject: {fileID: 3593852368888446264}
   m_Text: "\u0426\u0415\u041F\u0418\n\u0423\u041F\u0420\u0410\u0412\u041B\u0415\u041D\u0418\u042F"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &3641017629531829612
 GameObject:
   m_ObjectHideFlags: 0
@@ -14552,7 +14552,7 @@ Transform:
   m_GameObject: {fileID: 3787859862565076075}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.06, y: 0.001, z: 0.088}
+  m_LocalPosition: {x: -0.06, y: -0.0115, z: 0.088}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14583,7 +14583,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14617,18 +14617,18 @@ TextMesh:
   m_GameObject: {fileID: 3787859862565076075}
   m_Text: "\u0411\u0410\u0422\u0410\u0420\u0415\u042F"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &3884199275666856985
 GameObject:
   m_ObjectHideFlags: 0
@@ -20464,7 +20464,7 @@ Transform:
   m_GameObject: {fileID: 4338472358156727319}
   serializedVersion: 2
   m_LocalRotation: {x: 0.34202015, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: -0.11500001, y: 0.983356, z: 0.841528}
+  m_LocalPosition: {x: -0.11500001, y: 0.97569597, z: 0.83509797}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -21766,7 +21766,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21800,18 +21800,18 @@ TextMesh:
   m_GameObject: {fileID: 4989629952914280209}
   m_Text: PASSENGERS 0
   m_OffsetZ: 0
-  m_CharacterSize: 0.0021
+  m_CharacterSize: 0.0056
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4289986457
+    rgba: 4284940096
 --- !u!114 &5194905435477096154
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21885,7 +21885,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21919,18 +21919,18 @@ TextMesh:
   m_GameObject: {fileID: 4992576191940504421}
   m_Text: "\u043A\u043C/\u0447"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0018
+  m_CharacterSize: 0.0052
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 4284940096
 --- !u!1 &5021285711101629538
 GameObject:
   m_ObjectHideFlags: 0
@@ -21989,7 +21989,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -22023,18 +22023,18 @@ TextMesh:
   m_GameObject: {fileID: 5021285711101629538}
   m_Text: NEXT
   m_OffsetZ: 0
-  m_CharacterSize: 0.0021
+  m_CharacterSize: 0.0056
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4294963865
+    rgba: 4284940096
 --- !u!1 &5038487722754171930
 GameObject:
   m_ObjectHideFlags: 0
@@ -22835,7 +22835,7 @@ Transform:
   m_GameObject: {fileID: 5453540598794081471}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.024}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -22866,7 +22866,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -22900,18 +22900,18 @@ TextMesh:
   m_GameObject: {fileID: 5453540598794081471}
   m_Text: "\u041E\u0422\u041A\u0420. \u041F"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &5516799224682587410
 GameObject:
   m_ObjectHideFlags: 0
@@ -23526,7 +23526,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23560,18 +23560,18 @@ TextMesh:
   m_GameObject: {fileID: 5683455372522918193}
   m_Text: "\u041F\u0420\u041E\u0427\u041D\u041E\u0421\u0422\u042C 100%"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0018
+  m_CharacterSize: 0.0052
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 4284940096
 --- !u!1 &5712684914092087635
 GameObject:
   m_ObjectHideFlags: 0
@@ -23759,7 +23759,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23793,18 +23793,18 @@ TextMesh:
   m_GameObject: {fileID: 5724202120627526131}
   m_Text: "\u041F\u0423\u0422\u0418 \u2014"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0024
+  m_CharacterSize: 0.0068
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 4284940096
 --- !u!1 &5725394825686313432
 GameObject:
   m_ObjectHideFlags: 0
@@ -24427,7 +24427,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24461,18 +24461,18 @@ TextMesh:
   m_GameObject: {fileID: 5989652661282480297}
   m_Text: 2
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4287430528
+    rgba: 3864947051
 --- !u!1 &6031504631457039334
 GameObject:
   m_ObjectHideFlags: 0
@@ -24500,7 +24500,7 @@ Transform:
   m_GameObject: {fileID: 6031504631457039334}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.055, y: 0.001, z: 0.097}
+  m_LocalPosition: {x: 0.055, y: -0.0115, z: 0.097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24531,7 +24531,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24565,18 +24565,18 @@ TextMesh:
   m_GameObject: {fileID: 6031504631457039334}
   m_Text: "\u0414\u0412\u0415\u0420\u0418 \u041F"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &6033969362198972262
 GameObject:
   m_ObjectHideFlags: 0
@@ -25470,7 +25470,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25504,18 +25504,18 @@ TextMesh:
   m_GameObject: {fileID: 6309319464507852798}
   m_Text: B1
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4285762815
+    rgba: 3864947051
 --- !u!1 &6337472938399275870
 GameObject:
   m_ObjectHideFlags: 0
@@ -26236,7 +26236,7 @@ Transform:
   m_GameObject: {fileID: 6564224075544742425}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.058}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.058}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26267,7 +26267,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26301,18 +26301,18 @@ TextMesh:
   m_GameObject: {fileID: 6564224075544742425}
   m_Text: "\u0420\u0410\u0417\u0420\u042F\u0414"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &6676008006447370950
 GameObject:
   m_ObjectHideFlags: 0
@@ -26604,7 +26604,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26638,18 +26638,18 @@ TextMesh:
   m_GameObject: {fileID: 6768822302453101064}
   m_Text: 0
   m_OffsetZ: 0
-  m_CharacterSize: 0.0065
+  m_CharacterSize: 0.019
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4284930559
+    rgba: 4284940096
 --- !u!1 &6769120031822050467
 GameObject:
   m_ObjectHideFlags: 0
@@ -26851,7 +26851,7 @@ Transform:
   m_GameObject: {fileID: 6853304522126223114}
   serializedVersion: 2
   m_LocalRotation: {x: 0.34202015, y: 0, z: 0, w: 0.9396927}
-  m_LocalPosition: {x: -0.11500001, y: 0.900628, z: 0.772084}
+  m_LocalPosition: {x: -0.11500001, y: 0.908288, z: 0.77851397}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26882,7 +26882,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26916,18 +26916,18 @@ TextMesh:
   m_GameObject: {fileID: 6853304522126223114}
   m_Text: STARTUP
   m_OffsetZ: 0
-  m_CharacterSize: 0.0019
+  m_CharacterSize: 0.0052
   m_LineSpacing: 1
   m_Anchor: 3
   m_Alignment: 0
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4284930559
+    rgba: 4284940096
 --- !u!1 &6910867677403152906
 GameObject:
   m_ObjectHideFlags: 0
@@ -27225,7 +27225,7 @@ Transform:
   m_GameObject: {fileID: 7127667659053051935}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -0.055, y: 0.001, z: 0.097}
+  m_LocalPosition: {x: -0.055, y: -0.0115, z: 0.097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27256,7 +27256,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27290,18 +27290,18 @@ TextMesh:
   m_GameObject: {fileID: 7127667659053051935}
   m_Text: "\u0414\u0412\u0415\u0420\u0418 \u041B"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &7149085417763627609
 GameObject:
   m_ObjectHideFlags: 0
@@ -32743,7 +32743,7 @@ Transform:
   m_GameObject: {fileID: 7329690779557375561}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.032}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.032}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32774,7 +32774,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -32808,18 +32808,18 @@ TextMesh:
   m_GameObject: {fileID: 7329690779557375561}
   m_Text: "\u0413\u0423\u0414\u041E\u041A"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &7372772129470600017
 GameObject:
   m_ObjectHideFlags: 0
@@ -33441,7 +33441,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33475,18 +33475,18 @@ TextMesh:
   m_GameObject: {fileID: 7572219038062367938}
   m_Text: N
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 3864947051
 --- !u!1 &7583030190883862301
 GameObject:
   m_ObjectHideFlags: 0
@@ -33635,7 +33635,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33669,18 +33669,18 @@ TextMesh:
   m_GameObject: {fileID: 7615658347496553716}
   m_Text: B3
   m_OffsetZ: 0
-  m_CharacterSize: 0.0016
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4285762815
+    rgba: 3864947051
 --- !u!1 &7638789056035019794
 GameObject:
   m_ObjectHideFlags: 0
@@ -34899,7 +34899,7 @@ Transform:
   m_GameObject: {fileID: 7989730985541372539}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.001, z: -0.024}
+  m_LocalPosition: {x: 0, y: -0.0115, z: -0.024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -34930,7 +34930,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: 6531adec21ba9684abc17924fabb3265, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -34964,18 +34964,18 @@ TextMesh:
   m_GameObject: {fileID: 7989730985541372539}
   m_Text: "\u0417\u0410\u041A\u0420. \u041F"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0022
+  m_CharacterSize: 0.0015
   m_LineSpacing: 1
   m_Anchor: 1
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 76c0df4df52580d45887001d6b6bc8eb, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 3864947051
 --- !u!1 &7995433312332459288
 GameObject:
   m_ObjectHideFlags: 0
@@ -37647,7 +37647,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 196a9f509ea7e044d8c69c2b220c7593, type: 2}
+  - {fileID: 2100000, guid: b33d51956cce7544c83d47e6aa83533e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -37681,18 +37681,18 @@ TextMesh:
   m_GameObject: {fileID: 8927826012350127781}
   m_Text: "\u0412\u042B\u0411\u0415\u0413"
   m_OffsetZ: 0
-  m_CharacterSize: 0.0024
+  m_CharacterSize: 0.0068
   m_LineSpacing: 1
   m_Anchor: 4
   m_Alignment: 1
   m_TabSize: 4
-  m_FontSize: 64
+  m_FontSize: 0
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: a729da605ff94bf43b8b9dea6b1d9bd9, type: 3}
   m_Color:
     serializedVersion: 2
-    rgba: 4291615193
+    rgba: 4284940096
 --- !u!1 &8951409451497759678
 GameObject:
   m_ObjectHideFlags: 0
