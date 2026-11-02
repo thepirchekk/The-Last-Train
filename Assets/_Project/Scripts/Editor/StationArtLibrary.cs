@@ -141,6 +141,222 @@ namespace LastTrain.EditorTools
             Debug.Log($"[Art] Пасхалки: {entries.Count} гостей привязаны к станциям");
         }
 
+        // Экраны лежат на наклонной панели пульта (ArtSource/Blender/cab_console.py): центр на высоте 0.945 и глубине 0.825, наклон 40°.
+        static Vector3 ScreenPoint(float x, float along) => new(x, 0.945f + 0.766f * along + 0.643f * 0.012f, 0.825f + 0.643f * along - 0.766f * 0.012f);
+        static readonly Quaternion ScreenTilt = Quaternion.Euler(40f, 0f, 0f);
+        const float LeftScreenX = -0.33f;
+        const float CenterScreenX = 0.02f;
+        const float RightScreenX = 0.37f;
+        const float ScreenTextInset = 0.135f;
+
+        static readonly string[] CabHidden =
+        {
+            "Shell/Dash", "Shell/Seat", "Throttle Pedestal/Body", "Debug Readout", "Roof Threat Panel",
+            "Station Display/Lamp_BrakeHint", "Main Instruments/Backplate",
+            "Tools Console/Lamp_Charge1", "Tools Console/Lamp_Charge2", "Tools Console/Lamp_Charge3", "Tools Console/Battery Label",
+            "Tools Console/Air Gauge", "Tools Console/Air Label",
+            "Door Console/Lamp_DoorsLeft", "Door Console/Lamp_DoorsRight", "Door Console/DOORS L Label", "Door Console/DOORS R Label",
+            "Throttle Pedestal/Notch E", "Throttle Pedestal/Notch B3", "Throttle Pedestal/Notch B2", "Throttle Pedestal/Notch B1",
+            "Throttle Pedestal/Notch N", "Throttle Pedestal/Notch 1", "Throttle Pedestal/Notch 2", "Throttle Pedestal/Notch 3"
+        };
+
+        /// <summary>
+        /// Кабина в стиле поезда «Москва»: модель пульта из cab_console.py, кнопки и рукоятка на столе,
+        /// вся информация на трёх экранах. Логика приборов не меняется, переставляются только их объекты.
+        /// </summary>
+        [MenuItem("Last Train/Art/Apply Cab Console")]
+        public static void ApplyCab()
+        {
+            const string folder = ProjectPaths.Root + "/Art/Cab";
+            var spec = JsonUtility.FromJson<StationSpec>(File.ReadAllText(folder + "/console.json"));
+            PrepareModel(folder, spec);
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "/" + spec.fbx);
+
+            var root = PrefabUtility.LoadPrefabContents(Phase3CabBuilder.CabPrefabPath);
+            try
+            {
+                var cab = root.transform;
+                var old = cab.Find("Console Art");
+                if (old != null)
+                    UnityEngine.Object.DestroyImmediate(old.gameObject);
+                var art = (GameObject)PrefabUtility.InstantiatePrefab(model, cab);
+                art.name = "Console Art";
+                art.transform.localPosition = Vector3.zero;
+                art.transform.localRotation = model.transform.localRotation;
+
+                foreach (var path in CabHidden)
+                {
+                    var part = cab.Find(path);
+                    if (part != null)
+                        part.gameObject.SetActive(false);
+                }
+                foreach (Transform child in cab)
+                {
+                    if (child.name == "Stand")
+                        child.gameObject.SetActive(false);
+                }
+
+                // Органы управления на столе, в зоне досягаемости рук.
+                Place(cab, "Throttle Pedestal", new Vector3(-0.26f, 0f, 0.46f), Quaternion.identity);
+                FaceDriver(cab, "Startup Console", 0.04f, 0.42f, 0f, ConsoleElevation);
+                FaceDriver(cab, "Tools Console", 0.49f, 0.475f, SideConsoleYaw, ConsoleElevation, 0.08f);
+                FaceDriver(cab, "Door Console", 0.39f, 0.33f, SideConsoleYaw, FrontTierElevation);
+                FaceDriver(cab, "Informant Panel", -0.52f, 0.28f, -SideConsoleYaw, FrontTierElevation);
+                var guardRing = cab.Find("Tools Console/Button_shock/Guard Ring");
+                if (guardRing != null)
+                {
+                    guardRing.localPosition = new Vector3(0f, -0.0125f, 0f);
+                    guardRing.localScale = new Vector3(0.1f, 0.002f, 0.1f);
+                }
+                var shockLabel = cab.Find("Tools Console/Button_shock/Label");
+                if (shockLabel != null)
+                    shockLabel.localPosition = new Vector3(shockLabel.localPosition.x, shockLabel.localPosition.y, -0.058f);
+                TranslateLabels(cab);
+
+                // Левый экран: скорость, ступень, прочность, лампа «ПУТИ».
+                Place(cab, "Main Instruments", ScreenPoint(LeftScreenX, 0f), ScreenTilt);
+
+                // Центральный экран: станция, пассажиры, шаги запуска.
+                var stationText = cab.Find("Station Display/Text");
+                var stationRoot = cab.Find("Station Display");
+                stationRoot.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - ScreenTextInset, 0.04f), ScreenTilt);
+                stationText.localPosition = Vector3.zero;
+                ScreenText(stationText.GetComponent<TextMesh>(), 0.0021f, new Color(0.6f, 0.95f, 1f));
+                var passengers = cab.Find("Passenger Display");
+                passengers.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - ScreenTextInset, -0.03f), ScreenTilt);
+                foreach (var text in passengers.GetComponentsInChildren<TextMesh>(true))
+                    ScreenText(text, 0.0021f, new Color(0.6f, 1f, 0.7f));
+                var hint = cab.Find("Startup Console/Hint Display") ?? cab.Find("Hint Display");
+                if (hint != null)
+                {
+                    hint.SetParent(cab, false);
+                    hint.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - ScreenTextInset, -0.068f), ScreenTilt);
+                    ScreenText(hint.GetComponent<TextMesh>(), 0.0019f, new Color(1f, 0.85f, 0.4f));
+                }
+
+                // Правый экран: заряды, воздух, двери, крыша.
+                var oldStatus = cab.Find("Status Screen");
+                if (oldStatus != null)
+                    UnityEngine.Object.DestroyImmediate(oldStatus.gameObject);
+                var status = GrayboxKit.Label("Status Screen", cab, ScreenPoint(RightScreenX - ScreenTextInset, 0f), ScreenTilt, "РАЗРЯД", 0.003f, new Color(0.6f, 1f, 0.7f));
+                ScreenText(status, 0.003f, new Color(0.6f, 1f, 0.7f));
+                status.lineSpacing = 1.25f;
+                var screen = status.gameObject.AddComponent<LastTrain.Cockpit.CabStatusScreen>();
+                var so = new SerializedObject(screen);
+                so.FindProperty("label").objectReferenceValue = status;
+                so.FindProperty("shock").objectReferenceValue = root.GetComponentInChildren<LastTrain.Tools.ShockSystem>(true);
+                so.FindProperty("horn").objectReferenceValue = root.GetComponentInChildren<LastTrain.Tools.HornSystem>(true);
+                so.FindProperty("doors").objectReferenceValue = root.GetComponentInChildren<LastTrain.Train.TrainDoors>(true);
+                so.ApplyModifiedPropertiesWithoutUndo();
+
+                PrefabUtility.SaveAsPrefabAsset(root, Phase3CabBuilder.CabPrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            Debug.Log("[Art] Кабина: пульт и экраны поставлены");
+        }
+
+        const float DeskHeight = 0.735f;
+        const float ConsoleElevation = 40f;
+        const float FrontTierElevation = 65f;
+        const float SideConsoleYaw = 35f;
+
+        /// <summary>
+        /// Пульт к машинисту: боковые повёрнуты на один угол, поэтому края идут ровно, а не вразнобой.
+        /// Передний ярус лежит почти плоско, чтобы не заслонять задний.
+        /// Ближний край касается стола, под плитой — основание, чтобы пульт не висел в воздухе.
+        /// </summary>
+        static void FaceDriver(Transform cab, string name, float x, float z, float yaw, float elevation, float raise = 0f)
+        {
+            var part = cab.Find(name);
+            if (part == null)
+            {
+                Debug.LogWarning("[Art] В кабине нет " + name);
+                return;
+            }
+            var slab = part.Find("Slab");
+            var depth = slab != null ? slab.localScale.z : 0.2f;
+            var rotation = Quaternion.Euler(elevation - 90f, yaw, 0f);
+            var normal = rotation * Vector3.up;
+            var lift = raise + 0.012f + depth * 0.5f * Mathf.Sqrt(1f - normal.y * normal.y);
+            part.SetLocalPositionAndRotation(new Vector3(x, DeskHeight + lift, z), rotation);
+
+            var oldBase = part.Find("Base");
+            if (oldBase != null)
+                UnityEngine.Object.DestroyImmediate(oldBase.gameObject);
+            if (slab != null)
+            {
+                // Длина основания: от плиты вдоль её нормали до стола под дальним, самым высоким краем.
+                var length = (lift + depth * 0.5f * Mathf.Sqrt(1f - normal.y * normal.y)) / normal.y + 0.02f;
+                GrayboxKit.Primitive(PrimitiveType.Cube, "Base", part, slab.localPosition + new Vector3(0f, -0.01f - length * 0.5f, 0f), new Vector3(slab.localScale.x, length, slab.localScale.z), GrayboxKit.HousingMaterial);
+            }
+        }
+
+        static readonly System.Collections.Generic.Dictionary<string, string> LabelTranslations = new()
+        {
+            { "MAIN POWER", "ПИТАНИЕ" },
+            { "CONTROL CIRCUITS", "ЦЕПИ\nУПРАВЛЕНИЯ" },
+            { "BRAKE REL READY", "ТОРМОЗ\nГОТОВ" },
+            { "READY", "ГОТОВ" },
+            { "TRACTION", "ТЯГА" },
+            { "DEADMAN", "БДИТЕЛЬНОСТЬ" },
+            { "SHOCK", "РАЗРЯД" },
+            { "HORN (HOLD)", "ГУДОК" },
+            { "INFORM", "ИНФОРМАТОР" },
+            { "OPEN L", "ОТКР. Л" },
+            { "CLOSE L", "ЗАКР. Л" },
+            { "OPEN R", "ОТКР. П" },
+            { "CLOSE R", "ЗАКР. П" },
+            { "DOORS L", "ДВЕРИ Л" },
+            { "DOORS R", "ДВЕРИ П" },
+            { "BATTERY", "БАТАРЕЯ" },
+            { "AIR", "ВОЗДУХ" },
+            { "TAIL", "ХВОСТ" },
+            { "MID", "СЕРЕДИНА" },
+            { "CAB", "КАБИНА" },
+        };
+
+        static readonly string[] StartupTitles = { "ПИТАНИЕ", "ЦЕПИ УПРАВЛЕНИЯ", "ТОРМОЗ ГОТОВ" };
+
+        /// <summary>Русские надписи кнопок и шагов запуска. Сравнение без учёта переносов строк в старых подписях.</summary>
+        static void TranslateLabels(Transform cab)
+        {
+            foreach (var text in cab.GetComponentsInChildren<TextMesh>(true))
+            {
+                if (LabelTranslations.TryGetValue(text.text.Replace('\n', ' ').Trim(), out var russian))
+                    text.text = russian;
+            }
+            var startup = cab.GetComponentInChildren<LastTrain.Cockpit.StartupSequenceController>(true);
+            if (startup == null)
+                return;
+            var so = new SerializedObject(startup);
+            var steps = so.FindProperty("steps");
+            for (var i = 0; i < steps.arraySize && i < StartupTitles.Length; i++)
+                steps.GetArrayElementAtIndex(i).FindPropertyRelative("title").stringValue = StartupTitles[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void Place(Transform cab, string name, Vector3 position, Quaternion rotation)
+        {
+            var part = cab.Find(name);
+            if (part != null)
+                part.SetLocalPositionAndRotation(position, rotation);
+            else
+                Debug.LogWarning("[Art] В кабине нет " + name);
+        }
+
+        static void ScreenText(TextMesh text, float size, Color color)
+        {
+            if (text == null)
+                return;
+            text.characterSize = size;
+            text.color = color;
+            text.anchor = TextAnchor.MiddleLeft;
+            text.alignment = TextAlignment.Left;
+        }
+
         /// <summary>Обычные пассажиры из guests.py (режим crowd) вместо капсул: каждый ожидающий получает случайный облик.</summary>
         [MenuItem("Last Train/Art/Apply Crowd Passengers")]
         public static void ApplyCrowd()

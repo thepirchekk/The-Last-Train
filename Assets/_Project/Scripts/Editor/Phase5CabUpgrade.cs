@@ -21,7 +21,7 @@ namespace LastTrain.EditorTools
         static readonly float[] DoorCenters = { -3.5f, -8f, -12.5f, -17f };
 
         static readonly Color DoorLampColor = new(1f, 0.8f, 0.2f);
-        static readonly Color BrakeLampColor = new(1f, 0.35f, 0.1f);
+
 
         public static void Upgrade()
         {
@@ -193,13 +193,10 @@ namespace LastTrain.EditorTools
             var label = GrayboxKit.Label("Text", display, Vector3.zero, Quaternion.identity, "NEXT", 0.0028f, new Color(0.6f, 0.95f, 1f));
             label.anchor = TextAnchor.MiddleLeft;
             label.alignment = TextAlignment.Left;
-            var brakeLamp = IndicatorLampFactory.Create(display, "BrakeHint", new Vector3(-0.04f, 0f, 0f), BrakeLampColor, 0.024f);
-            brakeLamp.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
 
             var component = display.gameObject.AddComponent<StationApproachDisplay>();
             var so = new SerializedObject(component);
             so.FindProperty("label").objectReferenceValue = label;
-            so.FindProperty("brakeLamp").objectReferenceValue = brakeLamp;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
     }

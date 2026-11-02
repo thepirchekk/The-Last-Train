@@ -57,6 +57,8 @@ namespace LastTrain.Cockpit
             if (fillRenderer == null)
                 return;
             var color = Fraction <= lowThreshold ? lowColor : normalColor;
+            // Шкала может быть выключена (данные на экране пульта) и не прошла Awake.
+            _block ??= new MaterialPropertyBlock();
             fillRenderer.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             _block.SetColor(EmissionColorId, color * emission);

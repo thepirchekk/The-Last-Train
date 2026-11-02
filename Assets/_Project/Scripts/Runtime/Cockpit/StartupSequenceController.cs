@@ -142,7 +142,7 @@ namespace LastTrain.Cockpit
                 readyLamp.SetMode(IsComplete ? LampMode.On : LampMode.Off);
 
             if (hintLabel != null)
-                hintLabel.text = IsComplete ? "READY - TRACTION UNLOCKED" : $"STARTUP {CurrentStepIndex + 1}/{steps.Length}: {steps[CurrentStepIndex].title}";
+                hintLabel.text = IsComplete ? "ГОТОВ - ТЯГА РАЗБЛОКИРОВАНА" : $"ЗАПУСК {CurrentStepIndex + 1}/{steps.Length}: {steps[CurrentStepIndex].title}";
         }
 
         void Play(AudioClip clip)

@@ -16,11 +16,9 @@ namespace LastTrain.Tests
         }
 
         [Test]
-        public void RunMessages_FormatSegmentsAndStations()
+        public void RunMessages_FormatSegments()
         {
             Assert.That(RunMessages.SegmentText(0), Is.EqualTo("ПЕРЕГОН 1"));
-            Assert.That(RunMessages.StationText("Сокольники", false), Is.EqualTo("СТАНЦИЯ «Сокольники»"));
-            Assert.That(RunMessages.StationText("Парк культуры", true), Is.EqualTo("ПАРК КУЛЬТУРЫ"));
         }
     }
 }

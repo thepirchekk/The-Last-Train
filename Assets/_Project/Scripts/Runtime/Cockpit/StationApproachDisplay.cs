@@ -7,16 +7,14 @@ namespace LastTrain.Cockpit
 {
     /// <summary>
     /// Прибор подъезда к станции (RoadMap, Фаза 5): следующая станция, расстояние до знака «СТОП»
-    /// и подсказка, какой ступенью тормозить, чтобы встать в допуск. Лампа «ТОРМОЗ» мигает, когда пора тормозить.
+    /// и что делать на станции. Текст выводится на центральный экран пульта.
     /// </summary>
     public sealed class StationApproachDisplay : MonoBehaviour
     {
         [SerializeField] TextMesh label;
-        [SerializeField] IndicatorLamp brakeLamp;
         [SerializeField] RouteManager route;
         [SerializeField] TrainController train;
         [Tooltip("С какого требуемого замедления показывать подсказку торможения, м/с²")]
-        [SerializeField, Min(0f)] float hintThreshold = 0.3f;
         [SerializeField, Min(0.05f)] float refreshInterval = 0.1f;
 
         float _nextRefresh;
@@ -39,58 +37,37 @@ namespace LastTrain.Cockpit
 
             var station = route.Current;
             _text.Clear();
-            var brakeHint = false;
             if (station == null || route.Phase == StationPhase.Completed)
             {
-                _text.Append("ROUTE COMPLETE");
+                _text.Append("МАРШРУТ ПРОЙДЕН");
             }
             else
             {
-                _text.Append(station.IsFinal ? "FINAL: " : "NEXT: ").AppendLine(station.DisplayName);
+                _text.Append(station.IsFinal ? "КОНЕЧНАЯ: " : "СЛЕДУЮЩАЯ: ").AppendLine(station.DisplayName);
                 var distance = route.DistanceToStop;
                 if (distance >= 0f)
-                    _text.Append("STOP IN ").Append(distance.ToString(distance < 20f ? "0.0" : "0")).Append(" m");
+                    _text.Append("ДО ОСТАНОВКИ ").Append(distance.ToString(distance < 20f ? "0.0" : "0")).Append(" м");
                 else
-                    _text.Append("OVERRUN +").Append((-distance).ToString("0.0")).Append(" m");
-                _text.Append("   DOORS ").AppendLine(station.PlatformSide == DoorSide.Right ? "RIGHT" : "LEFT");
-                _text.Append(Hint(station, distance, out brakeHint));
+                    _text.Append("ПЕРЕКАТ +").Append((-distance).ToString("0.0")).Append(" м");
+                _text.AppendLine(station.PlatformSide == DoorSide.Right ? "   ДВЕРИ ПРАВЫЕ" : "   ДВЕРИ ЛЕВЫЕ");
+                _text.Append(Status(station));
             }
 
             if (label != null)
                 label.text = _text.ToString();
-            if (brakeLamp != null)
-                brakeLamp.SetMode(brakeHint ? LampMode.Blink : LampMode.Off);
         }
 
-        string Hint(StationController station, float distance, out bool brakeHint)
+        /// <summary>Что происходит на станции. Подсказок, какой ступенью тормозить, нет: это решает машинист.</summary>
+        string Status(StationController station)
         {
-            brakeHint = false;
-            switch (route.Phase)
-            {
-                case StationPhase.Boarding:
-                    return "BOARDING - CLOSE DOORS TO DEPART";
-                case StationPhase.Creeping when !train.IsStopped || route.CurrentQuality == StopQuality.Short:
-                    return "CREEP TO STOP SIGN";
-            }
-
+            if (route.Phase == StationPhase.Boarding)
+                return "ПОСАДКА - ЗАКРОЙТЕ ДВЕРИ";
+            if (route.Phase == StationPhase.Creeping && (!train.IsStopped || route.CurrentQuality == StopQuality.Short))
+                return "ПОДЪЕЗД МАЛЫМ ХОДОМ";
             var quality = route.CurrentQuality;
             if (train.IsStopped && quality is StopQuality.Precise or StopQuality.Overrun)
-                return quality == StopQuality.Precise ? "IN ZONE - OPEN DOORS" : "OVERRUN - OPEN DOORS (SLOW BOARDING)";
-            if (distance <= 0f || train.IsStopped)
-                return string.Empty;
-
-            var config = train.Config;
-            var needed = train.Speed * train.Speed / (2f * Mathf.Max(0.5f, distance));
-            if (needed < hintThreshold)
-                return string.Empty;
-
-            brakeHint = true;
-            for (var i = 0; i < config.brakeDecelerations.Length; i++)
-            {
-                if (needed <= config.brakeDecelerations[i])
-                    return "BRAKE B" + (i + 1);
-            }
-            return needed <= config.emergencyDeceleration ? "EMERGENCY BRAKE!" : "CANNOT STOP IN ZONE";
+                return quality == StopQuality.Precise ? "В ЗОНЕ - ОТКРОЙТЕ ДВЕРИ" : "ПЕРЕКАТ - ОТКРОЙТЕ ДВЕРИ";
+            return string.Empty;
         }
     }
 }

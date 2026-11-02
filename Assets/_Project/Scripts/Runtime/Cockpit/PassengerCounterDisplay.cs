@@ -30,21 +30,21 @@ namespace LastTrain.Cockpit
             _nextRefresh = Time.unscaledTime + refreshInterval;
 
             _text.Clear();
-            _text.Append("PASSENGERS ").Append(passengers.OnBoard);
+            _text.Append("ПАССАЖИРЫ ").Append(passengers.OnBoard);
             if (passengers.TotalDelivered > 0)
-                _text.Append("   DELIVERED ").Append(passengers.TotalDelivered);
+                _text.Append("   ДОВЕЗЕНО ").Append(passengers.TotalDelivered);
             if (passengers.TotalLost > 0)
-                _text.Append("   LOST ").Append(passengers.TotalLost);
+                _text.Append("   ПОТЕРЯНО ").Append(passengers.TotalLost);
 
             if (passengers.IsBoarding)
             {
                 _text.AppendLine();
                 if (passengers.BoardingBlocked)
-                    _text.Append("PANIC - PASSENGERS WON'T BOARD");
+                    _text.Append("ПАНИКА - НЕ САДЯТСЯ");
                 else if (passengers.WaitingCount == 0)
-                    _text.Append("ALL ABOARD - CLOSE DOORS");
+                    _text.Append("ВСЕ СЕЛИ");
                 else
-                    _text.Append("BOARDING ").Append(passengers.BoardedThisStop).Append(" / ").Append(passengers.BoardingTarget);
+                    _text.Append("ПОСАДКА ").Append(passengers.BoardedThisStop).Append(" / ").Append(passengers.BoardingTarget);
             }
             label.text = _text.ToString();
         }

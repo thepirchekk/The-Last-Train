@@ -42,7 +42,7 @@ namespace LastTrain.EditorTools
 
                 // Большая кнопка «Разряд» в защитном кольце и кнопка «Гудок» с удержанием (GDD, раздел 7.3).
                 var shockButton = CockpitButtonFactory.Create(console, new CockpitButtonFactory.Spec { id = "shock", label = "SHOCK", radius = 0.034f, color = new Color(0.9f, 0.12f, 0.08f) }, new Vector3(-0.06f, 0f, -0.02f));
-                GrayboxKit.Primitive(PrimitiveType.Cylinder, "Guard Ring", shockButton.transform, new Vector3(0f, -0.004f, 0f), new Vector3(0.1f, 0.006f, 0.1f), GrayboxKit.MetalMaterial);
+                GrayboxKit.Primitive(PrimitiveType.Cylinder, "Guard Ring", shockButton.transform, new Vector3(0f, -0.0125f, 0f), new Vector3(0.1f, 0.002f, 0.1f), GrayboxKit.MetalMaterial);
                 var hornButton = CockpitButtonFactory.Create(console, new CockpitButtonFactory.Spec { id = "horn", label = "HORN (HOLD)", mode = ButtonMode.Hold, radius = 0.026f, color = new Color(0.95f, 0.55f, 0.1f) }, new Vector3(0.07f, 0f, -0.02f));
 
                 var chargeLamps = new IndicatorLamp[3];
