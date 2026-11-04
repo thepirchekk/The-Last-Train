@@ -7,7 +7,8 @@ using UnityEngine;
 namespace LastTrain.Score
 {
     /// <summary>
-    /// Итоговая статистика (GDD, раздел 15) на экране перед машинистом и кнопка «В МЕНЮ».
+    /// Итог поездки (GDD, раздел 15): на центральном экране пульта (CabScreenMenu) с пунктами «ГЛАВНОЕ МЕНЮ» и «ЗАНОВО»,
+    /// без кабины — на панели перед машинистом с кнопкой «В МЕНЮ».
     /// Появляется с паузой после конца поездки, чтобы игрок увидел разрушение или прибытие.
     /// </summary>
     public sealed class ResultsScreen : MonoBehaviour
@@ -26,7 +27,7 @@ namespace LastTrain.Score
         [SerializeField] Color victoryColor = new(0.45f, 1f, 0.5f);
         [SerializeField] Color defeatColor = new(1f, 0.3f, 0.2f);
 
-        public bool IsShown => panel != null && panel.activeSelf;
+        public bool IsShown => panel != null && panel.activeSelf || LastTrain.Cockpit.CabScreenMenu.Instance != null && LastTrain.Cockpit.CabScreenMenu.Instance.Current == LastTrain.Cockpit.CabScreenMenu.Page.Results;
 
         void Awake()
         {
@@ -65,6 +66,14 @@ namespace LastTrain.Score
 
         public void Show(RunStats stats)
         {
+            // Итог показывается на центральном экране пульта, как меню паузы; плавающая панель — запасной вариант без кабины.
+            var cabMenu = LastTrain.Cockpit.CabScreenMenu.Instance;
+            if (cabMenu != null)
+            {
+                cabMenu.ShowResults(stats);
+                GameManager.Instance?.TrySetState(GameState.Results);
+                return;
+            }
             if (panel == null)
                 return;
             PlaceInFrontOfViewer();

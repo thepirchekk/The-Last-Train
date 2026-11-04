@@ -25,6 +25,8 @@ namespace LastTrain.Monsters
         [Tooltip("На каком расстоянии впереди поезда Громила выходит на пути, м")]
         [SerializeField, Min(30f)] float bruteMinAhead = 110f;
         [SerializeField, Min(30f)] float bruteMaxAhead = 150f;
+        [Tooltip("Новая Громила не раньше, чем через столько секунд после предыдущей, и только когда предыдущая ушла")]
+        [SerializeField, Min(0f)] float bruteMinInterval = 40f;
 
         [Header("Перегон")]
         [Tooltip("Последние метры перегона перед залом станции без новых монстров")]
@@ -43,6 +45,7 @@ namespace LastTrain.Monsters
         int _next;
         int _startedLeg = -1;
         float _lastSpawnTime = -999f;
+        float _lastBruteTime = -999f;
         float _ambushAt = -1f;
 
         public int LegIndex { get; private set; } = -1;
@@ -132,7 +135,10 @@ namespace LastTrain.Monsters
             var entry = _plan[_next];
             if (train.Distance < entry.TriggerDistance)
                 return;
-            if (MonsterController.Active.Count >= Current.maxActive || Time.time - _lastSpawnTime < Current.spawnIntervalMin * 0.5f)
+            // Отложенные из-за лимита монстры выходят не пачкой, а с полным интервалом.
+            if (MonsterController.Active.Count >= Current.maxActive || Time.time - _lastSpawnTime < Current.spawnIntervalMin)
+                return;
+            if (entry.Kind == MonsterKind.Brute && !BruteAllowed())
                 return;
 
             var spawned = entry.Kind == MonsterKind.Crawler
@@ -143,7 +149,22 @@ namespace LastTrain.Monsters
             if (!spawned)
                 return;
             _lastSpawnTime = Time.time;
+            if (entry.Kind == MonsterKind.Brute)
+                _lastBruteTime = Time.time;
             SpawnedThisLeg++;
+        }
+
+        /// <summary>Громилы не идут сериями: не чаще bruteMinInterval и никогда двое на путях сразу.</summary>
+        bool BruteAllowed()
+        {
+            if (Time.time - _lastBruteTime < bruteMinInterval)
+                return false;
+            foreach (var monster in MonsterController.Active)
+            {
+                if (monster.Kind == MonsterKind.Brute)
+                    return false;
+            }
+            return true;
         }
 
         /// <summary>Громила выходит на пути впереди поезда, но не ближе зала следующей станции.</summary>

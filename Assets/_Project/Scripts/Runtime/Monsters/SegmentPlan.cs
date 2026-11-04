@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using LastTrain.Config;
 
@@ -5,7 +6,7 @@ namespace LastTrain.Monsters
 {
     /// <summary>
     /// План перегона: какие монстры и на какой дистанции пути выпускаются. Монстры распределяются
-    /// равномерно по полезной части перегона в случайном порядке. Без MonoBehaviour — проверяется тестами.
+    /// равномерно по полезной части перегона, Громилы — вразбивку между Ползунами. Без MonoBehaviour — проверяется тестами.
     /// </summary>
     public static class SegmentPlan
     {
@@ -30,15 +31,18 @@ namespace LastTrain.Monsters
             if (config == null || config.isQuiet || config.TotalMonsters == 0)
                 return result;
 
+            // Громилы раскладываются равномерно между Ползунами, а не перемешиваются случайно:
+            // при случайном порядке две Громилы шли подряд. Случайный только сдвиг всей раскладки.
+            var total = config.crawlerCount + config.bruteCount;
             var kinds = new List<MonsterKind>();
-            for (var i = 0; i < config.crawlerCount; i++)
+            for (var i = 0; i < total; i++)
                 kinds.Add(MonsterKind.Crawler);
-            for (var i = 0; i < config.bruteCount; i++)
-                kinds.Add(MonsterKind.Brute);
-            for (var i = kinds.Count - 1; i > 0; i--)
+            if (config.bruteCount > 0)
             {
-                var j = random.Next(i + 1);
-                (kinds[i], kinds[j]) = (kinds[j], kinds[i]);
+                var gap = (float)total / config.bruteCount;
+                var shift = (float)random.NextDouble() * 0.5f + 0.25f;
+                for (var k = 0; k < config.bruteCount; k++)
+                    kinds[Math.Min(total - 1, (int)((k + shift) * gap))] = MonsterKind.Brute;
             }
 
             var span = to > from ? to - from : 0f;

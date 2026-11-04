@@ -65,6 +65,8 @@ namespace LastTrain.Core
                 platform.AddComponent<LastTrain.Motion.MockMotionPlatform>();
             platform.SetActive(true);
 
+            Fader = gameObject.AddComponent<ScreenFader>();
+
             Save = new SaveService();
             Save.Load();
             Save.Data.launchCount++;
@@ -133,6 +135,13 @@ namespace LastTrain.Core
             }));
         }
 
+        /// <summary>«Заново» с экрана итога: та же новая поездка, что и из главного меню.</summary>
+        public void RestartRun()
+        {
+            Save.Save();
+            StartNewRun();
+        }
+
         public void ReturnToMenu()
         {
             if (IsLoadingScene || !TrySetState(GameState.ReturningToMenu))
@@ -162,12 +171,27 @@ namespace LastTrain.Core
                 yield break;
             }
 
+            // Сцена грузится в фоне, пока виден экран загрузки; затем затемнение, переключение и проявление.
+            operation.allowSceneActivation = false;
+            while (operation.progress < 0.9f)
+                yield return null;
+            yield return Fader.FadeTo(1f, FadeOutTime);
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            operation.allowSceneActivation = true;
             while (!operation.isDone)
                 yield return null;
 
             IsLoadingScene = false;
             onLoaded?.Invoke();
+            yield return Fader.FadeTo(0f, FadeInTime);
         }
+
+        /// <summary>Затемнение при смене сцен.</summary>
+        public ScreenFader Fader { get; private set; }
+
+        const float FadeOutTime = 0.6f;
+        const float FadeInTime = 0.8f;
 
         void OnStateChanged(GameState previous, GameState next)
         {

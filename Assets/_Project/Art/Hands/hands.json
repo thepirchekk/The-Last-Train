@@ -1,0 +1,42 @@
+{
+  "key": "DriverHands",
+  "fbx": "DriverHands.fbx",
+  "materials": [
+    {
+      "name": "M_Hands_Glove",
+      "color": [
+        0.055,
+        0.055,
+        0.06
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.38,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Hands_Shirt",
+      "color": [
+        0.55,
+        0.68,
+        0.84
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.2,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Hands_Button",
+      "color": [
+        0.9,
+        0.9,
+        0.88
+      ],
+      "metallic": 0.0,
+      "smoothness": 0.6,
+      "texture": null,
+      "emission": null
+    }
+  ]
+}

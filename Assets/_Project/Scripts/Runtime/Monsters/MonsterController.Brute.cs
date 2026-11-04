@@ -14,11 +14,15 @@ namespace LastTrain.Monsters
     /// </summary>
     public sealed partial class MonsterController : IHornTarget
     {
-        const float BruteEmergeDuration = 1.2f;
         const float StunSwayDuration = 1f;
-        const float RetreatDuration = 1.4f;
+        /// <summary>Шаг Громилы при выходе на пути и уходе в нишу, м/с: под анимацию ходьбы.</summary>
+        const float BruteWalkSpeed = 1.3f;
+        /// <summary>Скорость разворота корпуса, градусов в секунду: поворачивается плавно, а не рывком.</summary>
+        const float BruteTurnSpeed = 150f;
+        /// <summary>Пока корпус не довернулся до направления на столько градусов, Громила не шагает.</summary>
+        const float BruteWalkAngle = 35f;
         const float RamDuration = 0.9f;
-        const float NicheOffset = 2.2f;
+        const float NicheOffset = 2.0f;
         /// <summary>Нос поезда впереди точки TrainController.Distance (пол под сиденьем).</summary>
         const float TrainNoseOffset = 1.1f;
         /// <summary>Ниже этой скорости поезд упирается в Громилу без тарана.</summary>
@@ -31,15 +35,31 @@ namespace LastTrain.Monsters
         float _bruteSide;
         float _stunnedUntil;
         float _waitingTime;
-        float _lateralFrom;
         /// <summary>Вернуться на пути после оглушения, если поезд так и не проехал. Ушедший сам — не возвращается.</summary>
         bool _returnAfterStun;
 
+        Quaternion _facing;
+
         static Quaternion FacingTrain => Quaternion.Euler(0f, 180f, 0f);
+
+        /// <summary>Лицом к нише: туда уходит; от ниши к путям — оттуда выходит.</summary>
+        Quaternion FacingNiche => Quaternion.Euler(0f, _bruteSide > 0f ? 90f : -90f, 0f);
+        Quaternion FacingTrack => Quaternion.Euler(0f, _bruteSide > 0f ? -90f : 90f, 0f);
+
+        /// <summary>Доворачивает корпус к цели с ограниченной скоростью и ставит Громилу на путь. Вернёт true, когда смотрит почти туда.</summary>
+        bool TurnTowards(Quaternion target, float deltaTime)
+        {
+            _facing = Quaternion.RotateTowards(_facing, target, BruteTurnSpeed * deltaTime);
+            PlaceOnTrack(_facing);
+            return Quaternion.Angle(_facing, target) < BruteWalkAngle;
+        }
 
         public Vector3 Position => transform.position + Vector3.up * 1.5f;
         public bool CanBeStunned => Kind == MonsterKind.Brute && State is MonsterState.Spawn or MonsterState.Idle or MonsterState.Charge;
         public bool IsBlockingTrack => Kind == MonsterKind.Brute && State is MonsterState.Idle or MonsterState.Charge;
+
+        /// <summary>Дошёл до ниши и стоит, хотя ещё в Retreat: анимация покоя вместо шага.</summary>
+        public bool IsStandingStill => Kind == MonsterKind.Brute && State == MonsterState.Retreat && Mathf.Abs(Lateral - _bruteSide * NicheOffset) < 0.01f;
 
         /// <summary>Сколько метров от носа поезда до Громилы.</summary>
         public float GapToTrainNose => _context != null ? TrackDistance - (_context.Train.Distance + TrainNoseOffset) : float.PositiveInfinity;
@@ -47,10 +67,10 @@ namespace LastTrain.Monsters
         void BeginBrute()
         {
             _bruteSide = Lateral >= 0f ? 1f : -1f;
-            _lateralFrom = Lateral;
             _waitingTime = 0f;
             _stunnedUntil = 0f;
             _returnAfterStun = false;
+            _facing = FacingTrack;
             SetState(MonsterState.Spawn);
             PlayOneShot(roarClip);
             if (_context.Horn != null)
@@ -64,12 +84,17 @@ namespace LastTrain.Monsters
             {
                 case MonsterState.Spawn:
                 {
-                    // Выходит из ниши на пути.
-                    var t = Mathf.Clamp01(StateTime / BruteEmergeDuration);
-                    Lateral = Mathf.Lerp(_lateralFrom, 0f, Mathf.SmoothStep(0f, 1f, t));
-                    PlaceOnTrack(FacingTrain);
-                    if (t >= 1f)
+                    // Выходит из ниши на пути лицом по ходу шага, на путях разворачивается к поезду.
+                    if (Mathf.Abs(Lateral) > 0.01f)
+                    {
+                        if (TurnTowards(FacingTrack, deltaTime))
+                            Lateral = Mathf.MoveTowards(Lateral, 0f, BruteWalkSpeed * deltaTime);
+                    }
+                    else if (TurnTowards(FacingTrain, deltaTime) && Quaternion.Angle(_facing, FacingTrain) < 2f)
+                    {
+                        _facing = FacingTrain;
                         SetState(MonsterState.Idle);
+                    }
                     break;
                 }
 
@@ -86,7 +111,8 @@ namespace LastTrain.Monsters
 
                     if (State == MonsterState.Charge && train.Speed > 1f)
                         TrackDistance -= _config.moveSpeed * _aggression * deltaTime;
-                    PlaceOnTrack(FacingTrain);
+                    _facing = FacingTrain;
+                    PlaceOnTrack(_facing);
                     body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(StateTime * (State == MonsterState.Charge ? 6f : 1.5f)) * 3f);
 
                     // Поезд остановился перед Громилой (экстренное торможение) — постоит и уйдёт с путей.
@@ -109,7 +135,8 @@ namespace LastTrain.Monsters
 
                 case MonsterState.Stunned:
                     // Закрывает уши и шатается.
-                    PlaceOnTrack(FacingTrain);
+                    _facing = FacingTrain;
+                    PlaceOnTrack(_facing);
                     body.localRotation = Quaternion.Euler(Mathf.Sin(StateTime * 4f) * 6f, 0f, Mathf.Sin(StateTime * 7f) * 14f);
                     if (StateTime >= StunSwayDuration)
                         BeginRetreat(_stunnedUntil - Time.time);
@@ -117,11 +144,12 @@ namespace LastTrain.Monsters
 
                 case MonsterState.Retreat:
                 {
-                    var t = Mathf.Clamp01(StateTime / RetreatDuration);
-                    Lateral = Mathf.Lerp(_lateralFrom, _bruteSide * NicheOffset, Mathf.SmoothStep(0f, 1f, t));
-                    PlaceOnTrack(Quaternion.Euler(0f, _bruteSide > 0f ? 90f : -90f, 0f));
+                    // Сначала разворачивается к нише, потом уходит шагом.
                     body.localRotation = Quaternion.identity;
-                    if (!think || t < 1f)
+                    var niche = _bruteSide * NicheOffset;
+                    if (TurnTowards(FacingNiche, deltaTime))
+                        Lateral = Mathf.MoveTowards(Lateral, niche, BruteWalkSpeed * deltaTime);
+                    if (!think || Mathf.Abs(Lateral - niche) > 0.01f)
                         break;
 
                     if (train.Distance - TrackDistance > _config.despawnBehindDistance)
@@ -131,7 +159,6 @@ namespace LastTrain.Monsters
                     else if (_returnAfterStun && Time.time >= _stunnedUntil && GapToTrainNose > 25f && !train.IsStopped)
                     {
                         // Поезд так и не проехал — оглушение прошло, Громила снова выходит на пути.
-                        _lateralFrom = Lateral;
                         SetState(MonsterState.Spawn);
                         PlayOneShot(roarClip);
                     }
@@ -179,7 +206,6 @@ namespace LastTrain.Monsters
         void BeginRetreat(float remainingStun)
         {
             _stunnedUntil = Time.time + Mathf.Max(0f, remainingStun);
-            _lateralFrom = Lateral;
             SetState(MonsterState.Retreat);
         }
 

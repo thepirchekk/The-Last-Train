@@ -164,6 +164,9 @@ namespace LastTrain.EditorTools
             var status = cab.Find("Status Screen");
             if (status != null)
                 status.SetLocalPositionAndRotation(ScreenPoint(RightScreenX - rightInset, 0f), ScreenTilt);
+            var menu = cab.Find("Screen Menu");
+            if (menu != null)
+                menu.SetLocalPositionAndRotation(ScreenPoint(CenterScreenX - centerInset, 0f), ScreenTilt);
         }
 
         static readonly string[] CabHidden =
@@ -424,6 +427,65 @@ namespace LastTrain.EditorTools
         /// Модели монстров из ArtSource/Blender/monsters.py внутрь Body префабов: капсулы-заглушки выключаются,
         /// анимацию по-прежнему даёт MonsterController (он двигает Body).
         /// </summary>
+        static readonly string[] HandGraybox = { "Palm", "Knuckles", "Thumb", "Index Finger", "Cuff", "Poke Tip/Tip" };
+
+        /// <summary>Руки в перчатках из ArtSource/Blender/driver_hands.py вместо кубиков: поза «палец» и кулак при захвате.</summary>
+        [MenuItem("Last Train/Art/Apply Driver Hands")]
+        public static void ApplyHands()
+        {
+            const string folder = ProjectPaths.Root + "/Art/Hands";
+            var spec = JsonUtility.FromJson<StationSpec>(File.ReadAllText(folder + "/hands.json"));
+            PrepareModel(folder, spec);
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "/" + spec.fbx);
+            const string rigPath = ProjectPaths.Prefabs + "/XR Rig (Seated).prefab";
+            var root = PrefabUtility.LoadPrefabContents(rigPath);
+            try
+            {
+                foreach (var hand in root.GetComponentsInChildren<LastTrain.XR.HandController>(true))
+                {
+                    var visual = hand.transform.Find("Hand Visual");
+                    foreach (var name in HandGraybox)
+                    {
+                        var part = visual.Find(name);
+                        var renderer = part != null ? part.GetComponent<Renderer>() : null;
+                        if (renderer != null)
+                            renderer.enabled = false;
+                    }
+                    var old = visual.Find("Hand Art");
+                    if (old != null)
+                        UnityEngine.Object.DestroyImmediate(old.gameObject);
+                    var art = (GameObject)PrefabUtility.InstantiatePrefab(model, visual);
+                    PrefabUtility.UnpackPrefabInstance(art, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                    art.name = "Hand Art";
+                    art.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    var prefix = hand.Side == LastTrain.XR.HandSide.Left ? "HandLeft_" : "HandRight_";
+                    for (var i = art.transform.childCount - 1; i >= 0; i--)
+                    {
+                        var child = art.transform.GetChild(i);
+                        if (!child.name.StartsWith(prefix, StringComparison.Ordinal))
+                            UnityEngine.Object.DestroyImmediate(child.gameObject);
+                    }
+                    foreach (var renderer in art.GetComponentsInChildren<Renderer>(true))
+                        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    var point = art.transform.Find(prefix + "Point");
+                    var fist = art.transform.Find(prefix + "Fist");
+                    fist.gameObject.SetActive(false);
+                    var pose = visual.GetComponent<LastTrain.XR.HandPose>() ?? visual.gameObject.AddComponent<LastTrain.XR.HandPose>();
+                    var so = new SerializedObject(pose);
+                    so.FindProperty("hand").objectReferenceValue = hand;
+                    so.FindProperty("point").objectReferenceValue = point.gameObject;
+                    so.FindProperty("fist").objectReferenceValue = fist.gameObject;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, rigPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            Debug.Log("[Art] Руки машиниста в перчатках поставлены на контроллеры");
+        }
+
         [MenuItem("Last Train/Art/Apply Monster Models")]
         public static void ApplyMonsters()
         {

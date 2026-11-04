@@ -158,9 +158,10 @@ namespace LastTrain.Tests
             Assert.AreEqual(MonsterState.Stunned, _brute.State, "Гудок оглушает Громилу");
             Assert.AreEqual(1, _stuns, "Оглушение видно ScoreManager");
 
-            yield return new WaitForSeconds(2.6f);
+            // Секунда шатания, разворот к стене и шаг до ниши в 2 м от оси пути.
+            yield return new WaitForSeconds(4f);
             Assert.AreEqual(MonsterState.Retreat, _brute.State);
-            Assert.Greater(Mathf.Abs(_brute.Lateral), 2f, "Ушёл в нишу тоннеля");
+            Assert.Greater(Mathf.Abs(_brute.Lateral), 1.9f, "Ушёл в нишу тоннеля");
 
             yield return new WaitForSeconds(10f);
             Assert.AreEqual(100f, _hull.Current, "Поезд проехал без удара");
@@ -172,7 +173,8 @@ namespace LastTrain.Tests
         {
             // Поезд встал (экстренное торможение) в 30 м перед Громилой.
             yield return SpawnAheadAndApproach(30f, 0f);
-            yield return new WaitForSeconds(_bruteConfig.reactionTime * 2f + 2f);
+            // Выход из ниши шагом с разворотом к поезду — около 2.5 с, потом ожидание перед стоящим поездом.
+            yield return new WaitForSeconds(_bruteConfig.reactionTime * 2f + 4f);
             Assert.AreEqual(MonsterState.Retreat, _brute.State, "Перед стоящим поездом Громила уходит с путей");
             Assert.AreEqual(100f, _hull.Current);
 

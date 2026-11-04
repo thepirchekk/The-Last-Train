@@ -19,7 +19,7 @@ namespace LastTrain.Core
             { GameState.StationStop, new[] { GameState.Driving, GameState.TrainDestroyed, GameState.ReturningToMenu } },
             { GameState.TrainDestroyed, new[] { GameState.Results, GameState.ReturningToMenu } },
             { GameState.Arrival, new[] { GameState.Results, GameState.ReturningToMenu } },
-            { GameState.Results, new[] { GameState.ReturningToMenu } },
+            { GameState.Results, new[] { GameState.ReturningToMenu, GameState.LoadingMetro } },
             { GameState.ReturningToMenu, new[] { GameState.MainMenu } },
         };
 

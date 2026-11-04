@@ -16,6 +16,7 @@ namespace LastTrain.EditorTools
         const string TubeFolder = ProjectPaths.Root + "/Art/MetroTube";
         const string SegmentPrefabPath = ProjectPaths.Prefabs + "/Tunnel Segment (graybox).prefab";
         const string TubeArtName = "Art (Blender)";
+        const float TubeSmoothness = 0.12f;
         static readonly string[] DetailParts = { "Detail Passage", "Detail Lab" };
 
         /// <summary>На сколько метров сдвинуть боковые детали к стене: свод круглый, стены дальше старых ±2.4.</summary>
@@ -84,11 +85,17 @@ namespace LastTrain.EditorTools
                 material.SetColor("_BaseColor", Color.white);
                 material.SetTexture("_BumpMap", Texture(m.normalMap, false, true));
                 material.EnableKeyword("_NORMALMAP");
-                material.SetTexture("_MetallicGlossMap", Texture(m.maskMap, false, false));
-                material.EnableKeyword("_METALLICSPECGLOSSMAP");
+                // Без металлика и почти матово: в свете фар тюбинги и трубы не бликуют.
+                material.SetTexture("_MetallicGlossMap", null);
+                material.DisableKeyword("_METALLICSPECGLOSSMAP");
+                material.SetFloat("_Metallic", 0f);
+                material.SetFloat("_Smoothness", TubeSmoothness);
+                material.SetFloat("_SpecularHighlights", 0f);
+                material.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+                material.SetFloat("_EnvironmentReflections", 0f);
+                material.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
                 material.SetTexture("_OcclusionMap", Texture(m.maskMap, false, false));
                 material.EnableKeyword("_OCCLUSIONMAP");
-                material.SetFloat("_Smoothness", 1f);
                 material.SetFloat("_Cull", (float)CullMode.Off);
                 if (!string.IsNullOrEmpty(m.emissionMap))
                 {
@@ -193,22 +200,36 @@ namespace LastTrain.EditorTools
                 var entryZ = station.transform.InverseTransformPoint(track.EvaluatePose(entry).position).z;
                 var exitZ = station.transform.InverseTransformPoint(track.EvaluatePose(exit).position).z;
 
-                var keep = Mathf.RoundToInt((exitZ - entryZ) / SegmentLength);
-                var walls = new System.Collections.Generic.List<Transform>();
-                var index = 0;
+                // Секции зала бывают по 4, 6 и 6.5 м: шаг берём у самой станции и чуть растягиваем секции,
+                // чтобы целое их число ровно заполнило зал между торцами без щелей и наложений.
+                var sections = new System.Collections.Generic.List<Transform>();
                 foreach (Transform child in root)
                 {
                     if (child.name.StartsWith("Section ", StringComparison.Ordinal))
-                    {
-                        if (index >= keep)
-                            walls.Add(child);
-                        else
-                            child.localPosition = new Vector3(child.localPosition.x, child.localPosition.y, entryZ + index * SegmentLength);
-                        index++;
-                    }
+                        sections.Add(child);
                 }
-                foreach (var extra in walls)
-                    UnityEngine.Object.DestroyImmediate(extra.gameObject);
+                sections.Sort((a, b) => a.localPosition.z.CompareTo(b.localPosition.z));
+                var span = exitZ - entryZ;
+                var step = sections.Count > 1 ? (sections[1].localPosition.z - sections[0].localPosition.z) / sections[0].localScale.z : SegmentLength;
+                var count = Mathf.Max(1, Mathf.RoundToInt(span / step));
+                var stretch = span / (count * step);
+                while (sections.Count < count)
+                {
+                    var copy = UnityEngine.Object.Instantiate(sections[^1].gameObject, root);
+                    copy.name = $"Section {sections.Count:00}";
+                    sections.Add(copy.transform);
+                }
+                for (var i = 0; i < sections.Count; i++)
+                {
+                    if (i >= count)
+                    {
+                        UnityEngine.Object.DestroyImmediate(sections[i].gameObject);
+                        continue;
+                    }
+                    var s = sections[i];
+                    s.localPosition = new Vector3(s.localPosition.x, s.localPosition.y, entryZ + i * step * stretch);
+                    s.localScale = new Vector3(1f, 1f, stretch);
+                }
 
                 var firstZ = float.MaxValue;
                 foreach (Transform child in root)
@@ -328,6 +349,7 @@ namespace LastTrain.EditorTools
             var root = PrefabUtility.LoadPrefabContents(CabPrefabPath);
             try
             {
+                EnsureScreenMenu(root.transform);
                 ApplyScreenFont(root.transform);
                 ApplyPanelFont(root.transform);
                 PrefabUtility.SaveAsPrefabAsset(root, CabPrefabPath);
@@ -343,14 +365,14 @@ namespace LastTrain.EditorTools
         const int FontPixelSize = 40;
         const int PanelFontPixelSize = 64;
 
-        static readonly string[] ScreenRoots = { "Main Instruments", "Station Display", "Passenger Display", "Hint Display", "Status Screen" };
+        static readonly string[] ScreenRoots = { "Main Instruments", "Station Display", "Passenger Display", "Hint Display", "Status Screen", "Screen Menu" };
         static readonly string[] PanelRoots = { "Startup Console", "Tools Console", "Door Console", "Informant Panel", "Throttle Pedestal" };
 
         /// <summary>Размер символов на экранах по именам объектов TextMesh.</summary>
         static readonly System.Collections.Generic.Dictionary<string, float> ScreenTextSizes = new()
         {
             { "Speed", 0.019f }, { "Speed Unit", 0.0052f }, { "Notch", 0.0068f }, { "Hull Label", 0.0052f }, { "Track Label", 0.0068f },
-            { "Text", 0.0056f }, { "Passenger Display", 0.0056f }, { "Hint Display", 0.0052f }, { "Status Screen", 0.0072f }
+            { "Text", 0.0056f }, { "Passenger Display", 0.0056f }, { "Hint Display", 0.0052f }, { "Status Screen", 0.0072f }, { "Screen Menu", 0.0056f }
         };
 
         /// <summary>Зелёный электронный цвет текста экранов.</summary>
@@ -367,6 +389,30 @@ namespace LastTrain.EditorTools
         const float SlabSurfaceY = -0.0115f;
 
         const float PanelTextSize = 0.0015f;
+
+        /// <summary>Текст меню паузы и итога на центральном экране; остальные экраны гаснут, пока оно открыто.</summary>
+        static void EnsureScreenMenu(Transform cab)
+        {
+            var label = cab.Find("Screen Menu");
+            if (label == null)
+                label = GrayboxKit.Label("Screen Menu", cab, Vector3.zero, Quaternion.identity, "ПАУЗА", 0.0056f, ScreenGreen).transform;
+            var text = label.GetComponent<TextMesh>();
+            text.anchor = TextAnchor.MiddleLeft;
+            text.alignment = TextAlignment.Left;
+            text.richText = true;
+            text.lineSpacing = 1f;
+            var menu = cab.GetComponent<LastTrain.Cockpit.CabScreenMenu>();
+            if (menu == null)
+                menu = cab.gameObject.AddComponent<LastTrain.Cockpit.CabScreenMenu>();
+            var so = new SerializedObject(menu);
+            so.FindProperty("label").objectReferenceValue = text;
+            var hide = so.FindProperty("hideWhileOpen");
+            var screens = new[] { "Main Instruments", "Station Display", "Passenger Display", "Hint Display", "Status Screen" };
+            hide.arraySize = screens.Length;
+            for (var i = 0; i < screens.Length; i++)
+                hide.GetArrayElementAtIndex(i).objectReferenceValue = cab.Find(screens[i]) != null ? cab.Find(screens[i]).gameObject : null;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         static void ApplyScreenFont(Transform cab)
         {

@@ -105,7 +105,7 @@ namespace LastTrain.Cockpit
             UpdateActiveTip();
 
             var target = 0f;
-            if (!locked)
+            if (!locked && !CabScreenMenu.IsOpen)
             {
                 if (_simulatedHeld)
                     target = pressDepth;

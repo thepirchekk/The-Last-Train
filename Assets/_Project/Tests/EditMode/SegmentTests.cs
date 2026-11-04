@@ -74,6 +74,25 @@ namespace LastTrain.Tests
         }
 
         [Test]
+        public void Plan_NeverPutsBrutesBackToBack()
+        {
+            var config = ScriptableObject.CreateInstance<SegmentConfig>();
+            foreach (var (crawlers, brutes) in new[] { (6, 2), (4, 1), (5, 1), (2, 2), (3, 3) })
+            {
+                config.crawlerCount = crawlers;
+                config.bruteCount = brutes;
+                for (var seed = 0; seed < 50; seed++)
+                {
+                    var plan = SegmentPlan.Build(config, 0f, 700f, new System.Random(seed));
+                    Assert.AreEqual(brutes, plan.Count(e => e.Kind == MonsterKind.Brute), $"{crawlers}+{brutes}, seed {seed}");
+                    for (var i = 1; i < plan.Count; i++)
+                        Assert.IsFalse(plan[i].Kind == MonsterKind.Brute && plan[i - 1].Kind == MonsterKind.Brute, $"Громилы подряд: {crawlers}+{brutes}, seed {seed}");
+                }
+            }
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
         public void Plan_IsEmptyForQuietLeg_AndSafeForShortLeg()
         {
             var config = ScriptableObject.CreateInstance<SegmentConfig>();

@@ -30,6 +30,18 @@ namespace LastTrain.World
         [SerializeField, Range(0f, 0.3f)] float ventChance = 0.05f;
         [SerializeField, Range(0f, 0.3f)] float labChance = 0.025f;
 
+        [Header("Туман в тоннеле")]
+        [SerializeField] bool tunnelFog = true;
+        [SerializeField] Color fogColor = Color.black;
+        [SerializeField, Min(0f)] float fogStart = 20f;
+        [Tooltip("Дальше этой дистанции всё чёрное: меньше keepAhead, чтобы край подгрузки не был виден")]
+        [SerializeField, Min(1f)] float fogEnd = 150f;
+        [Tooltip("За сколько метров от зала станции или депо туман сгущается до полного")]
+        [SerializeField, Min(1f)] float fogTransition = 25f;
+
+        /// <summary>Дистанция тумана, при которой он не заметен (зал станции, депо).</summary>
+        const float ClearFogDistance = 2000f;
+
         readonly Dictionary<int, GameObject> _active = new();
         readonly Stack<GameObject> _pool = new();
         readonly List<int> _release = new();
@@ -44,6 +56,42 @@ namespace LastTrain.World
         void LateUpdate()
         {
             Refresh();
+            UpdateFog();
+        }
+
+        /// <summary>
+        /// Чёрный туман только в тоннеле: скрывает дальний край подгружаемых сегментов.
+        /// У залов станций и в депо плавно рассеивается, там дали видно как есть.
+        /// </summary>
+        void UpdateFog()
+        {
+            if (!tunnelFog || train == null)
+                return;
+            var depth = TunnelDepth(train.Distance);
+            RenderSettings.fog = depth > 0.001f;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = fogColor;
+            RenderSettings.fogStartDistance = Mathf.Lerp(ClearFogDistance, fogStart, depth);
+            RenderSettings.fogEndDistance = Mathf.Lerp(ClearFogDistance, fogEnd, depth);
+        }
+
+        /// <summary>0 — в зале станции или в депо, 1 — в тоннеле дальше fogTransition метров от них.</summary>
+        public float TunnelDepth(float distance)
+        {
+            var depth = Mathf.Clamp01((distance - tunnelStartDistance) / fogTransition);
+            if (stations == null)
+                return depth;
+            foreach (var station in stations)
+            {
+                if (station == null)
+                    continue;
+                var length = station.Config != null ? station.Config.platformLength : 100f;
+                var hallStart = station.StopDistance - length - stationHallPadding;
+                var hallEnd = station.StopLimit + stationHallPadding;
+                var outside = Mathf.Max(hallStart - distance, distance - hallEnd, 0f);
+                depth = Mathf.Min(depth, Mathf.Clamp01(outside / fogTransition));
+            }
+            return depth;
         }
 
         public void Refresh()
