@@ -51,6 +51,7 @@ namespace LastTrain.Cockpit
         static readonly string[] MainOptions = { "ИГРАТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
         static readonly string[] PauseOptions = { "ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
         static readonly string[] ResultOptions = { "ГЛАВНОЕ МЕНЮ", "ЗАНОВО" };
+        static readonly string[] VictoryOptions = { "ВЫЙТИ" };
         const int SettingsBack = 3;
 
         InputAction _navigate;
@@ -59,6 +60,9 @@ namespace LastTrain.Cockpit
         bool _stickArmed = true;
         int _selected;
         RunStats _results;
+
+        /// <summary>Итог — победа: другой экран и единственный пункт «ВЫЙТИ».</summary>
+        bool Victory => _results != null && _results.victory;
         readonly StringBuilder _text = new();
 
         public static CabScreenMenu Instance { get; private set; }
@@ -269,7 +273,7 @@ namespace LastTrain.Cockpit
                         Open(mainMenuMode ? Page.Main : Page.Pause, 1);
                     break;
                 case Page.Results:
-                    if (_selected == 0)
+                    if (_selected == 0 || Victory)
                         Leave(() => GameManager.Instance?.ReturnToMenu());
                     else
                         Leave(() => GameManager.Instance?.RestartRun());
@@ -350,7 +354,7 @@ namespace LastTrain.Cockpit
             Page.Main => MainOptions.Length,
             Page.Pause => PauseOptions.Length,
             Page.Settings => SettingsBack + 1,
-            Page.Results => ResultOptions.Length,
+            Page.Results => Victory ? VictoryOptions.Length : ResultOptions.Length,
             _ => 0
         };
 
@@ -380,9 +384,20 @@ namespace LastTrain.Cockpit
                         "НАЗАД"
                     });
                     break;
+                case Page.Results when Victory:
+                    // Концовка: доехали до «Парка культуры» — итог поездки и выход в главное меню.
+                    // Без пустых строк: семь строк — столько, сколько помещается на экране.
+                    Line("ПРИБЫЛИ: ПАРК КУЛЬТУРЫ", titleColor);
+                    Line($"ПАССАЖИРЫ {_results.passengersSaved} ИЗ {_results.passengersTotal}", optionColor);
+                    Line($"ПОЛЗУНЫ {_results.crawlersKilled}   ГРОМИЛЫ {_results.brutesStunned}", optionColor);
+                    Line($"РАЗРЯДЫ {_results.shocksUsed}   ГУДКИ {_results.hornsUsed}", optionColor);
+                    Line($"ВРЕМЯ {RunStats.FormatTime(_results.timeSeconds)}   ПРОЧНОСТЬ {Mathf.CeilToInt(_results.hullFraction * 100f)}%", optionColor);
+                    if (_results.newRecord)
+                        Line("НОВЫЙ РЕКОРД!", selectedColor);
+                    Options(VictoryOptions);
+                    break;
                 case Page.Results:
-                    var victory = _results != null && _results.victory;
-                    Title(victory ? "ПРИБЫЛИ" : "ПОЕЗД РАЗРУШЕН", victory ? titleColor : defeatColor);
+                    Title("ПОЕЗД РАЗРУШЕН", defeatColor);
                     if (_results != null)
                     {
                         Line($"ПАССАЖИРЫ {_results.passengersSaved} ИЗ {_results.passengersTotal}", optionColor);
