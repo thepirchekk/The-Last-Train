@@ -319,6 +319,11 @@ namespace LastTrain.Cockpit
                 label.gameObject.SetActive(page != Page.Loading);
             if (hourglass != null)
                 hourglass.gameObject.SetActive(page == Page.Loading);
+            // Пока грузится поездка, на пульте только песочные часы: боковые экраны пустые.
+            if (titleScreen != null)
+                titleScreen.gameObject.SetActive(page != Page.Loading);
+            if (recordScreen != null)
+                recordScreen.gameObject.SetActive(page != Page.Loading);
             Redraw();
         }
 
