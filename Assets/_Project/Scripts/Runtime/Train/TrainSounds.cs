@@ -2,36 +2,23 @@ using UnityEngine;
 
 namespace LastTrain.Train
 {
-    /// <summary>
-    /// Звук хода (RoadMap, Фаза 16): гул колёс по скорости, двойной стук на рельсовых стыках и визг тормозов.
-    /// Стыки считаются по пройденному пути, поэтому ритм сам ускоряется с разгоном.
-    /// </summary>
+    /// <summary>Записи разгона, хода и торможения по состоянию поезда.</summary>
     public sealed class TrainSounds : MonoBehaviour
     {
+        const float WheelMinSpeedKmh = 15f;
+
         [SerializeField] TrainController train;
         [SerializeField] AudioSource wheels;
-        [SerializeField] AudioSource joints;
+        [SerializeField] AudioSource departure;
         [SerializeField] AudioSource brakes;
-        [SerializeField] AudioClip jointClip;
-        [Tooltip("Скорость, на которой гул колёс звучит в полную силу, м/с")]
-        [SerializeField, Min(1f)] float fullSpeed = 22f;
-        [SerializeField] Vector2 wheelPitch = new(0.6f, 1.35f);
-        [SerializeField, Range(0f, 1f)] float wheelVolume = 0.55f;
-        [Tooltip("Длина рельса между стыками, м")]
-        [SerializeField, Min(1f)] float jointSpacing = 25f;
-        [Tooltip("Расстояние между тележками: второй удар стыка")]
-        [SerializeField, Min(0.5f)] float bogieSpacing = 12.5f;
-        [SerializeField, Range(0f, 1f)] float jointVolume = 0.45f;
-        [Tooltip("Ниже этой скорости тормоза не визжат, м/с")]
-        [SerializeField, Min(0f)] float squealMinSpeed = 1.5f;
-        [SerializeField, Range(0f, 1f)] float brakeVolume = 0.35f;
-        [SerializeField, Min(0.01f)] float fade = 0.25f;
+        [SerializeField] AudioClip brakeStart;
+        [SerializeField] AudioClip brakeLoop;
+        [SerializeField, Min(0f)] float wheelDelay = 2f;
 
-        float _nextJoint;
-        float _nextBogie = float.PositiveInfinity;
-        float _brakeLevel;
-
-        public int JointsPlayed { get; private set; }
+        bool _moving;
+        bool _braking;
+        float _movingTime;
+        AudioClip _smoothedBrakeLoop;
 
         void Awake()
         {
@@ -39,79 +26,126 @@ namespace LastTrain.Train
                 train = GetComponentInParent<TrainController>();
         }
 
-        void Start()
-        {
-            if (train != null)
-                _nextJoint = Mathf.Ceil(train.Distance / jointSpacing) * jointSpacing;
-            StartLoop(wheels);
-            StartLoop(brakes);
-        }
-
-        static void StartLoop(AudioSource source)
-        {
-            if (source == null)
-                return;
-            source.loop = true;
-            source.volume = 0f;
-            if (!source.isPlaying)
-                source.Play();
-        }
-
         void Update()
         {
-            if (train == null)
+            if (train == null || AudioListener.pause)
                 return;
-            var speed = train.Speed;
-            var k = Mathf.Clamp01(speed / fullSpeed);
-            var step = Time.deltaTime / fade;
 
-            if (wheels != null)
+            var moving = !train.IsStopped;
+            var braking = moving && (train.Notch < ThrottleNotch.Neutral ||
+                train.ProtectionBraking || train.DeadmanBraking || train.ForceBrake);
+
+            _movingTime = moving ? _movingTime + Time.deltaTime : 0f;
+            if (departure != null)
             {
-                wheels.volume = Mathf.MoveTowards(wheels.volume, wheelVolume * Mathf.Sqrt(k), step);
-                wheels.pitch = Mathf.Lerp(wheelPitch.x, wheelPitch.y, k);
+                if (moving && !_moving && !braking)
+                    departure.Play();
+                else if (!moving || braking)
+                    Stop(departure);
             }
 
-            var braking = (train.Notch < ThrottleNotch.Neutral || train.ProtectionBraking || train.DeadmanBraking || train.ForceBrake) && speed > squealMinSpeed;
-            _brakeLevel = Mathf.MoveTowards(_brakeLevel, braking ? 1f : 0f, step);
-            if (brakes != null)
-            {
-                // Визг сильнее на малой скорости перед остановкой.
-                brakes.volume = brakeVolume * _brakeLevel * Mathf.Lerp(1f, 0.5f, k);
-                brakes.pitch = Mathf.Lerp(1.15f, 0.9f, k);
-            }
-
-            UpdateJoints(speed);
+            SetWheelLoop(moving && train.SpeedKmh >= WheelMinSpeedKmh && _movingTime >= wheelDelay);
+            UpdateBrakes(braking);
+            _moving = moving;
+            _braking = braking;
         }
 
-        void UpdateJoints(float speed)
+        void SetWheelLoop(bool playing)
         {
-            var distance = train.Distance;
-            // Телепорт или откат: заново выравниваемся по стыкам без пачки ударов.
-            if (distance < _nextJoint - jointSpacing * 1.5f || distance > _nextJoint + jointSpacing * 1.5f)
+            if (wheels == null)
+                return;
+            if (!playing)
+                Stop(wheels);
+            else if (!wheels.isPlaying && wheels.clip != null)
             {
-                _nextJoint = Mathf.Ceil(distance / jointSpacing) * jointSpacing;
-                _nextBogie = float.PositiveInfinity;
-            }
-            if (distance >= _nextJoint)
-            {
-                PlayJoint(speed);
-                _nextBogie = _nextJoint + bogieSpacing;
-                _nextJoint += jointSpacing;
-            }
-            if (distance >= _nextBogie)
-            {
-                PlayJoint(speed);
-                _nextBogie = float.PositiveInfinity;
+                wheels.loop = true;
+                wheels.Play();
             }
         }
 
-        void PlayJoint(float speed)
+        void UpdateBrakes(bool braking)
         {
-            if (joints == null || jointClip == null || speed < 0.5f)
+            if (brakes == null)
                 return;
-            joints.pitch = Random.Range(0.92f, 1.08f);
-            joints.PlayOneShot(jointClip, jointVolume * Mathf.Clamp01(speed / fullSpeed * 1.5f));
-            JointsPlayed++;
+            if (!braking)
+            {
+                Stop(brakes);
+                return;
+            }
+
+            if (!_braking && brakeStart != null)
+            {
+                brakes.clip = brakeStart;
+                brakes.pitch = 1f;
+                brakes.loop = false;
+                brakes.Play();
+            }
+            else if (!brakes.isPlaying && brakeLoop != null)
+            {
+                if (_smoothedBrakeLoop == null)
+                    _smoothedBrakeLoop = CreateSmoothedBrakeLoop(brakeLoop);
+                brakes.clip = _smoothedBrakeLoop != null ? _smoothedBrakeLoop : brakeLoop;
+                brakes.loop = true;
+                brakes.Play();
+            }
+
+            if (brakes.loop)
+                brakes.pitch = Mathf.Lerp(0.92f, 1.04f, Mathf.Clamp01(train.SpeedKmh / 70f));
+        }
+
+        static AudioClip CreateSmoothedBrakeLoop(AudioClip clip)
+        {
+            int channels = clip.channels;
+            int overlap = Mathf.Min(Mathf.RoundToInt(0.12f * clip.frequency), clip.samples / 4);
+            if (overlap < 2)
+                return null;
+
+            var samples = new float[clip.samples * channels];
+            if (!clip.GetData(samples, 0))
+                return null;
+
+            // Overlap the tail with the head. At the wrap, playback continues
+            // with the very next frame after the faded-in head.
+            int loopFrames = clip.samples - overlap;
+            int bodyFrames = loopFrames - overlap;
+            var loop = new float[loopFrames * channels];
+            System.Array.Copy(samples, overlap * channels, loop, 0, bodyFrames * channels);
+            for (int frame = 0; frame < overlap; frame++)
+            {
+                float blend = Mathf.SmoothStep(0f, 1f, frame / (float)(overlap - 1));
+                for (int channel = 0; channel < channels; channel++)
+                {
+                    int head = frame * channels + channel;
+                    int tail = loopFrames * channels + head;
+                    loop[bodyFrames * channels + head] = Mathf.Lerp(samples[tail], samples[head], blend);
+                }
+            }
+
+            var smoothed = AudioClip.Create(clip.name + " (smoothed)", loopFrames, channels, clip.frequency, false);
+            smoothed.SetData(loop, 0);
+            return smoothed;
+        }
+
+        void OnDestroy()
+        {
+            if (_smoothedBrakeLoop != null)
+                Destroy(_smoothedBrakeLoop);
+        }
+
+        void OnDisable()
+        {
+            Stop(departure);
+            Stop(wheels);
+            Stop(brakes);
+            _moving = false;
+            _braking = false;
+            _movingTime = 0f;
+        }
+
+        static void Stop(AudioSource source)
+        {
+            if (source != null && source.isPlaying)
+                source.Stop();
         }
     }
 }

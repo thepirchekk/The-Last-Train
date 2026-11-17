@@ -41131,9 +41131,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1651620268030226348, guid: 861c290795866134b8d8d42344e0695f, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 9c462adf5aac2c4448b87f2645e69ac8, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.65
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -65526,18 +65526,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Train.TrainSounds
   train: {fileID: 165405149}
   wheels: {fileID: 1139479627}
-  joints: {fileID: 1690318514}
+  departure: {fileID: 1690318514}
   brakes: {fileID: 518354026}
-  jointClip: {fileID: 8300000, guid: 62141ac92133d494ebd216f745e27877, type: 3}
-  fullSpeed: 22
-  wheelPitch: {x: 0.6, y: 1.35}
-  wheelVolume: 0.55
-  jointSpacing: 25
-  bogieSpacing: 12.5
-  jointVolume: 0.45
-  squealMinSpeed: 1.5
-  brakeVolume: 0.35
-  fade: 0.25
+  brakeStart: {fileID: 8300000, guid: 5c159398909d4859923729ad8434d49f, type: 3}
+  brakeLoop: {fileID: 8300000, guid: 60f077bf431a4295a71c8b39d86076b2, type: 3}
+  wheelDelay: 2
 --- !u!1001 &857294422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -86270,9 +86263,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1651620268030226348, guid: 861c290795866134b8d8d42344e0695f, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1dd2684aa1023044590459eb17cb9221, type: 3}
+  m_Resource: {fileID: 8300000, guid: 05c0f868ca3240eea4274db590aa5e0b, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.55
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -121286,7 +121279,7 @@ GameObject:
   - component: {fileID: 1690318513}
   - component: {fileID: 1690318514}
   m_Layer: 0
-  m_Name: Joints
+  m_Name: Departure
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -121318,7 +121311,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1651620268030226348, guid: 861c290795866134b8d8d42344e0695f, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 9d89cffc64b14aedb8606237a76037b3, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

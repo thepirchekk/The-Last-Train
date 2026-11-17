@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 125bdd8b49ea7f04c99be6a309439566, type: 3}
   m_Name: FutuRiftSettings
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Motion.FutuRiftSettings
-  enabled: 0
+  enabled: 1
   ip: 127.0.0.1
   port: 6065
   sendIntervalMs: 100

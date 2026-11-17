@@ -50,17 +50,20 @@ namespace LastTrain.EditorTools
                 Object.DestroyImmediate(old.gameObject);
             // Под полом за кабиной: там, где первая тележка.
             var root = GrayboxKit.Empty("Train Sounds", train.transform, new Vector3(0f, -0.6f, -2f)).transform;
-            var wheels = Source(root, "Wheels", PlaceholderAudio.WheelsLoop, sfx, 0.7f);
-            var joints = Source(root, "Joints", null, sfx, 0.7f);
-            var brakes = Source(root, "Brakes", PlaceholderAudio.BrakeSqueal, sfx, 0.7f);
+            var wheels = Source(root, "Wheels", ProjectPaths.Audio + "/wheel-clatter.mp3", sfx, 0.7f);
+            var departure = Source(root, "Departure", ProjectPaths.Audio + "/departure.mp3", sfx, 0.7f);
+            var brakes = Source(root, "Brakes", null, sfx, 0.7f);
+            wheels.volume = 0.55f;
+            brakes.volume = 0.65f;
 
             var sounds = root.gameObject.AddComponent<TrainSounds>();
             var so = new SerializedObject(sounds);
             so.FindProperty("train").objectReferenceValue = train;
             so.FindProperty("wheels").objectReferenceValue = wheels;
-            so.FindProperty("joints").objectReferenceValue = joints;
+            so.FindProperty("departure").objectReferenceValue = departure;
             so.FindProperty("brakes").objectReferenceValue = brakes;
-            so.FindProperty("jointClip").objectReferenceValue = PlaceholderAudio.Load(PlaceholderAudio.RailJoint);
+            so.FindProperty("brakeStart").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/brake-start.mp3");
+            so.FindProperty("brakeLoop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/brake-loop.mp3");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

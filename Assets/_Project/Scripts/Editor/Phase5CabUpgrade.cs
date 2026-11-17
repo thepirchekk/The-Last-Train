@@ -132,7 +132,7 @@ namespace LastTrain.EditorTools
             FillLeaves(so.FindProperty("rightLeaves"), rightLeaves);
             so.FindProperty("audioSource").objectReferenceValue = audio;
             so.FindProperty("openClip").objectReferenceValue = PlaceholderAudio.Load(PlaceholderAudio.DoorOpen);
-            so.FindProperty("closeClip").objectReferenceValue = PlaceholderAudio.Load(PlaceholderAudio.DoorClose);
+            so.FindProperty("closeClip").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/doors-close.mp3");
             so.FindProperty("deniedClip").objectReferenceValue = PlaceholderAudio.Load(PlaceholderAudio.ErrorBuzz);
             so.ApplyModifiedPropertiesWithoutUndo();
             return doors;

@@ -34419,7 +34419,7 @@ MonoBehaviour:
   closeDuration: 2.2
   audioSource: {fileID: 5936099018690540037}
   openClip: {fileID: 8300000, guid: 11b2b88cfa4d51a45b19d9fe93aa4f79, type: 3}
-  closeClip: {fileID: 8300000, guid: 8181c5dddde68c84fa80957cdaf9d9c8, type: 3}
+  closeClip: {fileID: 8300000, guid: ef00b4f0243f48f1907cc63cc88de42b, type: 3}
   deniedClip: {fileID: 8300000, guid: 689068bfdbab0a148932e80e3c90585a, type: 3}
 --- !u!114 &7295020364983826478
 MonoBehaviour:
@@ -34630,6 +34630,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04181a35d3c705b4082a2a7c43d032c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Cockpit.CabScreenMenu
+  radioTracks:
+  - {fileID: 8300000, guid: d60647d9f7f6499a8e2d023dfb14164c, type: 3}
+  - {fileID: 8300000, guid: 52fd6d3b2ea746d6b1145f94d27f8cfa, type: 3}
+  - {fileID: 8300000, guid: d4135f69e5cf44129b2213583f89dade, type: 3}
+  - {fileID: 8300000, guid: f1f864c0f3044c22bd12636ee1d9b74a, type: 3}
+  - {fileID: 8300000, guid: 77a12d072d4c45ebb8c51cde30968e22, type: 3}
+  - {fileID: 8300000, guid: 4393814b20374c2aa259da1d26be908d, type: 3}
+  - {fileID: 8300000, guid: cf8704a8e2c14ddc8844ecf37037a6ea, type: 3}
+  radioMixer: {fileID: 2678802306516763107, guid: 861c290795866134b8d8d42344e0695f, type: 2}
+  informantSpeaker: {fileID: 114245117895839993}
   label: {fileID: 5720135854977400290}
   hideWhileOpen:
   - {fileID: 1641389851610940075}

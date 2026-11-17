@@ -5,6 +5,7 @@ using LastTrain.Core;
 using LastTrain.Save;
 using LastTrain.Score;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 namespace LastTrain.Cockpit
@@ -47,9 +48,12 @@ namespace LastTrain.Cockpit
         [SerializeField, Range(0.01f, 0.5f)] float volumeStep = 0.1f;
         [Tooltip("Отклонение стика, после которого засчитывается шаг; повтор — после возврата ниже половины")]
         [SerializeField, Range(0.2f, 0.95f)] float stickThreshold = 0.6f;
+        [SerializeField] AudioClip[] radioTracks = Array.Empty<AudioClip>();
+        [SerializeField] AudioMixerGroup radioMixer;
+        [SerializeField] AudioSource informantSpeaker;
 
         static readonly string[] MainOptions = { "ИГРАТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
-        static readonly string[] PauseOptions = { "ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
+        const int RadioRow = 3;
         static readonly string[] ResultOptions = { "ГЛАВНОЕ МЕНЮ", "ЗАНОВО" };
         static readonly string[] VictoryOptions = { "ВЫЙТИ" };
         const int SettingsBack = 3;
@@ -60,6 +64,8 @@ namespace LastTrain.Cockpit
         bool _stickArmed = true;
         int _selected;
         RunStats _results;
+        AudioSource _radio;
+        int _radioTrack;
 
         /// <summary>Итог — победа: другой экран и единственный пункт «ВЫЙТИ».</summary>
         bool Victory => _results != null && _results.victory;
@@ -109,7 +115,24 @@ namespace LastTrain.Cockpit
         void Start()
         {
             if (!mainMenuMode)
+            {
+                if (radioTracks.Length > 0 && informantSpeaker != null)
+                {
+                    _radio = informantSpeaker.gameObject.AddComponent<AudioSource>();
+                    _radio.playOnAwake = false;
+                    _radio.loop = true;
+                    _radio.volume = 0.25f;
+                    _radio.spatialBlend = informantSpeaker.spatialBlend;
+                    _radio.rolloffMode = informantSpeaker.rolloffMode;
+                    _radio.minDistance = informantSpeaker.minDistance;
+                    _radio.maxDistance = informantSpeaker.maxDistance;
+                    _radio.dopplerLevel = 0f;
+                    _radio.outputAudioMixerGroup = radioMixer;
+                    _radio.ignoreListenerPause = true;
+                    PlayRadio(UnityEngine.Random.Range(0, radioTracks.Length));
+                }
                 return;
+            }
             var record = GameManager.Instance != null ? GameManager.Instance.Save.Data.bestRun : null;
             if (titleScreen != null)
                 titleScreen.text = "THE LAST\nTRAIN";
@@ -265,6 +288,8 @@ namespace LastTrain.Cockpit
                         Resume();
                     else if (_selected == 1)
                         Open(Page.Settings);
+                    else if (_selected == RadioRow && _radio != null)
+                        PlayRadio((_radioTrack + 1) % radioTracks.Length);
                     else
                         Leave(() => GameManager.Instance?.ReturnToMenu());
                     break;
@@ -305,8 +330,17 @@ namespace LastTrain.Cockpit
 
         void Leave(Action action)
         {
+            if (_radio != null)
+                _radio.Stop();
             SetPaused(false);
             action();
+        }
+
+        void PlayRadio(int index)
+        {
+            _radioTrack = index;
+            _radio.clip = radioTracks[index];
+            _radio.Play();
         }
 
         void Open(Page page, int selected = 0)
@@ -352,7 +386,7 @@ namespace LastTrain.Cockpit
         int OptionCount() => Current switch
         {
             Page.Main => MainOptions.Length,
-            Page.Pause => PauseOptions.Length,
+            Page.Pause => _radio != null ? RadioRow + 1 : RadioRow,
             Page.Settings => SettingsBack + 1,
             Page.Results => Victory ? VictoryOptions.Length : ResultOptions.Length,
             _ => 0
@@ -370,8 +404,11 @@ namespace LastTrain.Cockpit
                     Options(MainOptions);
                     break;
                 case Page.Pause:
-                    Title("ПАУЗА", titleColor);
-                    Options(PauseOptions);
+                    Line("ПАУЗА", titleColor);
+                    var pauseOptions = new List<string> { "ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
+                    if (_radio != null)
+                        pauseOptions.Add("ПЕРЕКЛЮЧИТЬ");
+                    Options(pauseOptions);
                     break;
                 case Page.Settings:
                     Title("НАСТРОЙКИ", titleColor);
