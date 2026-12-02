@@ -94,6 +94,21 @@ namespace LastTrain.Tests
             return station;
         }
 
+        [UnityTest]
+        public IEnumerator ClosingDoors_CanBeReopened_WithoutSecondArrival()
+        {
+            yield return null;
+            _train.Teleport(FirstStop);
+            Assert.That(_doors.RequestOpen(DoorSide.Right), Is.True);
+            yield return new WaitForSeconds(0.2f);
+            _doors.RequestClose(DoorSide.Right);
+            Assert.That(_doors.RequestOpen(DoorSide.Right), Is.True);
+            Assert.That(_route.CurrentIndex, Is.Zero);
+            Assert.That(_arrived, Is.EqualTo(1));
+            Assert.That(_departed, Is.Zero);
+            Assert.That(_interlock.IsTractionAllowed, Is.False);
+        }
+
         [TearDown]
         public void TearDown()
         {

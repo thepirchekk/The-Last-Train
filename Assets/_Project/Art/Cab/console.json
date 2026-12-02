@@ -1,218 +1,227 @@
 {
   "key": "CabConsole",
+  "revision": "premium-2026-11-30",
   "fbx": "CabConsole.fbx",
   "materials": [
     {
       "name": "M_Cab_DeskTop",
       "color": [
-        0.27,
-        0.29,
-        0.32
+        0.055,
+        0.073,
+        0.085
       ],
-      "metallic": 0.2,
-      "smoothness": 0.4,
+      "metallic": 0.24,
+      "smoothness": 0.57,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_DeskEdge",
       "color": [
-        0.16,
-        0.2,
-        0.26
+        0.025,
+        0.035,
+        0.045
       ],
-      "metallic": 0.3,
-      "smoothness": 0.6,
+      "metallic": 0.4,
+      "smoothness": 0.7,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Cabinet",
       "color": [
-        0.58,
-        0.58,
-        0.56
+        0.27,
+        0.29,
+        0.29
       ],
-      "metallic": 0.1,
-      "smoothness": 0.4,
+      "metallic": 0.34,
+      "smoothness": 0.52,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Plate",
       "color": [
-        0.24,
-        0.25,
-        0.27
+        0.028,
+        0.038,
+        0.043
       ],
-      "metallic": 0.3,
-      "smoothness": 0.5,
+      "metallic": 0.32,
+      "smoothness": 0.55,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Bezel",
       "color": [
-        0.05,
-        0.05,
-        0.06
+        0.011,
+        0.016,
+        0.02
       ],
       "metallic": 0.2,
-      "smoothness": 0.6,
+      "smoothness": 0.7,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Screen",
       "color": [
-        0.005,
-        0.007,
-        0.007
+        0.002,
+        0.008,
+        0.006
       ],
-      "metallic": 0.0,
-      "smoothness": 0.25,
-      "texture": null,
-      "emission": [
-        0.005,
-        0.015,
-        0.0125
-      ]
-    },
-    {
-      "name": "M_Cab_GaugeFace",
-      "color": [
-        0.9,
-        0.9,
-        0.88
-      ],
-      "metallic": 0.0,
-      "smoothness": 0.6,
-      "texture": null,
-      "emission": null
-    },
-    {
-      "name": "M_Cab_GaugeNeedle",
-      "color": [
-        0.7,
-        0.1,
-        0.08
-      ],
-      "metallic": 0.0,
-      "smoothness": 0.6,
+      "metallic": 0.02,
+      "smoothness": 0.74,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Black",
       "color": [
-        0.03,
-        0.03,
-        0.03
+        0.018,
+        0.021,
+        0.023
       ],
-      "metallic": 0.1,
-      "smoothness": 0.6,
+      "metallic": 0.08,
+      "smoothness": 0.45,
       "texture": null,
       "emission": null
     },
     {
-      "name": "M_Cab_SeatBlue",
+      "name": "M_Cab_Aluminium",
       "color": [
-        0.08,
-        0.42,
-        0.58
+        0.45,
+        0.49,
+        0.51
       ],
-      "metallic": 0.0,
-      "smoothness": 0.15,
+      "metallic": 0.82,
+      "smoothness": 0.72,
       "texture": null,
       "emission": null
     },
     {
-      "name": "M_Cab_SeatGrey",
+      "name": "M_Cab_Ivory",
       "color": [
-        0.22,
-        0.23,
-        0.25
+        0.61,
+        0.58,
+        0.48
       ],
-      "metallic": 0.0,
+      "metallic": 0.06,
+      "smoothness": 0.52,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cab_Seal",
+      "color": [
+        0.012,
+        0.014,
+        0.014
+      ],
+      "metallic": 0,
+      "smoothness": 0.3,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cab_Cyan",
+      "color": [
+        0.015,
+        0.3,
+        0.38
+      ],
+      "metallic": 0.12,
+      "smoothness": 0.75,
+      "texture": null,
+      "emission": [
+        0.027999999999999997,
+        0.9099999999999999,
+        1.1199999999999999
+      ]
+    },
+    {
+      "name": "M_Cab_SeatLeather",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0,
+      "smoothness": 0.35,
+      "texture": "T_Cab_SeatLeather.png",
+      "emission": null
+    },
+    {
+      "name": "M_Cab_Floor",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "metallic": 0.05,
       "smoothness": 0.1,
+      "texture": "T_Cab_Floor.png",
+      "emission": null
+    },
+    {
+      "name": "M_Cab_GaugeFace",
+      "color": [
+        0.75,
+        0.76,
+        0.69
+      ],
+      "metallic": 0,
+      "smoothness": 0.4,
+      "texture": null,
+      "emission": null
+    },
+    {
+      "name": "M_Cab_GaugeNeedle",
+      "color": [
+        0.65,
+        0.04,
+        0.025
+      ],
+      "metallic": 0.05,
+      "smoothness": 0.6,
       "texture": null,
       "emission": null
     },
     {
       "name": "M_Cab_Warning",
       "color": [
-        0.95,
-        0.75,
-        0.1
+        0.7,
+        0.48,
+        0.025
       ],
-      "metallic": 0.0,
-      "smoothness": 0.5,
+      "metallic": 0.1,
+      "smoothness": 0.55,
       "texture": null,
       "emission": null
     },
     {
-      "name": "M_Cab_BtnGreen",
+      "name": "M_Cab_Red",
       "color": [
-        0.1,
-        0.65,
-        0.35
+        0.48,
+        0.025,
+        0.02
       ],
-      "metallic": 0.0,
-      "smoothness": 0.65,
+      "metallic": 0.08,
+      "smoothness": 0.62,
       "texture": null,
-      "emission": [
-        0.05,
-        0.325,
-        0.175
-      ]
+      "emission": null
     },
     {
-      "name": "M_Cab_BtnRed",
+      "name": "M_Cab_Green",
       "color": [
-        0.7,
-        0.08,
-        0.1
+        0.06,
+        0.42,
+        0.19
       ],
-      "metallic": 0.0,
+      "metallic": 0.1,
       "smoothness": 0.65,
       "texture": null,
-      "emission": [
-        0.35,
-        0.04,
-        0.05
-      ]
-    },
-    {
-      "name": "M_Cab_BtnBlue",
-      "color": [
-        0.1,
-        0.25,
-        0.7
-      ],
-      "metallic": 0.0,
-      "smoothness": 0.65,
-      "texture": null,
-      "emission": [
-        0.05,
-        0.125,
-        0.35
-      ]
-    },
-    {
-      "name": "M_Cab_BtnYellow",
-      "color": [
-        0.8,
-        0.65,
-        0.1
-      ],
-      "metallic": 0.0,
-      "smoothness": 0.65,
-      "texture": null,
-      "emission": [
-        0.4,
-        0.325,
-        0.05
-      ]
+      "emission": null
     }
   ]
 }

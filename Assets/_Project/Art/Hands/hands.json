@@ -1,40 +1,62 @@
 {
   "key": "DriverHands",
+  "revision": "anatomical-gloves-2026-11-30",
+  "indexTip": [
+    0.024,
+    -0.004,
+    0.094
+  ],
   "fbx": "DriverHands.fbx",
   "materials": [
     {
-      "name": "M_Hands_Glove",
+      "name": "M_Hands_Suede",
       "color": [
-        0.055,
-        0.055,
-        0.06
+        1,
+        1,
+        1
       ],
-      "metallic": 0.0,
-      "smoothness": 0.38,
-      "texture": null,
-      "emission": null
+      "metallic": 0,
+      "smoothness": 0.28,
+      "texture": "T_Hands_Suede.png",
+      "emission": null,
+      "normal": "T_Hands_Suede_N.png",
+      "normalStrength": 0.35
     },
     {
-      "name": "M_Hands_Shirt",
+      "name": "M_Hands_Cotton",
       "color": [
-        0.55,
-        0.68,
-        0.84
+        1,
+        1,
+        1
       ],
-      "metallic": 0.0,
+      "metallic": 0,
+      "smoothness": 0.15,
+      "texture": "T_Hands_Cotton.png",
+      "emission": null,
+      "normal": "T_Hands_Cotton_N.png",
+      "normalStrength": 0.35
+    },
+    {
+      "name": "M_Hands_Stitch",
+      "color": [
+        0.68,
+        0.62,
+        0.4
+      ],
+      "metallic": 0,
       "smoothness": 0.2,
       "texture": null,
       "emission": null
     },
     {
-      "name": "M_Hands_Button",
+      "name": "M_Hands_CuffInside",
       "color": [
-        0.9,
-        0.9,
-        0.88
+        0.075,
+        0.068,
+        0.05
       ],
-      "metallic": 0.0,
-      "smoothness": 0.6,
+      "metallic": 0,
+      "smoothness": 0.05,
       "texture": null,
       "emission": null
     }

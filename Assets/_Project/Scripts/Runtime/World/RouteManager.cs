@@ -97,7 +97,7 @@ namespace LastTrain.World
         public bool CanOpenDoors(DoorSide side)
         {
             var station = Current;
-            if (station == null || Phase is StationPhase.Boarding or StationPhase.Completed)
+            if (station == null || Phase == StationPhase.Completed)
                 return false;
             if (!train.IsStopped || side != station.PlatformSide)
                 return false;

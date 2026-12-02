@@ -3,6 +3,7 @@
     "rootNamespace": "LastTrain.Tests",
     "references": [
         "LastTrain.Runtime",
+        "Unity.InputSystem",
         "Unity.Splines",
         "Unity.Mathematics",
         "UnityEngine.TestRunner",

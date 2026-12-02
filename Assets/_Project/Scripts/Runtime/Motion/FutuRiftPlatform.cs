@@ -8,7 +8,7 @@ namespace LastTrain.Motion
 {
     /// <summary>
     /// Настоящая FutuRift V2 через официальный SDK: FutuRiftController сам шлёт последние углы по UDP с периодом sendInterval.
-    /// Знаки: в SDK pitch &gt; 0 — наклон вперёд (как у нас), roll — euler.z, то есть крен влево, поэтому roll инвертируется.
+    /// Знаки откалиброваны по проверке на капсуле: игровой pitch инвертируется, roll передаётся напрямую.
     /// Пределы устройства (pitch −15…21°, roll ±18°) SDK ограничивает сам; наши пределы из MotionConfig у́же.
     /// </summary>
     public sealed class FutuRiftPlatform : MonoBehaviour, IMotionPlatform
@@ -25,8 +25,8 @@ namespace LastTrain.Motion
         // UDP не подтверждает доставку: «подключена», пока контроллер запущен без ошибок.
         public bool IsConnected => _started && _controller != null && _controller.IsConnected;
 
-        public float LastPitch => _controller?.Pitch ?? 0f;
-        public float LastRoll => _controller != null ? -_controller.Roll : 0f;
+        public float LastPitch => _controller != null ? -_controller.Pitch : 0f;
+        public float LastRoll => _controller?.Roll ?? 0f;
 
         public void Configure(FutuRiftSettings settings)
         {
@@ -72,8 +72,8 @@ namespace LastTrain.Motion
         {
             if (!IsConnected)
                 return;
-            _controller.Pitch = pitch;
-            _controller.Roll = -roll;
+            _controller.Pitch = -pitch;
+            _controller.Roll = roll;
         }
 
         public void Neutral()

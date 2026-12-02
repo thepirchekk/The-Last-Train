@@ -19,7 +19,7 @@ namespace LastTrain.DebugTools
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (lever == null || keyboard == null || XRSettings.isDeviceActive)
+            if (lever == null || keyboard == null || XRSettings.isDeviceActive || Time.timeScale <= 0f || CabScreenMenu.IsOpen)
                 return;
 
             var current = _notch ?? lever.Notch;

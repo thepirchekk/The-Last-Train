@@ -103,6 +103,8 @@ namespace LastTrain.Tools
 
         public bool TryShock(HandSide hand)
         {
+            if (Time.timeScale <= 0f || CabScreenMenu.IsOpen || shockButton != null && shockButton.Locked)
+                return false;
             if (!CanShock)
             {
                 Play(emptyClip);

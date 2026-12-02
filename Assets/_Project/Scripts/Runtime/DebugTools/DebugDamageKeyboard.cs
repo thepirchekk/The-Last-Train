@@ -1,4 +1,5 @@
 using LastTrain.Combat;
+using LastTrain.Cockpit;
 using LastTrain.Train;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,7 @@ namespace LastTrain.DebugTools
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (hull == null || keyboard == null || !keyboard.jKey.wasPressedThisFrame)
+            if (hull == null || keyboard == null || !keyboard.jKey.wasPressedThisFrame || Time.timeScale <= 0f || CabScreenMenu.IsOpen)
                 return;
             var info = new DamageInfo(damageStep, DamageType.Debug, gameObject);
             if (keyboard.shiftKey.isPressed)

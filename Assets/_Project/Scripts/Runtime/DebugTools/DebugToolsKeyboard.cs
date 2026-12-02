@@ -1,4 +1,5 @@
 using LastTrain.Tools;
+using LastTrain.Cockpit;
 using LastTrain.XR;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,6 +18,12 @@ namespace LastTrain.DebugTools
             var keyboard = Keyboard.current;
             if (keyboard == null || XRSettings.isDeviceActive)
                 return;
+            if (Time.timeScale <= 0f || CabScreenMenu.IsOpen)
+            {
+                if (horn != null && keyboard.hKey.wasReleasedThisFrame)
+                    horn.SetDebugHeld(false);
+                return;
+            }
             if (shock != null && keyboard.fKey.wasPressedThisFrame)
                 shock.TryShock(HandSide.None);
             // Только по нажатию и отпусканию, чтобы не перебивать другие отладочные вызовы SetDebugHeld.

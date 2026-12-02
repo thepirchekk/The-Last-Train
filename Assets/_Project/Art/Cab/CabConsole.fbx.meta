@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Cab_Aluminium
+    second: {fileID: 2100000, guid: 0857e69395977ad42868d03985f8beb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Cab_Bezel
     second: {fileID: 2100000, guid: ff45d647d4daabb4784d710d5ef7d49a, type: 2}
   - first:
@@ -42,6 +47,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Cab_Cyan
+    second: {fileID: 2100000, guid: 96eefbcf76ac7c6468fbf6cabb2c3477, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Cab_DeskEdge
     second: {fileID: 2100000, guid: e29aeadc4ec8a6e46b63063429940750, type: 2}
   - first:
@@ -49,6 +59,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_Cab_DeskTop
     second: {fileID: 2100000, guid: 4c9bd5cecc98f494ca764c5ade4a441a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cab_Floor
+    second: {fileID: 2100000, guid: b7ea6673f0b3bd148aeb4774158178b4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -62,13 +77,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Cab_Green
+    second: {fileID: 2100000, guid: 2b8d5afe71492bd4698ae52af8ec84be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cab_Ivory
+    second: {fileID: 2100000, guid: 8cc0a72143c2cc74e9db626a5aa23937, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Cab_Plate
     second: {fileID: 2100000, guid: 30f7d1a6ca9322044b8f5483f846d373, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Cab_Red
+    second: {fileID: 2100000, guid: 2abdefefc1104ec44b821b322deee28b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Cab_Screen
     second: {fileID: 2100000, guid: eb46eb49f7b56ff4782b1e8f8f7f86f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cab_Seal
+    second: {fileID: 2100000, guid: 1fe7e1506dd097b4bac9f7a61dfa8f51, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -79,6 +114,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_Cab_SeatGrey
     second: {fileID: 2100000, guid: 3e0770faf56c1bb47be328889ae2ee5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Cab_SeatLeather
+    second: {fileID: 2100000, guid: ad5bd0519a316ac499a649f0cc85fbc1, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

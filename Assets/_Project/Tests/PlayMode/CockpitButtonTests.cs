@@ -165,6 +165,27 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
+        public IEnumerator FlushCabRows_PressAndReleaseInTheirLocalFrame()
+        {
+            // Original side groups, mounted flush, with the informant in the right-hand tools row.
+            var positions = new[] { new Vector3(0f, .805f, .49f), new Vector3(.56f, .756f, .26f),
+                new Vector3(-.56f, .756f, .26f), new Vector3(.64668f, .756f, .19228f) };
+            var yaws = new[] { 0f, 38f, -38f, 38f };
+            var pitches = new[] { -20f, 0f, 0f, 0f };
+            for (var i = 0; i < positions.Length; i++)
+            {
+                _buttonGo.transform.SetPositionAndRotation(positions[i], Quaternion.Euler(pitches[i], yaws[i], 0f));
+                yield return PokeIn();
+                Assert.IsTrue(_button.IsPressed, "Flush row " + i);
+                Assert.AreEqual(i + 1, _pressedEvents);
+                yield return PullOut();
+                Assert.IsFalse(_button.IsPressed);
+                Assert.AreEqual(i + 1, _releasedEvents);
+                Assert.AreEqual(0f, _cap.localPosition.y, 1e-4f);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator SimulatedPress_FiresOnce()
         {
             _button.SetSimulatedHeld(true);

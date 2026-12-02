@@ -12,6 +12,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Hands_Cotton
+    second: {fileID: 2100000, guid: 31b1d62a6b26e5748a5fa65df07cb230, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hands_CuffInside
+    second: {fileID: 2100000, guid: b69e211c46b6a3146bf3ba30eecfcb28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Hands_Glove
     second: {fileID: 2100000, guid: 0cb0bbecd30882a478aba094e306b2e7, type: 2}
   - first:
@@ -19,6 +29,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_Hands_Shirt
     second: {fileID: 2100000, guid: 5b6f6331638291a4d80e72c9f7207fbf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hands_Stitch
+    second: {fileID: 2100000, guid: ba8bd0d4260aa4244bce698b5b3b9662, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Hands_Suede
+    second: {fileID: 2100000, guid: 990345c9b518b4040bbe2e21c1a68a5e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -30,6 +30,8 @@ namespace LastTrain.Tests
             Assume.That(game, Is.Not.Null);
             if (game.State == GameState.Boot)
                 game.GoToMainMenu();
+            else if (!game.IsLoadingScene && game.State != GameState.MainMenu)
+                game.ReturnToMenu();
             yield return WaitFor(() => !game.IsLoadingScene && game.State == GameState.MainMenu, "главное меню");
         }
 
@@ -66,6 +68,42 @@ namespace LastTrain.Tests
             yield return WaitFor(() => !game.IsLoadingScene && game.State == GameState.DepotStartup && UnityEngine.Object.FindAnyObjectByType<ScoreManager>() != null, "загрузка Metro");
             UnityEngine.Object.FindAnyObjectByType<ScoreManager>().SubmitRecord = false;
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator PauseAndRadioSpam_PreserveTrainAndRecoverAfterResume()
+        {
+            yield return StartRun();
+            var game = GameManager.Instance;
+            var menu = CabScreenMenu.Instance;
+            var train = UnityEngine.Object.FindAnyObjectByType<TrainController>();
+            var shock = UnityEngine.Object.FindAnyObjectByType<LastTrain.Tools.ShockSystem>();
+            var distance = train.Distance;
+            var charges = shock.Charges;
+            for (var cycle = 0; cycle < 20; cycle++)
+            {
+                menu.OpenPause();
+                menu.OpenPause();
+                Assert.That(Time.timeScale, Is.Zero);
+                Assert.That(AudioListener.pause, Is.True);
+                Assert.That(shock.TryShock(LastTrain.XR.HandSide.None), Is.False);
+                menu.Move(3);
+                Assert.That(menu.Text, Does.Contain("ПЕРЕКЛЮЧИТЬ"));
+                for (var press = 0; press < 20; press++)
+                    menu.Choose();
+                yield return null;
+                Assert.That(menu.Current, Is.EqualTo(CabScreenMenu.Page.Pause));
+                Assert.That(train.Distance, Is.EqualTo(distance));
+                Assert.That(shock.Charges, Is.EqualTo(charges));
+                menu.Resume();
+                menu.Resume();
+                Assert.That(Time.timeScale, Is.EqualTo(1f));
+                Assert.That(AudioListener.pause, Is.False);
+                yield return null;
+            }
+            game.ReturnToMenu();
+            game.ReturnToMenu();
+            yield return WaitFor(() => !game.IsLoadingScene && game.State == GameState.MainMenu, "выход после спама паузы");
         }
 
         [UnityTest]
@@ -115,6 +153,10 @@ namespace LastTrain.Tests
 
             var screen = UnityEngine.Object.FindAnyObjectByType<ResultsScreen>();
             yield return WaitFor(() => screen.IsShown, "экран результатов");
+            var menu = CabScreenMenu.Instance;
+            Assert.That(menu, Is.Not.Null);
+            var visibleTexts = menu.GetComponentsInChildren<TextMesh>();
+            Assert.That(System.Array.Exists(visibleTexts, text => text.text.Contains("ПОЕЗД РАЗРУШЕН") && text.GetComponent<MeshRenderer>().enabled), Is.True, "Текст результата виден после отключения кабины");
             Assert.That(game.State, Is.EqualTo(GameState.Results));
             Assert.That(UnityEngine.Object.FindAnyObjectByType<SegmentManager>().Halted, Is.True, "перегон остановлен, респавна нет");
             Assert.That(UnityEngine.Object.FindAnyObjectByType<MotionPlatformAdapter>().NeutralRequested, Is.True, "FutuRift в нейтрали");

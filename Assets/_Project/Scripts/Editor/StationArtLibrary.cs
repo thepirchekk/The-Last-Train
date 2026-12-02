@@ -48,6 +48,8 @@ namespace LastTrain.EditorTools
             public float metallic;
             public float smoothness;
             public string texture;
+            public string normal;
+            public float normalStrength;
             public float[] emission;
         }
 
@@ -144,9 +146,9 @@ namespace LastTrain.EditorTools
         // Экраны лежат на наклонной панели пульта (ArtSource/Blender/cab_console.py): центр на высоте 0.945 и глубине 0.825, наклон 40°.
         static Vector3 ScreenPoint(float x, float along) => new(x, 0.945f + 0.766f * along + 0.643f * 0.012f, 0.825f + 0.643f * along - 0.766f * 0.012f);
         static readonly Quaternion ScreenTilt = Quaternion.Euler(40f, 0f, 0f);
-        const float LeftScreenX = -0.33f;
-        const float CenterScreenX = 0.02f;
-        const float RightScreenX = 0.37f;
+        const float LeftScreenX = -0.35f;
+        const float CenterScreenX = 0f;
+        const float RightScreenX = 0.35f;
         const float ScreenTextInset = 0.135f;
 
         /// <summary>Текст центрального и правого экранов: отступ от центра экрана и высоты строк на центральном.</summary>
@@ -217,7 +219,7 @@ namespace LastTrain.EditorTools
                 }
 
                 // Органы управления на столе, в зоне досягаемости рук.
-                Place(cab, "Throttle Pedestal", new Vector3(-0.26f, 0f, 0.46f), Quaternion.identity);
+                Place(cab, "Throttle Pedestal", new Vector3(-0.34f, 0f, 0.46f), Quaternion.identity);
                 FaceDriver(cab, "Startup Console", 0.04f, 0.42f, 0f, ConsoleElevation);
                 FaceDriver(cab, "Tools Console", 0.49f, 0.475f, SideConsoleYaw, ConsoleElevation, 0.08f);
                 FaceDriver(cab, "Door Console", 0.39f, 0.33f, SideConsoleYaw, FrontTierElevation);
@@ -581,6 +583,19 @@ namespace LastTrain.EditorTools
                 {
                     var texture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/{m.texture}");
                     material.SetTexture("_BaseMap", texture);
+                }
+                if (!string.IsNullOrEmpty(m.normal))
+                {
+                    var normalPath = $"{folder}/{m.normal}";
+                    var textureImporter = AssetImporter.GetAtPath(normalPath) as TextureImporter;
+                    if (textureImporter != null && textureImporter.textureType != TextureImporterType.NormalMap)
+                    {
+                        textureImporter.textureType = TextureImporterType.NormalMap;
+                        textureImporter.SaveAndReimport();
+                    }
+                    material.SetTexture("_BumpMap", AssetDatabase.LoadAssetAtPath<Texture2D>(normalPath));
+                    material.SetFloat("_BumpScale", m.normalStrength > 0f ? m.normalStrength : .35f);
+                    material.EnableKeyword("_NORMALMAP");
                 }
                 if (m.emission != null && m.emission.Length == 3)
                 {

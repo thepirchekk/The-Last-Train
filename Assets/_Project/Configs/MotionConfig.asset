@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecaea443cdf579f46b2318132af0526c, type: 3}
   m_Name: MotionConfig
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Config.MotionConfig
-  maxPitch: 8
-  maxRoll: 6
+  maxPitch: 10
+  maxRoll: 8
   maxAngularSpeed: 20
-  pitchPerAcceleration: 3
-  rollPerLateralAcceleration: 4
+  pitchPerAcceleration: 4
+  rollPerLateralAcceleration: 5.3
   smoothingTime: 0.25
   returnToNeutralSpeed: 10
   crawlerLandingImpulse: 0.6

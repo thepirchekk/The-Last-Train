@@ -223,6 +223,23 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
+        public IEnumerator Pause_RejectsShockWithoutSpendingCharge()
+        {
+            yield return null;
+            var charges = _shock.Charges;
+            Time.timeScale = 0f;
+            try
+            {
+                Assert.That(_shock.TryShock(HandSide.None), Is.False);
+                Assert.That(_shock.Charges, Is.EqualTo(charges));
+            }
+            finally
+            {
+                Time.timeScale = 1f;
+            }
+        }
+
+        [UnityTest]
         public IEnumerator Horn_AttractsCrawlersWithConfiguredChance()
         {
             yield return null;

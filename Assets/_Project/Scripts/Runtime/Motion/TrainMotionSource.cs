@@ -3,10 +3,9 @@ using UnityEngine;
 
 namespace LastTrain.Motion
 {
-    /// <summary>
+    
     /// Источник движения для платформы: продольное ускорение из TrainController,
-    /// боковое — v²·кривизна сплайна (кривизна по изменению курса на отрезке вокруг поезда).
-    /// </summary>
+    /// боковое — v2 * кривизна сплайна (кривизна по изменению курса на отрезке вокруг поезда)    
     public sealed class TrainMotionSource : MonoBehaviour, IMotionSource
     {
         [SerializeField] TrainController train;
@@ -16,7 +15,7 @@ namespace LastTrain.Motion
         public float LongitudinalAcceleration => train != null ? train.Acceleration : 0f;
         public float LateralAcceleration { get; private set; }
 
-        /// <summary>Кривизна пути, 1/м: &gt; 0 — поворот вправо.</summary>
+        ///Кривизна пути, 1/м: &gt; 0 — поворот вправо.
         public float Curvature { get; private set; }
 
         void Awake()
@@ -41,7 +40,7 @@ namespace LastTrain.Motion
             var yaw = Vector3.SignedAngle(Vector3.ProjectOnPlane(behind.forward, up), Vector3.ProjectOnPlane(ahead.forward, up), up);
             Curvature = yaw * Mathf.Deg2Rad / (curvatureProbe * 2f);
 
-            // В правом повороте машиниста прижимает влево.
+            
             LateralAcceleration = -train.Speed * train.Speed * Curvature;
         }
     }

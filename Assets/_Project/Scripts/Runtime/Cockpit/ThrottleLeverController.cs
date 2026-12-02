@@ -94,6 +94,8 @@ namespace LastTrain.Cockpit
 
         void Update()
         {
+            if (Time.timeScale <= 0f || CabScreenMenu.IsOpen)
+                return;
             if (_debugNotch.HasValue)
             {
                 SetNotch(_debugNotch.Value);

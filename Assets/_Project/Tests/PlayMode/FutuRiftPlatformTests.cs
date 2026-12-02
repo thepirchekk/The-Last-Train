@@ -64,7 +64,7 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
-        public IEnumerator SendsAngles_InvertsRoll_AndEndsNeutral()
+        public IEnumerator SendsAngles_WithCalibratedAxes_AndEndsNeutral()
         {
             var settings = ScriptableObject.CreateInstance<FutuRiftSettings>();
             settings.ip = "127.0.0.1";
@@ -82,8 +82,8 @@ namespace LastTrain.Tests
             yield return Wait(0.3f);
             var sent = Drain();
             Assert.That(sent.count, Is.GreaterThan(3), "SDK шлёт пакеты по таймеру");
-            Assert.That(sent.pitch, Is.EqualTo(4f).Within(1e-4f), "pitch > 0 — вперёд, как у нас");
-            Assert.That(sent.roll, Is.EqualTo(-2f).Within(1e-4f), "в SDK крен вправо — отрицательный");
+            Assert.That(sent.pitch, Is.EqualTo(-4f).Within(1e-4f), "тангаж инвертирован после проверки на капсуле");
+            Assert.That(sent.roll, Is.EqualTo(2f).Within(1e-4f), "крен передаётся напрямую после проверки на капсуле");
 
             _go.SetActive(false);
             yield return Wait(0.1f);

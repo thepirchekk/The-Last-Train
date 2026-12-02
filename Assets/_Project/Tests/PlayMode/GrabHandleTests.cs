@@ -135,6 +135,35 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
+        public IEnumerator GlovePose_SwitchesToGripAndBackWithoutLosingHandTracking()
+        {
+            var point = new GameObject("Point glove");
+            point.transform.SetParent(_visual, false);
+            var fist = new GameObject("Grip glove");
+            fist.transform.SetParent(_visual, false);
+            fist.SetActive(false);
+            _visual.gameObject.SetActive(false);
+            var pose = _visual.gameObject.AddComponent<HandPose>();
+            TestUtil.SetField(pose, "hand", _hand);
+            TestUtil.SetField(pose, "point", point);
+            TestUtil.SetField(pose, "fist", fist);
+            _visual.gameObject.SetActive(true);
+            _input.SetGripOverride(HandSide.Left, 0f);
+            yield return TestUtil.Frames(2);
+            Assert.IsTrue(point.activeSelf);
+            Assert.IsFalse(pose.IsFist);
+            _input.SetGripOverride(HandSide.Left, 1f);
+            yield return TestUtil.Frames(2);
+            Assert.IsFalse(point.activeSelf);
+            Assert.IsTrue(pose.IsFist);
+            Assert.IsTrue(_visual.gameObject.activeSelf);
+            _input.SetGripOverride(HandSide.Left, 0f);
+            yield return TestUtil.Frames(2);
+            Assert.IsTrue(point.activeSelf);
+            Assert.IsFalse(fist.activeSelf);
+        }
+
+        [UnityTest]
         public IEnumerator WrongHand_CannotGrab()
         {
             TestUtil.SetField(_hand, "side", HandSide.Right);
