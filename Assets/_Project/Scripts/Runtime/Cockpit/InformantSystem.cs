@@ -54,12 +54,11 @@ namespace LastTrain.Cockpit
             if (route == null || route.Current == null || route.Current.Config == null)
                 return null;
             var config = route.Current.Config;
-            return route.Phase switch
-            {
-                StationPhase.Boarding => config.departureAnnouncement,
-                StationPhase.Completed => null,
-                _ => config.arrivalAnnouncement
-            };
+            if (route.Phase == StationPhase.Boarding)
+                return config.departureAnnouncement;
+            if (route.Phase == StationPhase.Completed)
+                return null;
+            return config.arrivalAnnouncement;
         }
 
         public bool PlayCurrent()

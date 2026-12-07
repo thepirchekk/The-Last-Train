@@ -24,7 +24,14 @@ namespace LastTrain.XR
         void Update()
         {
             var input = XRInputService.Instance;
-            var gripping = hand != null && (hand.IsHolding || input != null && input.GetGrip(hand.Side) >= fistGrip);
+            bool gripping = false;
+            if (hand != null)
+            {
+                if (hand.IsHolding)
+                    gripping = true;
+                else if (input != null && input.GetGrip(hand.Side) >= fistGrip)
+                    gripping = true;
+            }
             if (point != null && point.activeSelf == gripping)
                 point.SetActive(!gripping);
             if (fist != null && fist.activeSelf != gripping)

@@ -73,7 +73,9 @@ namespace LastTrain.Menu
             var xrActive = XRSettings.isDeviceActive;
             if (source == Source.Mouse)
             {
-                var cam = viewCamera != null ? viewCamera : Camera.main;
+                var cam = viewCamera;
+                if (cam == null)
+                    cam = Camera.main;
                 if (xrActive || Mouse.current == null || cam == null)
                     return false;
                 ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -93,7 +95,9 @@ namespace LastTrain.Menu
                 return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 
             // Гистерезис, чтобы дрожащий курок не нажимал кнопку дважды.
-            var value = XRInputService.Instance != null ? XRInputService.Instance.GetTrigger(hand) : 0f;
+            var value = 0f;
+            if (XRInputService.Instance != null)
+                value = XRInputService.Instance.GetTrigger(hand);
             if (!_triggerHeld && value >= pressThreshold)
             {
                 _triggerHeld = true;

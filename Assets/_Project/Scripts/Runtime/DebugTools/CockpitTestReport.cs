@@ -18,7 +18,7 @@ namespace LastTrain.DebugTools
 
         int[] _eventCounts;
         float _nextRefresh;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         public int GetEventCount(string buttonId)
         {

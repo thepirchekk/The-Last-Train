@@ -12,8 +12,8 @@ namespace LastTrain.Cockpit
 
         [SerializeField] Transform fill;
         [SerializeField] Renderer fillRenderer;
-        [SerializeField] Color normalColor = new(0.3f, 0.8f, 1f);
-        [SerializeField] Color lowColor = new(1f, 0.3f, 0.15f);
+        [SerializeField] Color normalColor = new Color(0.3f, 0.8f, 1f);
+        [SerializeField] Color lowColor = new Color(1f, 0.3f, 0.15f);
         [SerializeField, Range(0f, 1f)] float lowThreshold = 0.25f;
         [SerializeField, Min(0f)] float emission = 0.8f;
 
@@ -58,7 +58,8 @@ namespace LastTrain.Cockpit
                 return;
             var color = Fraction <= lowThreshold ? lowColor : normalColor;
             // Шкала может быть выключена (данные на экране пульта) и не прошла Awake.
-            _block ??= new MaterialPropertyBlock();
+            if (_block == null)
+                _block = new MaterialPropertyBlock();
             fillRenderer.GetPropertyBlock(_block);
             _block.SetColor(BaseColorId, color);
             _block.SetColor(EmissionColorId, color * emission);

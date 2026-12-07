@@ -15,10 +15,10 @@ namespace LastTrain.Cockpit
         [SerializeField] TextMesh hullLabel;
         [SerializeField] TrainController train;
         [SerializeField] TrainHull hull;
-        [SerializeField] Color tractionColor = new(0.45f, 1f, 0.45f);
-        [SerializeField] Color coastColor = new(0.85f, 0.85f, 0.8f);
-        [SerializeField] Color brakeColor = new(1f, 0.6f, 0.2f);
-        [SerializeField] Color emergencyColor = new(1f, 0.2f, 0.15f);
+        [SerializeField] Color tractionColor = new Color(0.45f, 1f, 0.45f);
+        [SerializeField] Color coastColor = new Color(0.85f, 0.85f, 0.8f);
+        [SerializeField] Color brakeColor = new Color(1f, 0.6f, 0.2f);
+        [SerializeField] Color emergencyColor = new Color(1f, 0.2f, 0.15f);
         [SerializeField, Min(0.05f)] float refreshInterval = 0.1f;
 
         float _nextRefresh;
@@ -55,10 +55,14 @@ namespace LastTrain.Cockpit
             {
                 _shownNotch = notch;
                 notchLabel.text = NotchText(notch);
-                notchLabel.color = notch == ThrottleNotch.Emergency ? emergencyColor
-                    : notch > ThrottleNotch.Neutral ? tractionColor
-                    : notch < ThrottleNotch.Neutral ? brakeColor
-                    : coastColor;
+                if (notch == ThrottleNotch.Emergency)
+                    notchLabel.color = emergencyColor;
+                else if (notch > ThrottleNotch.Neutral)
+                    notchLabel.color = tractionColor;
+                else if (notch < ThrottleNotch.Neutral)
+                    notchLabel.color = brakeColor;
+                else
+                    notchLabel.color = coastColor;
             }
 
             if (hull != null && hull.Health != null)

@@ -28,7 +28,9 @@ namespace LastTrain.DebugTools
 
             if (mouse.leftButton.wasPressedThisFrame)
             {
-                var cam = viewCamera != null ? viewCamera : Camera.main;
+                Camera cam = viewCamera;
+            if (cam == null)
+                cam = Camera.main;
                 if (cam == null)
                     return;
                 var ray = cam.ScreenPointToRay(mouse.position.ReadValue());

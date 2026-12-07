@@ -1033,9 +1033,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64c332fca8ac7f42bdf356eba31953e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Monsters.MonsterController
-  roarClip: {fileID: 0}
-  stunnedClip: {fileID: 0}
-  impactClip: {fileID: 0}
   body: {fileID: 15969395665556091}
   voice: {fileID: 8932813273442356789}
   loop: {fileID: 8474395763185612338}
@@ -1043,6 +1040,11 @@ MonoBehaviour:
   stepsLoop: {fileID: 8300000, guid: ed052a2c6241aa44e8eb331e12858921, type: 3}
   landClip: {fileID: 8300000, guid: 715c40f07175d65429083e86084cd3fd, type: 3}
   shriekClip: {fileID: 8300000, guid: 653374deb05325345ae14f316a2357c6, type: 3}
+  calibratedWallSole: 1
+  wallSoleHeight: 0
+  roarClip: {fileID: 0}
+  stunnedClip: {fileID: 0}
+  impactClip: {fileID: 0}
 --- !u!114 &3520943543946188864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1111,7 +1113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782747046613586, guid: a2dfe588a42016e40892b72d31fd1cf6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.32046935
+      value: -0.27791342
       objectReference: {fileID: 0}
     - target: {fileID: 4782747046613586, guid: a2dfe588a42016e40892b72d31fd1cf6, type: 3}
       propertyPath: m_LocalPosition.z

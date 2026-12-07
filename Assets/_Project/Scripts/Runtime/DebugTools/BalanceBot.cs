@@ -48,8 +48,8 @@ namespace LastTrain.DebugTools
         public float hornDistance = 75f;
         public float timeScale = 3f;
 
-        readonly List<LegReport> _legs = new();
-        readonly Dictionary<MonsterController, float> _seenAt = new();
+        readonly List<LegReport> _legs = new List<LegReport>();
+        readonly Dictionary<MonsterController, float> _seenAt = new Dictionary<MonsterController, float>();
         LegReport _current;
 
         TrainController _train;

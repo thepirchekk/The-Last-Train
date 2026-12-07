@@ -41,7 +41,7 @@ namespace LastTrain.Cockpit
         [SerializeField] bool advanceGameState = true;
 
         /// <summary>TrainReadyForDeparture: открыть ворота, разблокировать тягу и т.д.</summary>
-        public UnityEvent onTrainReadyForDeparture = new();
+        public UnityEvent onTrainReadyForDeparture = new UnityEvent();
 
         public event Action<int, Step> StepCompleted;
         public event Action TrainReadyForDeparture;
@@ -135,7 +135,13 @@ namespace LastTrain.Cockpit
             {
                 if (steps[i].lamp == null)
                     continue;
-                steps[i].lamp.SetMode(i < CurrentStepIndex ? LampMode.On : i == CurrentStepIndex ? LampMode.Blink : LampMode.Off);
+                // Завершённые шаги горят, текущий мигает, остальные выключены.
+                var mode = LampMode.Off;
+                if (i < CurrentStepIndex)
+                    mode = LampMode.On;
+                else if (i == CurrentStepIndex)
+                    mode = LampMode.Blink;
+                steps[i].lamp.SetMode(mode);
             }
 
             if (readyLamp != null)

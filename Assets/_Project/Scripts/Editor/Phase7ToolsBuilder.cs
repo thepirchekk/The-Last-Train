@@ -98,8 +98,11 @@ namespace LastTrain.EditorTools
                 hornSo.FindProperty("airGauge").objectReferenceValue = gauge;
                 hornSo.ApplyModifiedPropertiesWithoutUndo();
 
-                var keyboard = cab.gameObject.AddComponent<DebugToolsKeyboard>();
+                var keyboard = cab.GetComponent<DebugKeyboardInput>();
+                if (keyboard == null)
+                    keyboard = cab.gameObject.AddComponent<DebugKeyboardInput>();
                 var keyboardSo = new SerializedObject(keyboard);
+                keyboardSo.FindProperty("toolsEnabled").boolValue = true;
                 keyboardSo.FindProperty("shock").objectReferenceValue = shock;
                 keyboardSo.FindProperty("horn").objectReferenceValue = horn;
                 keyboardSo.ApplyModifiedPropertiesWithoutUndo();

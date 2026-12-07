@@ -28,12 +28,12 @@ namespace LastTrain.Cockpit
         {
             if (changed != side)
                 return;
-            lamp.SetMode(state switch
-            {
-                DoorState.Open => LampMode.On,
-                DoorState.Closed => LampMode.Off,
-                _ => LampMode.Blink
-            });
+            if (state == DoorState.Open)
+                lamp.SetMode(LampMode.On);
+            else if (state == DoorState.Closed)
+                lamp.SetMode(LampMode.Off);
+            else
+                lamp.SetMode(LampMode.Blink);
         }
     }
 }

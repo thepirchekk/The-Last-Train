@@ -16,7 +16,7 @@ namespace LastTrain.Save
 
         readonly string _path;
 
-        public SaveData Data { get; private set; } = new();
+        public SaveData Data { get; private set; } = new SaveData();
         public string FilePath => _path;
 
         public event Action<SaveData> Saved;
@@ -30,9 +30,16 @@ namespace LastTrain.Save
 
         public void Load()
         {
-            Data = TryRead(_path) ?? TryRead(_path + BackupSuffix) ?? new SaveData();
-            Data.settings ??= new SettingsData();
-            Data.bestRun ??= new BestRunRecord();
+            Data = TryRead(_path);
+            if (Data == null)
+                Data = TryRead(_path + BackupSuffix);
+            if (Data == null)
+                Data = new SaveData();
+
+            if (Data.settings == null)
+                Data.settings = new SettingsData();
+            if (Data.bestRun == null)
+                Data.bestRun = new BestRunRecord();
             Data.settings.Clamp();
             Data.version = SaveData.CurrentVersion;
         }
@@ -85,7 +92,9 @@ namespace LastTrain.Save
                 if (!File.Exists(path))
                     return null;
                 var json = File.ReadAllText(path);
-                return string.IsNullOrWhiteSpace(json) ? null : JsonUtility.FromJson<SaveData>(json);
+                if (string.IsNullOrWhiteSpace(json))
+                    return null;
+                return JsonUtility.FromJson<SaveData>(json);
             }
             catch (Exception e)
             {

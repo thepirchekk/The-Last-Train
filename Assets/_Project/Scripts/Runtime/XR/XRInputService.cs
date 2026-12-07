@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR;
 
 namespace LastTrain.XR
 {
@@ -82,13 +83,17 @@ namespace LastTrain.XR
             var hand = Get(side);
             if (hand == null)
                 return 0f;
-            return hand.GripOverride ?? hand.Grip.ReadValue<float>();
+            if (hand.GripOverride.HasValue)
+                return hand.GripOverride.Value;
+            return hand.Grip.ReadValue<float>();
         }
 
         public float GetTrigger(HandSide side)
         {
             var hand = Get(side);
-            return hand == null ? 0f : hand.Trigger.ReadValue<float>();
+            if (hand == null)
+                return 0f;
+            return hand.Trigger.ReadValue<float>();
         }
 
         /// <summary>Контроллер этой руки подключён к Input System.</summary>
@@ -116,12 +121,45 @@ namespace LastTrain.XR
 
         HandActions Get(HandSide side)
         {
-            return side switch
-            {
-                HandSide.Left => _left,
-                HandSide.Right => _right,
-                _ => null
-            };
+            if (side == HandSide.Left)
+                return _left;
+            if (side == HandSide.Right)
+                return _right;
+            return null;
+        }
+    }
+}
+
+namespace LastTrain.XR
+{
+    public enum HandSide
+    {
+        None,
+        Left,
+        Right
+    }
+}
+
+namespace LastTrain.XR
+{
+    /// <summary>
+    /// Вибрация контроллеров через XR InputDevices (работает с OpenXR). Без гарнитуры вызовы безопасно игнорируются.
+    /// </summary>
+    public static class Haptics
+    {
+        public static void Pulse(HandSide side, float amplitude, float duration)
+        {
+            if (side == HandSide.None || amplitude <= 0f || duration <= 0f)
+                return;
+
+            XRNode node = XRNode.RightHand;
+            if (side == HandSide.Left)
+                node = XRNode.LeftHand;
+            var device = InputDevices.GetDeviceAtXRNode(node);
+            if (!device.isValid || !device.TryGetHapticCapabilities(out var capabilities) || !capabilities.supportsImpulse)
+                return;
+
+            device.SendHapticImpulse(0, UnityEngine.Mathf.Clamp01(amplitude), duration);
         }
     }
 }

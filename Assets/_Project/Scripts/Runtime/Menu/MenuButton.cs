@@ -11,9 +11,9 @@ namespace LastTrain.Menu
     {
         [SerializeField] Renderer background;
         [SerializeField] TextMesh label;
-        [SerializeField] Color normalColor = new(0.12f, 0.13f, 0.15f);
-        [SerializeField] Color hoverColor = new(0.55f, 0.18f, 0.12f);
-        [SerializeField] Color disabledColor = new(0.06f, 0.06f, 0.07f);
+        [SerializeField] Color normalColor = new Color(0.12f, 0.13f, 0.15f);
+        [SerializeField] Color hoverColor = new Color(0.55f, 0.18f, 0.12f);
+        [SerializeField] Color disabledColor = new Color(0.06f, 0.06f, 0.07f);
         [SerializeField] AudioSource clickSound;
 
         static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -69,7 +69,11 @@ namespace LastTrain.Menu
         /// <summary>Несколько указателей (две руки и мышь) могут навестись одновременно.</summary>
         public void SetHovered(bool hovered)
         {
-            _hoverCount = Mathf.Max(0, _hoverCount + (hovered ? 1 : -1));
+            if (hovered)
+                _hoverCount++;
+            else
+                _hoverCount--;
+            _hoverCount = Mathf.Max(0, _hoverCount);
             Refresh();
         }
 
@@ -86,9 +90,15 @@ namespace LastTrain.Menu
         {
             if (background == null)
                 return;
-            _block ??= new MaterialPropertyBlock();
+            if (_block == null)
+                _block = new MaterialPropertyBlock();
             background.GetPropertyBlock(_block);
-            _block.SetColor(BaseColorId, !_interactable ? disabledColor : IsHovered ? hoverColor : normalColor);
+            var color = normalColor;
+            if (!_interactable)
+                color = disabledColor;
+            else if (IsHovered)
+                color = hoverColor;
+            _block.SetColor(BaseColorId, color);
             background.SetPropertyBlock(_block);
         }
     }

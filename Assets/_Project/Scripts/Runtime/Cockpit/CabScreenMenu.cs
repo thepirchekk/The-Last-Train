@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Text;
 using LastTrain.Core;
 using LastTrain.Save;
@@ -41,10 +40,10 @@ namespace LastTrain.Cockpit
         [SerializeField, Min(0.1f)] float hourglassFlipPeriod = 1.4f;
         [Tooltip("Тексты остальных экранов: гаснут, пока открыто меню")]
         [SerializeField] GameObject[] hideWhileOpen = Array.Empty<GameObject>();
-        [SerializeField] Color titleColor = new(0.25f, 1f, 0.4f);
-        [SerializeField] Color selectedColor = new(0.85f, 1f, 0.55f);
-        [SerializeField] Color optionColor = new(0.12f, 0.55f, 0.2f);
-        [SerializeField] Color defeatColor = new(1f, 0.35f, 0.25f);
+        [SerializeField] Color titleColor = new Color(0.25f, 1f, 0.4f);
+        [SerializeField] Color selectedColor = new Color(0.85f, 1f, 0.55f);
+        [SerializeField] Color optionColor = new Color(0.12f, 0.55f, 0.2f);
+        [SerializeField] Color defeatColor = new Color(1f, 0.35f, 0.25f);
         [SerializeField, Range(0.01f, 0.5f)] float volumeStep = 0.1f;
         [Tooltip("Отклонение стика, после которого засчитывается шаг; повтор — после возврата ниже половины")]
         [SerializeField, Range(0.2f, 0.95f)] float stickThreshold = 0.6f;
@@ -69,7 +68,7 @@ namespace LastTrain.Cockpit
 
         /// <summary>Итог — победа: другой экран и единственный пункт «ВЫЙТИ».</summary>
         bool Victory => _results != null && _results.victory;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         public static CabScreenMenu Instance { get; private set; }
 
@@ -148,7 +147,13 @@ namespace LastTrain.Cockpit
                 return "THE LAST\nTRAIN";
             var minutes = Mathf.FloorToInt(record.runTimeSeconds / 60f);
             var seconds = Mathf.FloorToInt(record.runTimeSeconds % 60f);
-            var reached = record.victory ? "ДОЕХАЛИ" : record.stationReached == 0 ? "ДЕПО" : $"СТАНЦИЯ {record.stationReached}";
+            string reached;
+            if (record.victory)
+                reached = "ДОЕХАЛИ";
+            else if (record.stationReached == 0)
+                reached = "ДЕПО";
+            else
+                reached = $"СТАНЦИЯ {record.stationReached}";
             return $"РЕКОРД\n{reached}\nПАССАЖИРОВ {record.passengersSaved}\nВРЕМЯ {minutes}:{seconds:00}";
         }
 
@@ -260,7 +265,12 @@ namespace LastTrain.Cockpit
             var game = GameManager.Instance;
             if (game == null)
                 return;
-            game.ChangeSettings(settings => SetVolume(settings, _selected, Mathf.Round((GetVolume(settings, _selected) + direction * volumeStep) / volumeStep) * volumeStep));
+            game.ChangeSettings(settings =>
+            {
+                var volume = GetVolume(settings, _selected) + direction * volumeStep;
+                volume = Mathf.Round(volume / volumeStep) * volumeStep;
+                SetVolume(settings, _selected, volume);
+            });
             Redraw();
         }
 
@@ -388,14 +398,26 @@ namespace LastTrain.Cockpit
             AudioListener.pause = paused;
         }
 
-        int OptionCount() => Current switch
+        int OptionCount()
         {
-            Page.Main => MainOptions.Length,
-            Page.Pause => _radio != null ? RadioRow + 1 : RadioRow,
-            Page.Settings => SettingsBack + 1,
-            Page.Results => Victory ? VictoryOptions.Length : ResultOptions.Length,
-            _ => 0
-        };
+            switch (Current)
+            {
+                case Page.Main:
+                    return MainOptions.Length;
+                case Page.Pause:
+                    if (_radio != null)
+                        return RadioRow + 1;
+                    return RadioRow;
+                case Page.Settings:
+                    return SettingsBack + 1;
+                case Page.Results:
+                    if (Victory)
+                        return VictoryOptions.Length;
+                    return ResultOptions.Length;
+                default:
+                    return 0;
+            }
+        }
 
         void Redraw()
         {
@@ -410,21 +432,19 @@ namespace LastTrain.Cockpit
                     break;
                 case Page.Pause:
                     Line("ПАУЗА", titleColor);
-                    var pauseOptions = new List<string> { "ПРОДОЛЖИТЬ", "НАСТРОЙКИ", "ВЫЙТИ" };
+                    Option(0, "ПРОДОЛЖИТЬ");
+                    Option(1, "НАСТРОЙКИ");
+                    Option(2, "ВЫЙТИ");
                     if (_radio != null)
-                        pauseOptions.Add("ПЕРЕКЛЮЧИТЬ");
-                    Options(pauseOptions);
+                        Option(RadioRow, "ПЕРЕКЛЮЧИТЬ");
                     break;
                 case Page.Settings:
                     Title("НАСТРОЙКИ", titleColor);
                     var settings = GameManager.Instance != null ? GameManager.Instance.Save.Data.settings : new SettingsData();
-                    Options(new List<string>
-                    {
-                        $"ОБЩАЯ    < {Percent(settings.masterVolume)} >",
-                        $"ЭФФЕКТЫ  < {Percent(settings.sfxVolume)} >",
-                        $"МУЗЫКА   < {Percent(settings.musicVolume)} >",
-                        "НАЗАД"
-                    });
+                    Option(0, $"ОБЩАЯ    < {Percent(settings.masterVolume)} >");
+                    Option(1, $"ЭФФЕКТЫ  < {Percent(settings.sfxVolume)} >");
+                    Option(2, $"МУЗЫКА   < {Percent(settings.musicVolume)} >");
+                    Option(SettingsBack, "НАЗАД");
                     break;
                 case Page.Results when Victory:
                     // Концовка: доехали до «Парка культуры» — итог поездки и выход в главное меню.
@@ -439,7 +459,7 @@ namespace LastTrain.Cockpit
                     Options(VictoryOptions);
                     break;
                 case Page.Results:
-                    Title("ПОЕЗД РАЗРУШЕН", defeatColor);
+                    Title("ПОРАЖЕНИЕ", defeatColor);
                     if (_results != null)
                     {
                         Line($"ПАССАЖИРЫ {_results.passengersSaved} ИЗ {_results.passengersTotal}", optionColor);
@@ -457,10 +477,18 @@ namespace LastTrain.Cockpit
             _text.Append('\n');
         }
 
-        void Options(IReadOnlyList<string> options)
+        void Options(string[] options)
         {
-            for (var i = 0; i < options.Count; i++)
-                Line(i == _selected ? "> " + options[i] : "  " + options[i], i == _selected ? selectedColor : optionColor);
+            for (var i = 0; i < options.Length; i++)
+                Option(i, options[i]);
+        }
+
+        void Option(int index, string text)
+        {
+            if (index == _selected)
+                Line("> " + text, selectedColor);
+            else
+                Line("  " + text, optionColor);
         }
 
         void Line(string text, Color color)
@@ -470,12 +498,14 @@ namespace LastTrain.Cockpit
 
         static string Percent(float value) => Mathf.RoundToInt(value * 100f) + "%";
 
-        static float GetVolume(SettingsData settings, int row) => row switch
+        static float GetVolume(SettingsData settings, int row)
         {
-            1 => settings.sfxVolume,
-            2 => settings.musicVolume,
-            _ => settings.masterVolume
-        };
+            if (row == 1)
+                return settings.sfxVolume;
+            if (row == 2)
+                return settings.musicVolume;
+            return settings.masterVolume;
+        }
 
         static void SetVolume(SettingsData settings, int row, float value)
         {

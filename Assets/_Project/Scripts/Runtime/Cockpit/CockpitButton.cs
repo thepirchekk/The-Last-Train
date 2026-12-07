@@ -47,8 +47,8 @@ namespace LastTrain.Cockpit
         [SerializeField, Range(0f, 1f)] float holdHapticAmplitude = 0.15f;
         [SerializeField, Min(0.02f)] float holdHapticInterval = 0.1f;
 
-        public UnityEvent onPressed = new();
-        public UnityEvent onReleased = new();
+        public UnityEvent onPressed = new UnityEvent();
+        public UnityEvent onReleased = new UnityEvent();
 
         /// <summary>Кнопка и рука, которая её нажала (None — отладочное нажатие).</summary>
         public event Action<CockpitButton, HandSide> Pressed;

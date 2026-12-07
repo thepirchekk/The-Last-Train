@@ -17,8 +17,8 @@ namespace LastTrain.Monsters
         [SerializeField] AudioClip[] clips = Array.Empty<AudioClip>();
         [Tooltip("Сколько секунд после последнего монстра держится пауза без событий")]
         [SerializeField, Min(0f)] float calmAfterMonster = 6f;
-        [SerializeField] Color brightAmbient = new(0.045f, 0.045f, 0.055f);
-        [SerializeField] Color darkAmbient = new(0.01f, 0.01f, 0.014f);
+        [SerializeField] Color brightAmbient = new Color(0.045f, 0.045f, 0.055f);
+        [SerializeField] Color darkAmbient = new Color(0.01f, 0.01f, 0.014f);
 
         CabShaker _cabShaker;
         float _nextEventAt;

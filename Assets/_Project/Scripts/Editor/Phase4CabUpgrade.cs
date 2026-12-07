@@ -70,8 +70,11 @@ namespace LastTrain.EditorTools
             so.FindProperty("deadmanLamp").objectReferenceValue = deadmanLamp;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            var keyboard = cab.gameObject.AddComponent<DebugThrottleKeyboard>();
+            var keyboard = cab.GetComponent<DebugKeyboardInput>();
+                if (keyboard == null)
+                    keyboard = cab.gameObject.AddComponent<DebugKeyboardInput>();
             var keyboardSo = new SerializedObject(keyboard);
+                keyboardSo.FindProperty("throttleEnabled").boolValue = true;
             keyboardSo.FindProperty("lever").objectReferenceValue = controller;
             keyboardSo.ApplyModifiedPropertiesWithoutUndo();
         }

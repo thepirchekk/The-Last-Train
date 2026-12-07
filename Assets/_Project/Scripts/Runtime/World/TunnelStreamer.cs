@@ -42,11 +42,65 @@ namespace LastTrain.World
         /// <summary>Дистанция тумана, при которой он не заметен (зал станции, депо).</summary>
         const float ClearFogDistance = 2000f;
 
-        readonly Dictionary<int, GameObject> _active = new();
-        readonly Stack<GameObject> _pool = new();
-        readonly List<int> _release = new();
+        readonly Dictionary<int, GameObject> _active = new Dictionary<int, GameObject>();
+        readonly Stack<GameObject> _pool = new Stack<GameObject>();
+        readonly List<int> _release = new List<int>();
 
         public int ActiveCount => _active.Count;
+
+        const float WallRadius = 2.62f;
+        const float WallCenterY = 0.97f;
+
+        [System.Serializable]
+        public struct WallSample
+        {
+            public float height;
+            public Vector2 left, right, leftNormal, rightNormal;
+        }
+        [SerializeField] WallSample[] wallProfile = System.Array.Empty<WallSample>();
+
+        /// <summary>Поза лап на внутренней поверхности импортированной трубы; локальный верх направлен от стены.</summary>
+        public Pose WallPose(float distance, float side, float height, float forward = 1f)
+        {
+            var path = track.EvaluatePose(distance);
+            if (wallProfile.Length > 0)
+            {
+                height = Mathf.Clamp(height, wallProfile[0].height, wallProfile[wallProfile.Length - 1].height);
+                int upper = 0;
+                while (upper < wallProfile.Length - 1 && wallProfile[upper].height < height)
+                    upper++;
+                var a = wallProfile[Mathf.Max(0, upper - 1)];
+                var b = wallProfile[upper];
+                float t = Mathf.InverseLerp(a.height, b.height, height);
+                var point = Vector2.Lerp(side < 0f ? a.left : a.right, side < 0f ? b.left : b.right, t);
+                var normal = Vector2.Lerp(side < 0f ? a.leftNormal : a.rightNormal, side < 0f ? b.leftNormal : b.rightNormal, t).normalized;
+                return new Pose(path.position + path.rotation * new Vector3(point.x, point.y, 0f),
+                    Quaternion.LookRotation(path.forward * Mathf.Sign(forward), path.rotation * new Vector3(normal.x, normal.y, 0f)));
+            }
+            float y = Mathf.Clamp(height - WallCenterY, -WallRadius * .85f, WallRadius * .85f);
+            var radial = new Vector3(Mathf.Sign(side) * Mathf.Sqrt(WallRadius * WallRadius - y * y), y, 0f);
+            var position = path.position + path.rotation * (radial + Vector3.up * WallCenterY);
+            return new Pose(position, Quaternion.LookRotation(path.forward * Mathf.Sign(forward), path.rotation * -radial.normalized));
+        }
+
+        /// <summary>Здесь существует стена трубы, а не зал станции или депо.</summary>
+        public bool IsTunnel(float distance, float clearance = 0f)
+        {
+            if (distance - clearance <= tunnelStartDistance || (track != null && distance + clearance >= track.Length))
+                return false;
+            if (stations == null)
+                return true;
+            foreach (var station in stations)
+            {
+                if (station == null)
+                    continue;
+                float length = station.Config != null ? station.Config.platformLength : 100f;
+                if (distance + clearance >= station.StopDistance - length - stationHallPadding
+                    && distance - clearance <= station.StopLimit + stationHallPadding)
+                    return false;
+            }
+            return true;
+        }
 
         void Start()
         {

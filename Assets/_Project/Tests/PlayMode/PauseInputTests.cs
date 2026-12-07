@@ -17,7 +17,7 @@ namespace LastTrain.Tests
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var root = new GameObject("Pause input regression");
             var lever = root.AddComponent<ThrottleLeverController>();
-            var input = root.AddComponent<DebugThrottleKeyboard>();
+            var input = root.AddComponent<DebugKeyboardInput>();
             TestUtil.SetField(input, "lever", lever);
             try
             {

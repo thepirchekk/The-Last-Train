@@ -5,6 +5,7 @@ using LastTrain.Monsters;
 using LastTrain.Tools;
 using LastTrain.Train;
 using LastTrain.XR;
+using LastTrain.World;
 using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
@@ -131,6 +132,58 @@ namespace LastTrain.Tests
         {
             if (health.Kind == HealthKind.Monster)
                 _monsterDeaths++;
+        }
+
+        TunnelStreamer TunnelWithStation(float stop = 400f)
+        {
+            var go = new GameObject("Tunnel geometry");
+            go.transform.SetParent(_root.transform);
+            go.SetActive(false);
+            var tunnel = go.AddComponent<TunnelStreamer>();
+            tunnel.enabled = false;
+            TestUtil.SetField(tunnel, "track", _context.Track);
+            var stationGo = new GameObject("Station hall");
+            stationGo.transform.SetParent(_root.transform);
+            var station = stationGo.AddComponent<StationController>();
+            station.Configure(null, stop);
+            TestUtil.SetField(tunnel, "stations", new[] { station });
+            _context.Tunnel = tunnel;
+            return tunnel;
+        }
+
+        [UnityTest]
+        public IEnumerator Crawler_OnEitherWall_HasFeetTowardsSurface_AndFacesAlongTrack()
+        {
+            yield return null;
+            var tunnel = TunnelWithStation();
+            Assert.IsFalse(tunnel.IsTunnel(10f));
+            Assert.IsFalse(tunnel.IsTunnel(350f));
+            Assert.IsTrue(tunnel.IsTunnel(200f));
+            _crawler.Activate(_crawlerConfig, _context, 112f, 2.25f, .9f);
+            yield return null;
+            Assert.Greater(Vector3.Dot(_crawler.transform.up, Vector3.left), .99f);
+            Assert.Greater(Mathf.Abs(Vector3.Dot(_crawler.transform.forward, Vector3.forward)), .99f);
+            Assert.That(_crawler.transform.position.x, Is.InRange(2.58f, 2.65f));
+            _crawler.Activate(_crawlerConfig, _context, 112f, -2.25f, .9f);
+            yield return null;
+            Assert.Greater(Vector3.Dot(_crawler.transform.up, Vector3.right), .99f);
+            Assert.That(_crawler.transform.position.x, Is.InRange(-2.65f, -2.58f));
+        }
+
+        [UnityTest]
+        public IEnumerator EnteringStation_RemovesRoofCrawler_WithoutDeathOrMoreDamage()
+        {
+            yield return null;
+            TunnelWithStation();
+            yield return SpawnAndWaitForLanding();
+            _train.Teleport(350f);
+            yield return TestUtil.Frames(2);
+            Assert.AreEqual(MonsterState.Inactive, _crawler.State);
+            Assert.IsFalse(_crawler.Health.IsDestroyed);
+            Assert.IsFalse(_crawler.OnRoof);
+            float health = _hull.Current;
+            yield return new WaitForSeconds(1.1f);
+            Assert.AreEqual(health, _hull.Current);
         }
 
         IEnumerator SpawnAndWaitForLanding()

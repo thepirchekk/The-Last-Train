@@ -38,9 +38,9 @@ namespace LastTrain.Monsters
         [SerializeField, Range(0f, 1f)] float stationAmbushChance = 0.5f;
         [SerializeField, Min(0f)] float stationAmbushDelay = 4f;
 
-        readonly List<SegmentPlan.Entry> _plan = new();
-        readonly List<MonsterController> _buffer = new();
-        System.Random _random = new(1);
+        readonly List<SegmentPlan.Entry> _plan = new List<SegmentPlan.Entry>();
+        readonly List<MonsterController> _buffer = new List<MonsterController>();
+        System.Random _random = new System.Random(1);
         MonsterContext _context;
         int _next;
         int _startedLeg = -1;
@@ -64,13 +64,19 @@ namespace LastTrain.Monsters
             if (crawlers != null)
                 crawlers.AutoSpawn = false;
             if (route != null)
+            {
                 route.StationArrived += OnStationArrived;
+                route.StationSkipped += OnStationSkipped;
+            }
         }
 
         void OnDestroy()
         {
             if (route != null)
+            {
                 route.StationArrived -= OnStationArrived;
+                route.StationSkipped -= OnStationSkipped;
+            }
         }
 
         /// <summary>Детерминированный план (тесты, воспроизводимые прогоны).</summary>
@@ -97,7 +103,7 @@ namespace LastTrain.Monsters
                 LastMonsterTime = Time.time;
 
             // Поезд тронулся к следующей станции — начинаем её перегон.
-            var approaching = route.Phase is StationPhase.Approaching or StationPhase.Creeping;
+            var approaching = route.Phase == StationPhase.Approaching || route.Phase == StationPhase.Creeping;
             if (approaching && route.CurrentIndex != _startedLeg && train.Speed > 0.5f)
                 StartSegment(route.CurrentIndex);
 
@@ -124,7 +130,14 @@ namespace LastTrain.Monsters
             SegmentActive = true;
             if (crawlers != null)
                 crawlers.AttractionEnabled = Current != null && !Current.isQuiet;
-            Debug.Log($"[Segment] Перегон {legIndex + 1}: {(Current == null ? "нет конфига" : Current.isQuiet ? "тихий" : $"Ползунов {Current.crawlerCount}, Громил {Current.bruteCount}")}");
+            string description;
+            if (Current == null)
+                description = "нет конфига";
+            else if (Current.isQuiet)
+                description = "тихий";
+            else
+                description = $"Ползунов {Current.crawlerCount}, Громил {Current.bruteCount}";
+            Debug.Log($"[Segment] Перегон {legIndex + 1}: {description}");
             SegmentStarted?.Invoke(legIndex, Current);
         }
 
@@ -141,9 +154,11 @@ namespace LastTrain.Monsters
             if (entry.Kind == MonsterKind.Brute && !BruteAllowed())
                 return;
 
-            var spawned = entry.Kind == MonsterKind.Crawler
-                ? crawlers.Spawn(Current.aggressionMultiplier) != null
-                : SpawnBrute(Current.aggressionMultiplier) != null;
+            bool spawned;
+            if (entry.Kind == MonsterKind.Crawler)
+                spawned = crawlers.Spawn(Current.aggressionMultiplier) != null;
+            else
+                spawned = SpawnBrute(Current.aggressionMultiplier) != null;
             // Нет места (близко станция или нет точки спавна) — монстр пропускается, план идёт дальше.
             _next++;
             if (!spawned)
@@ -181,7 +196,8 @@ namespace LastTrain.Monsters
 
         public MonsterController SpawnBruteAt(float distance, float nicheLateral, float aggression = 1f)
         {
-            _context ??= MonsterContext.FromTrain(train);
+            if (_context == null)
+                _context = MonsterContext.FromTrain(train);
             var go = brutePool.Get(Vector3.zero, Quaternion.identity);
             var brute = go.GetComponent<MonsterController>();
             // Громила стоит на путях: высота — уровень рельсов, на 0.92 м ниже пола кабины.
@@ -206,10 +222,12 @@ namespace LastTrain.Monsters
                 monster.Retire();
 
             // На стоянке Ползун может запрыгнуть на крышу и сорвать посадку (GDD 9.1, 13).
-            if (Current != null && !Current.isQuiet && !station.IsFinal && _random.NextDouble() < stationAmbushChance)
-                _ambushAt = Time.time + stationAmbushDelay;
+            // Залы станций безопасны от Ползунов: засад во время посадки больше нет.
+            _ambushAt = -1f;
             SegmentEnded?.Invoke(LegIndex, Current);
         }
+
+        void OnStationSkipped(StationController station) => OnStationArrived(station, false);
 
         void SpawnAmbush()
         {
@@ -219,6 +237,57 @@ namespace LastTrain.Monsters
             // Из бокового хода у путевой стены, напротив платформы.
             var side = route.Current != null && route.Current.PlatformSide == DoorSide.Left ? 2.25f : -2.25f;
             crawlers.SpawnAt(train.Distance + 30f, side, 0.9f, Current != null ? Current.aggressionMultiplier : 1f);
+        }
+    }
+}
+
+namespace LastTrain.Monsters
+{
+    /// <summary>
+    /// План перегона: какие монстры и на какой дистанции пути выпускаются. Монстры распределяются
+    /// равномерно по полезной части перегона, Громилы — вразбивку между Ползунами. Без MonoBehaviour — проверяется тестами.
+    /// </summary>
+    public static class SegmentPlan
+    {
+        public readonly struct Entry
+        {
+            public readonly MonsterKind Kind;
+            /// <summary>Дистанция поезда по пути, после которой монстр выпускается.</summary>
+            public readonly float TriggerDistance;
+
+            public Entry(MonsterKind kind, float triggerDistance)
+            {
+                Kind = kind;
+                TriggerDistance = triggerDistance;
+            }
+        }
+
+        /// <param name="from">Начало полезной части перегона (поезд уже выехал).</param>
+        /// <param name="to">Последняя дистанция поезда, на которой ещё есть смысл выпускать монстров.</param>
+        public static List<Entry> Build(SegmentConfig config, float from, float to, System.Random random)
+        {
+            var result = new List<Entry>();
+            if (config == null || config.isQuiet || config.TotalMonsters == 0)
+                return result;
+
+            // Громилы раскладываются равномерно между Ползунами, а не перемешиваются случайно:
+            // при случайном порядке две Громилы шли подряд. Случайный только сдвиг всей раскладки.
+            var total = config.crawlerCount + config.bruteCount;
+            var kinds = new List<MonsterKind>();
+            for (var i = 0; i < total; i++)
+                kinds.Add(MonsterKind.Crawler);
+            if (config.bruteCount > 0)
+            {
+                var gap = (float)total / config.bruteCount;
+                var shift = (float)random.NextDouble() * 0.5f + 0.25f;
+                for (var k = 0; k < config.bruteCount; k++)
+                    kinds[Math.Min(total - 1, (int)((k + shift) * gap))] = MonsterKind.Brute;
+            }
+
+            var span = to > from ? to - from : 0f;
+            for (var i = 0; i < kinds.Count; i++)
+                result.Add(new Entry(kinds[i], from + (i + 0.5f) / kinds.Count * span));
+            return result;
         }
     }
 }

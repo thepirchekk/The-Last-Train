@@ -12,7 +12,7 @@ namespace LastTrain.XR
     /// </summary>
     public sealed class GrabHandle : MonoBehaviour
     {
-        static readonly List<GrabHandle> ActiveHandles = new();
+        static readonly List<GrabHandle> ActiveHandles = new List<GrabHandle>();
 
         public static IReadOnlyList<GrabHandle> Active => ActiveHandles;
 
@@ -29,8 +29,8 @@ namespace LastTrain.XR
         [SerializeField] AudioSource audioSource;
         [SerializeField] AudioClip grabClip;
 
-        public UnityEvent onGrabbed = new();
-        public UnityEvent onReleased = new();
+        public UnityEvent onGrabbed = new UnityEvent();
+        public UnityEvent onReleased = new UnityEvent();
 
         public event Action<GrabHandle, HandController> Grabbed;
         public event Action<GrabHandle, HandController> Released;
@@ -71,12 +71,11 @@ namespace LastTrain.XR
         {
             if (!interactable)
                 return false;
-            return side switch
-            {
-                HandSide.Left => allowLeftHand,
-                HandSide.Right => allowRightHand,
-                _ => false
-            };
+            if (side == HandSide.Left)
+                return allowLeftHand;
+            if (side == HandSide.Right)
+                return allowRightHand;
+            return false;
         }
 
         internal void NotifyGrabbed(HandController hand)

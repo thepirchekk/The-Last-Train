@@ -75,7 +75,9 @@ namespace LastTrain.World
                 return StopQuality.OutOfZone;
             if (offset < -Tolerance)
                 return StopQuality.Short;
-            return offset <= Tolerance ? StopQuality.Precise : StopQuality.Overrun;
+            if (offset <= Tolerance)
+                return StopQuality.Precise;
+            return StopQuality.Overrun;
         }
 
         void Awake()
@@ -92,9 +94,13 @@ namespace LastTrain.World
         /// <summary>Текст вывески: заглавные буквы и перенос по первому пробелу — как на плитах станций.</summary>
         public static string SignText(string name, bool upper, bool lineBreak)
         {
-            var text = upper ? name.ToUpperInvariant() : name;
+            var text = name;
+            if (upper)
+                text = name.ToUpperInvariant();
             var space = text.IndexOf(' ');
-            return lineBreak && space > 0 ? text.Substring(0, space) + "\n" + text.Substring(space + 1) : text;
+            if (lineBreak && space > 0)
+                return text.Substring(0, space) + "\n" + text.Substring(space + 1);
+            return text;
         }
 
         void OnDrawGizmos()

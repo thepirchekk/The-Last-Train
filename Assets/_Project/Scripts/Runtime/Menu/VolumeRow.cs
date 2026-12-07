@@ -49,7 +49,12 @@ namespace LastTrain.Menu
             if (game == null)
                 return;
             // Округление до шага, чтобы 0.1 + 0.2 не превращалось в 29 %.
-            game.ChangeSettings(settings => Set(settings, Mathf.Round((Get(settings) + delta) / step) * step));
+            game.ChangeSettings(settings =>
+            {
+                var value = Get(settings) + delta;
+                var roundedValue = Mathf.Round(value / step) * step;
+                Set(settings, roundedValue);
+            });
             Refresh();
         }
 
@@ -61,12 +66,18 @@ namespace LastTrain.Menu
                 valueLabel.text = Mathf.RoundToInt(Value * 100f) + "%";
         }
 
-        float Get(SettingsData settings) => channel switch
+        float Get(SettingsData settings)
         {
-            Channel.Sfx => settings.sfxVolume,
-            Channel.Music => settings.musicVolume,
-            _ => settings.masterVolume
-        };
+            switch (channel)
+            {
+                case Channel.Sfx:
+                    return settings.sfxVolume;
+                case Channel.Music:
+                    return settings.musicVolume;
+                default:
+                    return settings.masterVolume;
+            }
+        }
 
         void Set(SettingsData settings, float value)
         {

@@ -86,7 +86,7 @@ def screw(p,rot=None):
         slot.rotation_euler=(r@Matrix.Rotation(a,3,'Z')).to_euler()
 
 # Curved one-piece console with a concave knee cutout.
-outline=[(-.77,.11),(-.66,.10),(-.49,.16),(-.30,.30),(-.16,.34),(.13,.34),(.29,.29),(.48,.14),(.67,.10),(.77,.15),(.79,.69),(.69,.81),(-.68,.81),(-.79,.69)]
+outline=[(-.77,.11),(-.66,.10),(-.49,.16),(-.30,.17),(-.10,.17),(-.06,.34),(.13,.34),(.29,.29),(.48,.14),(.67,.10),(.77,.15),(.79,.69),(.69,.81),(-.68,.81),(-.79,.69)]
 polygon('Continuous moulded desktop',outline,.686,.744,'DeskTop',.025)
 polygon('Soft front edge',outline,.655,.704,'DeskEdge',.023)
 trim=[(x,y,.686) for x,y in outline[:10]]
@@ -140,9 +140,9 @@ for x in (-.208,.208):
 ROW_ANGLE=math.radians(38)
 ROW_DX=.11*math.cos(ROW_ANGLE)
 ROW_DY=.11*math.sin(ROW_ANGLE)
-MOUNTS=[('open_left',-.56-ROW_DX,.26-ROW_DY,.025),('close_left',-.56,.26,.025),('reserve',-.56+ROW_DX,.26+ROW_DY,.016),
+MOUNTS=[('open_left',-.38-ROW_DX,.40-ROW_DY,.025),('close_left',-.38,.40,.025),('reserve',-.38+ROW_DX,.40+ROW_DY,.016),
         ('power',-.13,.49,.030),('circuits',0,.49,.030),('ready',.13,.49,.030),
-        ('shock',.56-ROW_DX,.26+ROW_DY,.052),('horn',.56,.26,.035),('informant',.56+ROW_DX,.26-ROW_DY,.028)]
+        ('shock',.38-ROW_DX,.40+ROW_DY,.052),('horn',.38,.40,.035),('informant',.38+ROW_DX,.40-ROW_DY,.028)]
 def inside_desk(p):
     odd=False
     for a,b in zip(outline,outline[1:]+outline[:1]):
@@ -152,7 +152,7 @@ for name,x,y,radius in MOUNTS:
     assert all(inside_desk((x+radius*math.cos(a),y+radius*math.sin(a))) for a in [k*math.pi/32 for k in range(64)]), name+' extends beyond the desktop'
     print('[CabFit] Flush mount inside desk:',name)
 # Nonfunctional reserve toggle beside the original left door controls.
-q=Vector((-.56+ROW_DX,.26+ROW_DY,.753));r=Matrix.Rotation(ROW_ANGLE,3,'Z')
+q=Vector((-.38+ROW_DX,.40+ROW_DY,.753));r=Matrix.Rotation(ROW_ANGLE,3,'Z')
 cyl('Reserve toggle locknut',q,.013,.005,'Aluminium',r.to_euler(),6)
 cyl('Reserve toggle seal',q+Vector((0,0,.004)),.009,.004,'Black',r.to_euler())
 toggle_r=r@Matrix.Rotation(math.radians(24),3,'X')
@@ -183,8 +183,8 @@ for k in range(190):
     t=k/189;coil.append((-.68+.008*math.cos(t*math.pi*32),.61-t*.18,.77-.12*t+.008*math.sin(t*math.pi*32)))
 line('Coiled handset lead',coil,'Black',.002)
 for i in range(8):box('Speaker grille slit',(-.58+i*.014,.73,.753),(.004,.065,.003),'Black',.001)
-box('Controller mounting boot',(-.34,.46,.754),(.13,.19,.025),'Seal',.012)
-for i in range(5):box('Controller gaiter fold',(-.34,.46,.77+i*.006),(.10-i*.011,.14-i*.01,.008),'Black',.004)
+box('Controller mounting boot',(-.19,.27,.754),(.13,.19,.025),'Seal',.012)
+for i in range(5):box('Controller gaiter fold',(-.19,.27,.77+i*.006),(.10-i*.011,.14-i*.01,.008),'Black',.004)
 
 # Real upholstered seat: contoured multi-piece pads, piping, arms and suspension.
 box('Seat suspension base',(0,-.10,.15),(.36,.34,.15),'Black',.023)
@@ -263,7 +263,8 @@ camdata=bpy.data.cameras.new('Driver preview');cam=bpy.data.objects.new('Driver 
 scene.render.resolution_x=1400;scene.render.resolution_y=1000;scene.render.resolution_percentage=100
 for name,loc,target,lens in [('driver',(0,-.04,1.22),(0,.61,.85),19),('overview',(.15,-.60,1.78),(0,.28,.60),22)]:
     cam.location=loc;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();camdata.lens=lens
-    scene.render.filepath=os.path.join(PREVIEW,name+'.png');bpy.ops.render.render(write_still=True)
+    scene.render.filepath=os.path.join(PREVIEW,name+'.png')
+    if '--no-render' not in sys.argv:bpy.ops.render.render(write_still=True)
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(os.path.dirname(__file__),'CabConsole.blend'))
 print('[PremiumCab] triangles:',tris,'materials:',len(unique))

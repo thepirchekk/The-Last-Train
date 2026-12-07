@@ -75,7 +75,10 @@ namespace LastTrain.Cockpit
         /// <summary>Отладка без гарнитуры: зафиксировать положение (считается, что рукоятку держат). null — отпустить.</summary>
         public void SetDebugNotch(int? notch)
         {
-            _debugNotch = notch.HasValue ? Mathf.Clamp(notch.Value, ThrottleNotch.Emergency, ThrottleNotch.MaxTraction) : null;
+            if (notch.HasValue)
+                _debugNotch = Mathf.Clamp(notch.Value, ThrottleNotch.Emergency, ThrottleNotch.MaxTraction);
+            else
+                _debugNotch = null;
             if (!_debugNotch.HasValue && (handle == null || !handle.IsHeld))
                 SetNotch(ThrottleNotch.Neutral);
         }

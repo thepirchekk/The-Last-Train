@@ -22,7 +22,9 @@ namespace LastTrain.DebugTools
 
         void Update()
         {
-            var cam = viewCamera != null ? viewCamera : Camera.main;
+            Camera cam = viewCamera;
+            if (cam == null)
+                cam = Camera.main;
             if (cam == null)
                 return;
 

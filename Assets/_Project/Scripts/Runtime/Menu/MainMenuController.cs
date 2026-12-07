@@ -71,7 +71,14 @@ namespace LastTrain.Menu
                 return "РЕКОРДА ПОКА НЕТ";
             var minutes = Mathf.FloorToInt(record.runTimeSeconds / 60f);
             var seconds = Mathf.FloorToInt(record.runTimeSeconds % 60f);
-            return $"РЕКОРД: {(record.victory ? "ДОЕХАЛИ" : record.stationReached == 0 ? "ДЕПО" : $"СТАНЦИЯ {record.stationReached}")}, " +
+            string destination;
+            if (record.victory)
+                destination = "ДОЕХАЛИ";
+            else if (record.stationReached == 0)
+                destination = "ДЕПО";
+            else
+                destination = $"СТАНЦИЯ {record.stationReached}";
+            return $"РЕКОРД: {destination}, " +
                    $"ПАССАЖИРОВ {record.passengersSaved}, {minutes}:{seconds:00}";
         }
 

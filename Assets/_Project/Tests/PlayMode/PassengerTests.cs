@@ -190,6 +190,20 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
+        public IEnumerator SkippedPlatforms_CountWaitingPeopleOnce_AndPrepareNextStation()
+        {
+            yield return TestUtil.Frames(3);
+            _train.Teleport(Stop2 + _s2.overrunAllowance + 1f);
+            yield return TestUtil.Frames(3);
+            Assert.AreEqual(2, _route.CurrentIndex);
+            Assert.AreEqual(Count * 2, _passengers.TotalLost);
+            Assert.AreEqual(0, _passengers.OnBoard);
+            Assert.AreEqual(0, _passengers.WaitingCount);
+            yield return TestUtil.Frames(3);
+            Assert.AreEqual(Count * 2, _passengers.TotalLost);
+        }
+
+        [UnityTest]
         public IEnumerator AllPassengersBoard_WithinBoardingTime_AndCounterMatches()
         {
             yield return StopAt(Stop1);

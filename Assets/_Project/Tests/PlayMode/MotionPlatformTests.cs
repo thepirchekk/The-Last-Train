@@ -74,7 +74,9 @@ namespace LastTrain.Tests
             yield return null;
             TrainImpulses.Emit(ImpulseKind.BruteImpact, 1f);
             var peak = 0f;
-            for (var i = 0; i < 30; i++)
+            // Adapter uses real time: 30 batch-mode frames may cover only a few milliseconds.
+            var sampleUntil = Time.unscaledTime + 0.5f;
+            while (Time.unscaledTime < sampleUntil)
             {
                 yield return null;
                 peak = Mathf.Max(peak, Mathf.Abs(_mock.LastPitch));

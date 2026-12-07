@@ -8,7 +8,7 @@ namespace LastTrain.XR
     /// </summary>
     public sealed class PokeTip : MonoBehaviour
     {
-        static readonly List<PokeTip> ActiveTips = new();
+        static readonly List<PokeTip> ActiveTips = new List<PokeTip>();
 
         public static IReadOnlyList<PokeTip> Active => ActiveTips;
 

@@ -14,7 +14,7 @@ namespace LastTrain.Pooling
         [Tooltip("Предел одновременно активных объектов, 0 — без предела. Для эффектов: лишний просто не появится")]
         [SerializeField, Min(0)] int maxActive;
 
-        readonly Stack<GameObject> _free = new();
+        readonly Stack<GameObject> _free = new Stack<GameObject>();
 
         public GameObject Prefab => prefab;
         public int CreatedCount { get; private set; }
@@ -42,7 +42,11 @@ namespace LastTrain.Pooling
         {
             if (maxActive > 0 && _free.Count == 0 && ActiveCount >= maxActive)
                 return null;
-            var go = _free.Count > 0 ? _free.Pop() : Create();
+            GameObject go;
+            if (_free.Count > 0)
+                go = _free.Pop();
+            else
+                go = Create();
             go.transform.SetPositionAndRotation(position, rotation);
             go.SetActive(true);
             return go;

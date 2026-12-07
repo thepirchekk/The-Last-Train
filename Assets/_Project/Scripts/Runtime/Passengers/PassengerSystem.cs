@@ -48,11 +48,11 @@ namespace LastTrain.Passengers
         [Tooltip("После ухода поезда дальше этой дистанции оставшиеся на платформе возвращаются в пул")]
         [SerializeField, Min(5f)] float releaseDistance = 80f;
 
-        readonly List<Passenger> _waiting = new();
-        readonly List<Passenger> _onBoard = new();
-        readonly List<Passenger> _behind = new();
-        readonly Stack<Passenger> _pool = new();
-        readonly List<Vector3> _doorBuffer = new();
+        readonly List<Passenger> _waiting = new List<Passenger>();
+        readonly List<Passenger> _onBoard = new List<Passenger>();
+        readonly List<Passenger> _behind = new List<Passenger>();
+        readonly Stack<Passenger> _pool = new Stack<Passenger>();
+        readonly List<Vector3> _doorBuffer = new List<Vector3>();
         Transform _poolRoot;
         StationController _spawnedFor;
         StationController _boardingAt;
@@ -92,6 +92,7 @@ namespace LastTrain.Passengers
             {
                 route.StationArrived += OnStationArrived;
                 route.StationDeparted += OnStationDeparted;
+                route.StationSkipped += OnStationSkipped;
             }
             if (doors != null)
                 doors.StateChanged += OnDoorStateChanged;
@@ -103,6 +104,7 @@ namespace LastTrain.Passengers
             {
                 route.StationArrived -= OnStationArrived;
                 route.StationDeparted -= OnStationDeparted;
+                route.StationSkipped -= OnStationSkipped;
             }
             if (doors != null)
                 doors.StateChanged -= OnDoorStateChanged;
@@ -174,7 +176,9 @@ namespace LastTrain.Passengers
 
             // Ждут напротив мест, где у вагона обычно оказываются двери при точной остановке.
             doors.GetDoorCenters(station.PlatformSide, _doorBuffer);
-            var doorOffsets = _doorBuffer.Select(d => train.transform.InverseTransformPoint(d).z).ToArray();
+            var doorOffsets = new float[_doorBuffer.Count];
+            for (var i = 0; i < _doorBuffer.Count; i++)
+                doorOffsets[i] = train.transform.InverseTransformPoint(_doorBuffer[i]).z;
             if (doorOffsets.Length == 0)
                 doorOffsets = new[] { -5f };
 
@@ -186,7 +190,9 @@ namespace LastTrain.Passengers
                 var fromEdge = 0.8f + (float)random.NextDouble() * 2.6f;
                 var passenger = Get();
                 passenger.Spawn(station.PlatformPoint(along, fromEdge), facing, random.Next());
-                var guest = i == 0 ? GuestFor(config.order) : null;
+                GameObject guest = null;
+                if (i == 0)
+                    guest = GuestFor(config.order);
                 if (guest != null)
                     passenger.SetAppearance(guest, true);
                 else if (crowd.Length > 0)
@@ -229,7 +235,9 @@ namespace LastTrain.Passengers
                 var door = Nearest(passenger.transform.position);
                 door.y = floorY;
                 var path = new[] { door + outward * 0.9f, door + outward * 0.05f, door - outward * 0.6f };
-                var delay = queue.Count > 1 ? i / (float)(queue.Count - 1) * boardingTime * startSpread : 0f;
+                var delay = 0f;
+                if (queue.Count > 1)
+                    delay = i / (float)(queue.Count - 1) * boardingTime * startSpread;
                 var length = Vector3.Distance(passenger.transform.position, path[0]) + 1.55f;
                 var speed = Mathf.Max(walkSpeed, length / Mathf.Max(0.5f, boardingTime * 0.95f - delay));
                 passenger.Walk(path, speed, delay, PassengerState.Walking, OnReachedInside);
@@ -283,7 +291,13 @@ namespace LastTrain.Passengers
                 return;
 
             // Успевшие к двери садятся сразу, остальные остаются на платформе.
-            foreach (var passenger in _waiting.Where(IsCommitted).ToList())
+            var committed = new List<Passenger>();
+            foreach (var passenger in _waiting)
+            {
+                if (IsCommitted(passenger))
+                    committed.Add(passenger);
+            }
+            foreach (var passenger in committed)
                 OnReachedInside(passenger);
 
             var left = _waiting.Count;
@@ -297,6 +311,16 @@ namespace LastTrain.Passengers
                 _waiting.Clear();
                 PassengersLost?.Invoke(station, left, PassengerLossReason.LeftBehind);
             }
+        }
+
+        void OnStationSkipped(StationController station)
+        {
+            if (_spawnedFor == station || station.IsFinal || station.Config == null)
+                return;
+            int count = station.Config.passengerCount;
+            TotalLost += count;
+            if (count > 0)
+                PassengersLost?.Invoke(station, count, PassengerLossReason.LeftBehind);
         }
 
         static bool IsCommitted(Passenger passenger)

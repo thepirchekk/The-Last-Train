@@ -22,7 +22,7 @@ namespace LastTrain.World
     /// <summary>
     /// Ход поездки по маршруту (GDD, раздел 9): целевая станция, точка обязательной остановки для защиты,
     /// подъезд малым ходом, разрешение дверей только в зоне станции и со стороны платформы, отправление.
-    /// Пропустить станцию нельзя: защита TrainController не даёт проехать дальше допустимой зоны.
+    /// Станцию можно пропустить: после зоны дверей маршрут переходит к следующей без пополнения ресурсов.
     /// </summary>
     public sealed class RouteManager : MonoBehaviour
     {
@@ -46,6 +46,7 @@ namespace LastTrain.World
         public event Action<StationController, bool> StationArrived;
         public event Action<StationController> StationDeparted;
         public event Action<StationController> FinalStationReached;
+        public event Action<StationController> StationSkipped;
 
         void Awake()
         {
@@ -77,6 +78,26 @@ namespace LastTrain.World
             if (train == null)
                 return;
 
+            // Обрабатываем также несколько пропущенных станций после переноса/длинного кадра.
+            while (Current != null && Phase != StationPhase.Boarding && Phase != StationPhase.Completed
+                && (doors == null || doors.AllClosed) && train.Distance > Current.StopLimit + 0.05f)
+            {
+                var missed = Current;
+                StationDeparted?.Invoke(missed); // Ожидающие остаются на платформе и учитываются потерянными.
+                if (missed.IsFinal)
+                {
+                    Phase = StationPhase.Completed;
+                    SetGameState(GameState.Arrival, GameState.Driving);
+                }
+                else
+                {
+                    CurrentIndex++;
+                    Phase = StationPhase.Approaching;
+                    LateBoarding = false;
+                }
+                StationSkipped?.Invoke(missed);
+                Debug.Log($"[Route] Пропущена станция {missed.DisplayName}");
+            }
             var station = Current;
             if (station == null || Phase == StationPhase.Completed)
             {
@@ -85,13 +106,19 @@ namespace LastTrain.World
                 return;
             }
 
-            train.StopLimitDistance = station.StopLimit;
+            // Защита конца сплайна остаётся в TrainController, обязательной остановки у платформы нет.
+            train.StopLimitDistance = float.PositiveInfinity;
             if (Phase == StationPhase.Approaching && train.IsStopped && station.Evaluate(train.Distance) == StopQuality.Short)
             {
                 Phase = StationPhase.Creeping;
                 LateBoarding = true;
             }
-            train.SpeedLimit = Phase == StationPhase.Creeping && train.Config != null ? train.Config.creepSpeed : float.PositiveInfinity;
+            if (Phase == StationPhase.Creeping && train.Distance >= station.StopDistance - station.Tolerance)
+                Phase = StationPhase.Approaching;
+            if (Phase == StationPhase.Creeping && train.Config != null)
+                train.SpeedLimit = train.Config.creepSpeed;
+            else
+                train.SpeedLimit = float.PositiveInfinity;
         }
 
         public bool CanOpenDoors(DoorSide side)
@@ -102,7 +129,7 @@ namespace LastTrain.World
             if (!train.IsStopped || side != station.PlatformSide)
                 return false;
             var quality = station.Evaluate(train.Distance);
-            return quality is StopQuality.Precise or StopQuality.Overrun;
+            return quality == StopQuality.Precise || quality == StopQuality.Overrun;
         }
 
         void OnDoorStateChanged(DoorSide side, DoorState state)

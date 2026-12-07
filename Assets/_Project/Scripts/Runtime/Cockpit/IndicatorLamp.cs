@@ -43,7 +43,8 @@ namespace LastTrain.Cockpit
         {
             mode = LampMode.Off;
             _errorUntil = 0f;
-            _block ??= new MaterialPropertyBlock();
+            if (_block == null)
+                _block = new MaterialPropertyBlock();
             Apply(0f);
             enabled = false;
         }
@@ -71,12 +72,11 @@ namespace LastTrain.Cockpit
         {
             if (Time.time < _errorUntil)
                 return Square(errorBlinkRate) ? 1f : offBrightness;
-            return mode switch
-            {
-                LampMode.On => 1f,
-                LampMode.Blink => Square(blinkRate) ? 1f : offBrightness,
-                _ => offBrightness
-            };
+            if (mode == LampMode.On)
+                return 1f;
+            if (mode == LampMode.Blink && Square(blinkRate))
+                return 1f;
+            return offBrightness;
         }
 
         static bool Square(float rate) => Mathf.Repeat(Time.time * rate, 1f) < 0.5f;

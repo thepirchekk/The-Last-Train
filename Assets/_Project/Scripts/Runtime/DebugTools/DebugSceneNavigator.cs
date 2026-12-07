@@ -25,7 +25,7 @@ namespace LastTrain.DebugTools
         InputAction _confirm;
         InputAction _back;
         float _nextRefresh;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         void Awake()
         {

@@ -16,6 +16,9 @@ namespace LastTrain.EditorTools
     {
         const string DebugNamespace = "LastTrain.DebugTools";
 
+        static bool DesktopInput(MonoBehaviour behaviour) => behaviour is LastTrain.DebugTools.DebugMouseLook
+            || behaviour is LastTrain.DebugTools.DebugMousePoker || behaviour is LastTrain.DebugTools.DebugKeyboardInput;
+
         public int callbackOrder => 0;
 
         public void OnProcessScene(Scene scene, BuildReport report)
@@ -53,6 +56,16 @@ namespace LastTrain.EditorTools
             {
                 if (go == null)
                     continue;
+                bool input = false;
+                foreach (var behaviour in go.GetComponentsInChildren<MonoBehaviour>(true))
+                    input |= DesktopInput(behaviour);
+                if (input)
+                {
+                    go.name = "Desktop Controls";
+                    foreach (var marker in go.GetComponentsInChildren<LastTrain.DebugTools.DevelopmentOnly>(true))
+                        Object.DestroyImmediate(marker);
+                    continue;
+                }
                 Object.DestroyImmediate(go);
                 removedObjects++;
             }
@@ -62,6 +75,8 @@ namespace LastTrain.EditorTools
                 foreach (var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))
                 {
                     if (behaviour == null || behaviour.GetType().Namespace != DebugNamespace)
+                        continue;
+                    if (DesktopInput(behaviour))
                         continue;
                     Object.DestroyImmediate(behaviour);
                     removedComponents++;
@@ -73,7 +88,7 @@ namespace LastTrain.EditorTools
             {
                 foreach (var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))
                 {
-                    if (behaviour != null && behaviour.GetType().Namespace == DebugNamespace)
+                    if (behaviour != null && behaviour.GetType().Namespace == DebugNamespace && !DesktopInput(behaviour))
                         left++;
                 }
             }

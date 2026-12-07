@@ -24,9 +24,9 @@ namespace LastTrain.Tools
         [Tooltip("Если гудок молчал дольше, накопленное оглушение целей сбрасывается, с")]
         [SerializeField, Min(0f)] float progressResetDelay = 0.6f;
 
-        readonly List<IHornTarget> _targets = new();
-        readonly Dictionary<IHornTarget, float> _progress = new();
-        readonly List<IHornTarget> _buffer = new();
+        readonly List<IHornTarget> _targets = new List<IHornTarget>();
+        readonly Dictionary<IHornTarget, float> _progress = new Dictionary<IHornTarget, float>();
+        readonly List<IHornTarget> _buffer = new List<IHornTarget>();
         float _silentTime;
         bool _debugHeld;
         bool _exhausted;
@@ -83,7 +83,12 @@ namespace LastTrain.Tools
         }
 
         /// <summary>Прогресс оглушения цели 0..1 (для приборов и тестов).</summary>
-        public float GetProgress(IHornTarget target) => _progress.TryGetValue(target, out var p) ? p : 0f;
+        public float GetProgress(IHornTarget target)
+        {
+            if (_progress.TryGetValue(target, out var progress))
+                return progress;
+            return 0f;
+        }
 
         void OnStationArrived(StationController station, bool lateBoarding)
         {

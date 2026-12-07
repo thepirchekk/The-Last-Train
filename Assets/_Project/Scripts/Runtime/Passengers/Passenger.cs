@@ -34,7 +34,7 @@ namespace LastTrain.Passengers
         public PassengerState State { get; private set; } = PassengerState.Pooled;
         public bool Panicking { get; private set; }
         public int PathIndex => _pathIndex;
-        public bool IsMoving => State is PassengerState.Walking or PassengerState.Exiting or PassengerState.Fleeing;
+        public bool IsMoving => State == PassengerState.Walking || State == PassengerState.Exiting || State == PassengerState.Fleeing;
         public Vector3 WaitSpot => _waitSpot;
         public object Tag { get; set; }
 
@@ -150,7 +150,7 @@ namespace LastTrain.Passengers
 
         void Update()
         {
-            if (Panicking && State is PassengerState.Waiting or PassengerState.Walking)
+            if (Panicking && (State == PassengerState.Waiting || State == PassengerState.Walking))
             {
                 // Паника: топчутся на месте и не идут к дверям.
                 transform.position = _panicAnchor + new Vector3(Mathf.Sin(Time.time * 23f), 0f, Mathf.Cos(Time.time * 19f)) * panicJitter;

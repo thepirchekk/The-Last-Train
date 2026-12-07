@@ -196,15 +196,63 @@ namespace LastTrain.Tests
         }
 
         [UnityTest]
-        public IEnumerator Protection_PreventsSkippingStation()
+        public IEnumerator PassingStation_AdvancesRouteWithoutBlockingTraction()
         {
             yield return null;
-            _train.Teleport(FirstStop - 200f, 20f);
+            _train.Teleport(FirstStop - 10f, 12f);
             _throttle.Notch = 3;
-            yield return new WaitForSeconds(25f);
-            Assert.IsTrue(_train.IsStopped);
-            Assert.LessOrEqual(_train.Distance, _route.Current.StopLimit + 0.05f);
-            Assert.AreNotEqual(StopQuality.OutOfZone, _route.CurrentQuality, "Поезд остался в зоне станции");
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(1, _route.CurrentIndex);
+            Assert.Greater(_train.Speed, 10f);
+            Assert.IsFalse(_train.ProtectionBraking);
+            Assert.IsTrue(float.IsPositiveInfinity(_train.StopLimitDistance));
+            Assert.AreEqual(0, _arrived);
+            Assert.AreEqual(1, _departed);
+        }
+
+        [UnityTest]
+        public IEnumerator MissedPlatform_CanContinueFromRest()
+        {
+            yield return StopAt(FirstStop + _first.overrunAllowance + 1f);
+            Assert.AreEqual(1, _route.CurrentIndex);
+            Assert.IsFalse(_doors.RequestOpen(DoorSide.Right));
+            _throttle.Notch = 3;
+            yield return new WaitForSeconds(2f);
+            Assert.Greater(_train.Speed, .5f);
+            Assert.IsFalse(_train.ProtectionBraking);
+        }
+
+        [UnityTest]
+        public IEnumerator PassingSeveralStations_EmitsEachSkipOnce_WithoutFakeArrival()
+        {
+            int skipped = 0;
+            int finalArrivals = 0;
+            _route.StationSkipped += _ => skipped++;
+            _route.FinalStationReached += _ => finalArrivals++;
+            yield return StopAt(SecondStop + _final.overrunAllowance + 1f);
+            Assert.AreEqual(2, skipped);
+            Assert.AreEqual(2, _departed);
+            Assert.AreEqual(0, _arrived);
+            Assert.AreEqual(0, finalArrivals);
+            Assert.AreEqual(StationPhase.Completed, _route.Phase);
+            yield return TestUtil.Frames(3);
+            Assert.AreEqual(2, skipped);
+        }
+
+        [UnityTest]
+        public IEnumerator PassingFinalStation_EndsAsDefeat_InsteadOfSoftLockOrVictory()
+        {
+            var go = new GameObject("Score for missed terminal");
+            go.transform.SetParent(_root.transform);
+            go.SetActive(false);
+            var score = go.AddComponent<LastTrain.Score.ScoreManager>();
+            TestUtil.SetField(score, "route", _route);
+            score.SubmitRecord = false;
+            go.SetActive(true);
+            yield return StopAt(SecondStop + _final.overrunAllowance + 1f);
+            Assert.IsTrue(score.Finished);
+            Assert.IsFalse(score.Stats.victory);
+            Assert.AreEqual(StationPhase.Completed, _route.Phase);
         }
 
         [UnityTest]
@@ -234,7 +282,7 @@ namespace LastTrain.Tests
             Assert.AreEqual(1, _route.CurrentIndex);
             Assert.AreEqual(StationPhase.Approaching, _route.Phase);
             yield return null;
-            Assert.AreEqual(_route.Current.StopLimit, _train.StopLimitDistance, "Защита переключилась на следующую станцию");
+            Assert.IsTrue(float.IsPositiveInfinity(_train.StopLimitDistance), "Станция не является принудительным стопором");
 
             // Отправление: поезд снова едет.
             _throttle.Notch = 1;

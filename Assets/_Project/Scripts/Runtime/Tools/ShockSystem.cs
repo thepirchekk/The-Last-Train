@@ -36,8 +36,8 @@ namespace LastTrain.Tools
         [SerializeField, Range(0f, 1f)] float hapticAmplitude = 1f;
         [SerializeField, Min(0f)] float hapticDuration = 0.3f;
 
-        readonly List<IShockable> _roof = new();
-        readonly List<IShockable> _hitBuffer = new();
+        readonly List<IShockable> _roof = new List<IShockable>();
+        readonly List<IShockable> _hitBuffer = new List<IShockable>();
         float _cooldownUntil;
         float _tractionUntil;
         float _flashUntil;
@@ -199,10 +199,22 @@ namespace LastTrain.Tools
             {
                 if (chargeLamps[i] == null)
                     continue;
-                chargeLamps[i].SetMode(i < Charges ? LampMode.On : i == Charges ? LampMode.Blink : LampMode.Off);
+                var mode = LampMode.Off;
+                if (i < Charges)
+                    mode = LampMode.On;
+                else if (i == Charges)
+                    mode = LampMode.Blink;
+                chargeLamps[i].SetMode(mode);
             }
             if (readyLamp != null)
-                readyLamp.SetMode(CanShock ? LampMode.On : Charges > 0 ? LampMode.Blink : LampMode.Off);
+            {
+                var mode = LampMode.Off;
+                if (CanShock)
+                    mode = LampMode.On;
+                else if (Charges > 0)
+                    mode = LampMode.Blink;
+                readyLamp.SetMode(mode);
+            }
         }
 
         void Play(AudioClip clip)

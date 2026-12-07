@@ -24,10 +24,19 @@ namespace LastTrain.Score
         [SerializeField, Min(0.3f)] float distance = 0.5f;
         [SerializeField, Min(0f)] float victoryDelay = 4f;
         [SerializeField, Min(0f)] float defeatDelay = 3f;
-        [SerializeField] Color victoryColor = new(0.45f, 1f, 0.5f);
-        [SerializeField] Color defeatColor = new(1f, 0.3f, 0.2f);
+        [SerializeField] Color victoryColor = new Color(0.45f, 1f, 0.5f);
+        [SerializeField] Color defeatColor = new Color(1f, 0.3f, 0.2f);
 
-        public bool IsShown => panel != null && panel.activeSelf || LastTrain.Cockpit.CabScreenMenu.Instance != null && LastTrain.Cockpit.CabScreenMenu.Instance.Current == LastTrain.Cockpit.CabScreenMenu.Page.Results;
+        public bool IsShown
+        {
+            get
+            {
+                if (panel != null && panel.activeSelf)
+                    return true;
+                var cabMenu = LastTrain.Cockpit.CabScreenMenu.Instance;
+                return cabMenu != null && cabMenu.Current == LastTrain.Cockpit.CabScreenMenu.Page.Results;
+            }
+        }
 
         void Awake()
         {
@@ -79,7 +88,7 @@ namespace LastTrain.Score
             PlaceInFrontOfViewer();
             if (title != null)
             {
-                title.text = stats.victory ? "ПРИБЫЛИ: ПАРК КУЛЬТУРЫ" : "ПОЕЗД РАЗРУШЕН";
+                title.text = stats.victory ? "ПРИБЫЛИ: ПАРК КУЛЬТУРЫ" : "ПОРАЖЕНИЕ";
                 title.color = stats.victory ? victoryColor : defeatColor;
             }
             if (body != null)

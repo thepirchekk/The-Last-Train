@@ -53,8 +53,8 @@ namespace LastTrain.Train
             public Vector3[] Closed;
         }
 
-        readonly SideState _left = new();
-        readonly SideState _right = new();
+        readonly SideState _left = new SideState();
+        readonly SideState _right = new SideState();
 
         /// <summary>Можно ли открыть двери этой стороны сейчас. Без предиката открытие запрещено.</summary>
         public Func<DoorSide, bool> CanOpen { get; set; }
@@ -83,7 +83,7 @@ namespace LastTrain.Train
         public bool RequestOpen(DoorSide side)
         {
             var state = Get(side);
-            if (state.State is DoorState.Open or DoorState.Opening)
+            if (state.State == DoorState.Open || state.State == DoorState.Opening)
                 return true;
             if (CanOpen == null || !CanOpen(side))
             {
@@ -100,7 +100,7 @@ namespace LastTrain.Train
         public void RequestClose(DoorSide side)
         {
             var state = Get(side);
-            if (state.State is DoorState.Closed or DoorState.Closing)
+            if (state.State == DoorState.Closed || state.State == DoorState.Closing)
                 return;
             SetState(side, state, DoorState.Closing);
             Play(closeClip);

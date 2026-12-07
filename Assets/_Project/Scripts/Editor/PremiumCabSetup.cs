@@ -59,8 +59,9 @@ namespace LastTrain.EditorTools
                 renderer.enabled = false;
             SetPanel(cab, "Startup Console", 0f, .49f, 0f);
             cab.Find("Startup Console").SetLocalPositionAndRotation(new Vector3(0f, .805f, .49f), Quaternion.Euler(-20f, 0f, 0f));
-            SetPanel(cab, "Tools Console", .56f, .26f, 38f);
-            SetPanel(cab, "Door Console", -.56f, .26f, -38f);
+            SetPanel(cab, "Tools Console", .38f, .40f, 38f);
+            SetPanel(cab, "Door Console", -.38f, .40f, -38f);
+            cab.Find("Throttle Pedestal").localPosition = new Vector3(-.19f, 0f, .27f);
             var tools = cab.Find("Tools Console");
             MoveButton(cab, "shock", tools, new Vector3(-.11f, 0f, 0f));
             MoveButton(cab, "horn", tools, Vector3.zero);
@@ -256,7 +257,7 @@ namespace LastTrain.EditorTools
             if (Mathf.Abs(Vector3.Angle(root.transform.Find("Startup Console").up, root.transform.up) - 20f) > .01f)
                 throw new InvalidOperationException("The central startup bank must incline towards the driver by 20 degrees.");
             // Blender boot half-width .065 m; central riser starts at x=-.23 m.
-            var leverGap = -.23f - (root.transform.Find("Throttle Pedestal").localPosition.x + .065f);
+            var leverGap = .414f - (root.transform.Find("Throttle Pedestal").localPosition.z + .095f);
             if (leverGap < .025f)
                 throw new InvalidOperationException("Throttle boot intersects the central riser or leaves insufficient clearance.");
             Debug.Log($"[PremiumCab] Throttle-to-riser clearance: {leverGap * 1000f:0} mm.");

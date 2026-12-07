@@ -27,7 +27,7 @@ namespace LastTrain.Monsters
         [SerializeField] SplineTrack track;
         [SerializeField] Point[] points = Array.Empty<Point>();
 
-        readonly List<Point> _candidates = new();
+        readonly List<Point> _candidates = new List<Point>();
 
         public int Count => points.Length;
 
@@ -47,8 +47,14 @@ namespace LastTrain.Monsters
                 if (p.distance >= min && p.distance <= max)
                     _candidates.Add(p);
             }
-            point = _candidates.Count > 0 ? _candidates[UnityEngine.Random.Range(0, _candidates.Count)] : default;
-            return _candidates.Count > 0;
+            if (_candidates.Count == 0)
+            {
+                point = default;
+                return false;
+            }
+
+            point = _candidates[UnityEngine.Random.Range(0, _candidates.Count)];
+            return true;
         }
 
         void OnDrawGizmosSelected()

@@ -8101,6 +8101,57 @@ MonoBehaviour:
   passageChance: 0.06
   ventChance: 0.05
   labChance: 0.025
+  tunnelFog: 1
+  fogColor: {r: 0, g: 0, b: 0, a: 1}
+  fogStart: 20
+  fogEnd: 150
+  fogTransition: 25
+  wallProfile:
+  - height: 0.6
+    left: {x: -2.7571378, y: 0.6000002}
+    right: {x: 2.7425206, y: 0.6000002}
+    leftNormal: {x: 0.9958035, y: 0.091517866}
+    rightNormal: {x: -0.9958461, y: 0.09105218}
+  - height: 0.90000004
+    left: {x: -2.7840962, y: 0.9000002}
+    right: {x: 2.769952, y: 0.9000002}
+    leftNormal: {x: 0.996379, y: 0.08502295}
+    rightNormal: {x: -0.9958224, y: 0.09131122}
+  - height: 1.2
+    left: {x: -2.7581, y: 1.2000004}
+    right: {x: 2.7455788, y: 1.2000002}
+    leftNormal: {x: 0.99584615, y: -0.091051646}
+    rightNormal: {x: -0.9958034, y: -0.091518305}
+  - height: 1.5
+    left: {x: -2.7123687, y: 1.5000004}
+    right: {x: 2.6993568, y: 1.5000004}
+    leftNormal: {x: 0.9670504, y: -0.25458503}
+    rightNormal: {x: -0.96693075, y: -0.25503927}
+  - height: 1.8000001
+    left: {x: -2.633391, y: 1.8000004}
+    right: {x: 2.6189475, y: 1.8000004}
+    leftNormal: {x: 0.9670504, y: -0.25458503}
+    rightNormal: {x: -0.9647827, y: -0.26304796}
+  - height: 2.1000001
+    left: {x: -2.507362, y: 2.1000006}
+    right: {x: 2.493151, y: 2.1000006}
+    leftNormal: {x: 0.9081494, y: -0.41864622}
+    rightNormal: {x: -0.9079533, y: -0.41907123}
+  - height: 2.4
+    left: {x: -2.3427486, y: 2.4000008}
+    right: {x: 2.330125, y: 2.4000008}
+    leftNormal: {x: 0.8169025, y: -0.5767757}
+    rightNormal: {x: -0.81663096, y: -0.5771601}
+  - height: 2.7
+    left: {x: -2.1299734, y: 2.700001}
+    right: {x: 2.1177058, y: 2.700001}
+    leftNormal: {x: 0.7099011, y: -0.70430136}
+    rightNormal: {x: -0.7100499, y: -0.70415133}
+  - height: 3
+    left: {x: -1.832577, y: 3.0000007}
+    right: {x: 1.8189034, y: 3.0000007}
+    leftNormal: {x: 0.7101976, y: -0.70400244}
+    rightNormal: {x: -0.70400196, y: -0.71019804}
 --- !u!4 &92375599
 Transform:
   m_ObjectHideFlags: 0

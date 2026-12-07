@@ -92,8 +92,11 @@ namespace LastTrain.EditorTools
                 so.FindProperty("destroyedClip").objectReferenceValue = PlaceholderAudio.Load(PlaceholderAudio.PowerDown);
                 so.ApplyModifiedPropertiesWithoutUndo();
 
-                var keyboard = cab.gameObject.AddComponent<DebugDamageKeyboard>();
+                var keyboard = cab.GetComponent<DebugKeyboardInput>();
+                if (keyboard == null)
+                    keyboard = cab.gameObject.AddComponent<DebugKeyboardInput>();
                 var keyboardSo = new SerializedObject(keyboard);
+                keyboardSo.FindProperty("damageEnabled").boolValue = true;
                 keyboardSo.FindProperty("hull").objectReferenceValue = hull;
                 keyboardSo.ApplyModifiedPropertiesWithoutUndo();
 

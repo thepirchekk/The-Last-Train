@@ -32,7 +32,12 @@ namespace LastTrain.Cockpit
 
             Set(tailLamp, tail ? LampMode.On : LampMode.Off);
             Set(middleLamp, middle ? LampMode.On : LampMode.Off);
-            Set(cabLamp, breach ? LampMode.Blink : cab ? LampMode.On : LampMode.Off);
+            var cabMode = LampMode.Off;
+            if (breach)
+                cabMode = LampMode.Blink;
+            else if (cab)
+                cabMode = LampMode.On;
+            Set(cabLamp, cabMode);
         }
 
         static void Set(IndicatorLamp lamp, LampMode mode)

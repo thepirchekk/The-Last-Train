@@ -19,8 +19,8 @@ namespace LastTrain.Cockpit
         [SerializeField, Min(0.1f)] float alarmInterval = 1.6f;
         [Tooltip("Дальность сигнала о Громиле, м")]
         [SerializeField, Min(1f)] float tickRange = 120f;
-        [SerializeField] Vector2 tickInterval = new(0.12f, 0.8f);
-        [SerializeField] Color emergencyColor = new(1f, 0.12f, 0.08f);
+        [SerializeField] Vector2 tickInterval = new Vector2(0.12f, 0.8f);
+        [SerializeField] Color emergencyColor = new Color(1f, 0.12f, 0.08f);
         [SerializeField, Min(0.1f)] float pulseSpeed = 2.2f;
 
         float _nextAlarm;

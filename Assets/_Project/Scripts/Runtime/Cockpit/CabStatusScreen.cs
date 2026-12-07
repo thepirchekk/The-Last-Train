@@ -17,7 +17,7 @@ namespace LastTrain.Cockpit
         [SerializeField, Min(0.05f)] float refreshInterval = 0.15f;
 
         float _nextRefresh;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         public string Text => label != null ? label.text : null;
 
@@ -44,12 +44,14 @@ namespace LastTrain.Cockpit
             label.text = _text.ToString();
         }
 
-        public static string DoorText(DoorState state) => state switch
+        public static string DoorText(DoorState state)
         {
-            DoorState.Open => "откр.",
-            DoorState.Closed => "закр.",
-            _ => "движ."
-        };
+            if (state == DoorState.Open)
+                return "откр.";
+            if (state == DoorState.Closed)
+                return "закр.";
+            return "движ.";
+        }
 
         static string RoofText()
         {
@@ -66,7 +68,11 @@ namespace LastTrain.Cockpit
                 return "ПРОБОЙ!";
             if (worst < 0f)
                 return "чисто";
-            return worst < 0.34f ? "ХВОСТ" : worst < 0.75f ? "СЕРЕДИНА" : "У КАБИНЫ";
+            if (worst < 0.34f)
+                return "ХВОСТ";
+            if (worst < 0.75f)
+                return "СЕРЕДИНА";
+            return "У КАБИНЫ";
         }
     }
 }

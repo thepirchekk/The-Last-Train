@@ -3,6 +3,38 @@ using UnityEngine;
 
 namespace LastTrain.Train
 {
+    /// <summary>
+    /// Положения рукоятки машиниста (GDD, раздел 7.2): тяга 1–3, нейтраль, торможение 1–3, экстренное.
+    /// </summary>
+    public static class ThrottleNotch
+    {
+        public const int Emergency = -4;
+        public const int MaxBrake = -3;
+        public const int Neutral = 0;
+        public const int MaxTraction = 3;
+
+        public static bool IsTraction(int notch) => notch > Neutral;
+        public static bool IsBrake(int notch) => notch < Neutral && notch > Emergency;
+
+        public static string Label(int notch)
+        {
+            if (notch == Emergency)
+                return "EMERG";
+            if (notch < Neutral)
+                return "B" + -notch;
+            if (notch > Neutral)
+                return "T" + notch;
+            return "N";
+        }
+    }
+
+    /// <summary>Источник команд машиниста для TrainController (рукоятка, отладочная клавиатура, тесты).</summary>
+    public interface IThrottleInput
+    {
+        int Notch { get; }
+        bool DeadmanActive { get; }
+    }
+
     public struct TrainCommand
     {
         public int notch;
@@ -58,7 +90,9 @@ namespace LastTrain.Train
         /// <summary>Тормозной путь при заданном замедлении, м.</summary>
         public float StoppingDistance(float deceleration)
         {
-            return deceleration <= 0f ? float.PositiveInfinity : Speed * Speed / (2f * deceleration);
+            if (deceleration <= 0f)
+                return float.PositiveInfinity;
+            return Speed * Speed / (2f * deceleration);
         }
 
         float ComputeDesired(in TrainCommand command)
@@ -77,7 +111,11 @@ namespace LastTrain.Train
             if (Speed > limit + 0.3f)
                 brake = Mathf.Max(brake, _config.serviceBrakeDeceleration);
             if (brake > 0f)
-                return Speed > 0f ? -brake : 0f;
+            {
+                if (Speed > 0f)
+                    return -brake;
+                return 0f;
+            }
 
             if (ThrottleNotch.IsTraction(command.notch) && command.tractionAllowed)
             {
@@ -88,7 +126,9 @@ namespace LastTrain.Train
             }
 
             // Нейтраль, заблокированная тяга или скорость выше целевой — выбег.
-            return Speed > 0f ? -_config.coastDeceleration : 0f;
+            if (Speed > 0f)
+                return -_config.coastDeceleration;
+            return 0f;
         }
     }
 }

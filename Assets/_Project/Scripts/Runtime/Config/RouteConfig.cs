@@ -19,11 +19,19 @@ namespace LastTrain.Config
         }
 
         public string lineName = "Сокольническая линия";
-        public List<Leg> legs = new();
+        public List<Leg> legs = new List<Leg>();
 
         public int LegCount => legs.Count;
         public Leg GetLeg(int index) => legs[index];
-        public StationConfig FinalStation => legs.Count > 0 ? legs[^1].destination : null;
+        public StationConfig FinalStation
+        {
+            get
+            {
+                if (legs.Count == 0)
+                    return null;
+                return legs[legs.Count - 1].destination;
+            }
+        }
 
         public int TotalBoardingPassengers()
         {

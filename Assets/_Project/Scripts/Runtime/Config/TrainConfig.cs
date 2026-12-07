@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace LastTrain.Config
 {
@@ -46,6 +47,20 @@ namespace LastTrain.Config
             ConfigValidation.EnsureLength(ref tractionTargetSpeeds, NotchCount);
             ConfigValidation.EnsureLength(ref tractionAccelerations, NotchCount);
             ConfigValidation.EnsureLength(ref brakeDecelerations, NotchCount);
+        }
+    }
+}
+
+namespace LastTrain.Config
+{
+    static class ConfigValidation
+    {
+        public static void EnsureLength(ref float[] values, int length)
+        {
+            if (values == null)
+                values = new float[length];
+            else if (values.Length != length)
+                Array.Resize(ref values, length);
         }
     }
 }

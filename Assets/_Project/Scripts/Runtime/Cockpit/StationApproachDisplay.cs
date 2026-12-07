@@ -18,7 +18,7 @@ namespace LastTrain.Cockpit
         [SerializeField, Min(0.05f)] float refreshInterval = 0.1f;
 
         float _nextRefresh;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         void Start()
         {
@@ -50,7 +50,14 @@ namespace LastTrain.Cockpit
                 else
                     _text.Append("ПЕРЕКАТ +").Append((-distance).ToString("0.0")).AppendLine(" м");
                 var status = Status(station);
-                _text.Append(string.IsNullOrEmpty(status) ? (station.PlatformSide == DoorSide.Right ? "ДВЕРИ ПРАВЫЕ" : "ДВЕРИ ЛЕВЫЕ") : status);
+                if (string.IsNullOrEmpty(status))
+                {
+                    if (station.PlatformSide == DoorSide.Right)
+                        status = "ДВЕРИ ПРАВЫЕ";
+                    else
+                        status = "ДВЕРИ ЛЕВЫЕ";
+                }
+                _text.Append(status);
             }
 
             if (label != null)

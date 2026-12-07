@@ -12,7 +12,7 @@ namespace LastTrain.Train
     {
         public const string StartupReason = "startup";
 
-        readonly HashSet<string> _locks = new();
+        readonly HashSet<string> _locks = new HashSet<string>();
 
         public bool IsTractionAllowed => _locks.Count == 0;
         public IReadOnlyCollection<string> ActiveLocks => _locks;

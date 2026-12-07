@@ -14,7 +14,7 @@ namespace LastTrain.Cockpit
         [SerializeField, Min(0.05f)] float refreshInterval = 0.1f;
 
         float _nextRefresh;
-        readonly StringBuilder _text = new();
+        readonly StringBuilder _text = new StringBuilder();
 
         void Start()
         {

@@ -116,6 +116,8 @@ namespace LastTrain.Tests
             UnityEngine.Object.FindAnyObjectByType<TractionInterlock>().SetLock("startup", false);
             UnityEngine.Object.FindAnyObjectByType<ThrottleLeverController>().SetDebugNotch(3);
             yield return new WaitForSeconds(1.5f);
+            GameManager.Instance.TrySetState(GameState.Driving);
+            train.Teleport(100f);
             UnityEngine.Object.FindAnyObjectByType<CrawlerSpawner>().SpawnAt(train.Distance + 6f, 2.4f, 0f);
             var hull = UnityEngine.Object.FindAnyObjectByType<TrainHull>();
             hull.Health.TakeDamage(new DamageInfo(30f, DamageType.Generic));
@@ -156,7 +158,7 @@ namespace LastTrain.Tests
             var menu = CabScreenMenu.Instance;
             Assert.That(menu, Is.Not.Null);
             var visibleTexts = menu.GetComponentsInChildren<TextMesh>();
-            Assert.That(System.Array.Exists(visibleTexts, text => text.text.Contains("ПОЕЗД РАЗРУШЕН") && text.GetComponent<MeshRenderer>().enabled), Is.True, "Текст результата виден после отключения кабины");
+            Assert.That(System.Array.Exists(visibleTexts, text => text.text.Contains("ПОРАЖЕНИЕ") && text.GetComponent<MeshRenderer>().enabled), Is.True, "Текст результата виден после отключения кабины");
             Assert.That(game.State, Is.EqualTo(GameState.Results));
             Assert.That(UnityEngine.Object.FindAnyObjectByType<SegmentManager>().Halted, Is.True, "перегон остановлен, респавна нет");
             Assert.That(UnityEngine.Object.FindAnyObjectByType<MotionPlatformAdapter>().NeutralRequested, Is.True, "FutuRift в нейтрали");

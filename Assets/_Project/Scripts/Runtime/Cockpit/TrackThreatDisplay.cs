@@ -53,7 +53,13 @@ namespace LastTrain.Cockpit
             var visible = NearestDistance <= range;
             if (lamp != null && lamp.enabled)
             {
-                var mode = !visible ? LampMode.Off : NearestDistance <= dangerDistance ? LampMode.Blink : LampMode.On;
+                var mode = LampMode.Off;
+                if (visible)
+                {
+                    mode = LampMode.On;
+                    if (NearestDistance <= dangerDistance)
+                        mode = LampMode.Blink;
+                }
                 if (lamp.Mode != mode)
                     lamp.SetMode(mode);
             }

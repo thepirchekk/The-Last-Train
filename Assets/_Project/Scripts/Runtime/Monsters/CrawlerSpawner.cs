@@ -80,8 +80,11 @@ namespace LastTrain.Monsters
             if (train.Distance < startAfterDistance || (_context.Hull != null && _context.Hull.IsDestroyed))
                 return false;
             var game = GameManager.Instance;
-            return game == null || game.State is GameState.Driving or GameState.StationStop;
+            return (game == null || game.State == GameState.Driving) && InTunnel(train.Distance)
+                && InTunnel(train.Distance - 20f);
         }
+
+        bool InTunnel(float distance) => _context.Tunnel == null || _context.Tunnel.IsTunnel(distance, 3f);
 
         void OnCrawlerAttracted()
         {
@@ -93,6 +96,10 @@ namespace LastTrain.Monsters
         /// <summary>Выпустить Ползуна в случайной точке спавна впереди поезда.</summary>
         public MonsterController Spawn(float aggression = 1f)
         {
+            if (_context == null)
+                _context = MonsterContext.FromTrain(train);
+            if (!CanSpawnNow())
+                return null;
             if (spawnPoints == null || !spawnPoints.TryFind(train.Distance + minAhead, train.Distance + maxAhead, out var point))
                 return null;
             return SpawnAt(point.distance, point.Lateral, point.Height, aggression);
@@ -100,8 +107,13 @@ namespace LastTrain.Monsters
 
         public MonsterController SpawnAt(float distance, float lateral, float height, float aggression = 1f)
         {
-            _context ??= MonsterContext.FromTrain(train);
+            if (_context == null)
+                _context = MonsterContext.FromTrain(train);
+            if (!CanSpawnNow() || !InTunnel(distance) || pool == null)
+                return null;
             var go = pool.Get(Vector3.zero, Quaternion.identity);
+            if (go == null)
+                return null;
             var monster = go.GetComponent<MonsterController>();
             monster.Activate(crawlerConfig, _context, distance, lateral, height, aggression);
             monster.Despawned += OnDespawned;
