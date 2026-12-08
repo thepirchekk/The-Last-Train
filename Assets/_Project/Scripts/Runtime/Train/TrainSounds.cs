@@ -2,134 +2,112 @@ using UnityEngine;
 
 namespace LastTrain.Train
 {
-    /// <summary>Записи разгона, хода и торможения по состоянию поезда.</summary>
+    /// <summary>Разгон зависит от ускорения; ход, колёса и стоянка звучат отдельными слоями.</summary>
     public sealed class TrainSounds : MonoBehaviour
     {
-        const float WheelMinSpeedKmh = 15f;
-
         [SerializeField] TrainController train;
         [SerializeField] AudioSource wheels;
         [SerializeField] AudioSource departure;
         [SerializeField] AudioSource brakes;
         [SerializeField] AudioClip brakeStart;
-        [SerializeField] AudioClip brakeLoop;
-        [SerializeField, Min(0f)] float wheelDelay = 2f;
+        [SerializeField] AudioClip cruiseLoop;
+        [SerializeField] AudioClip stationaryLoop;
 
-        bool _moving;
+        AudioSource _cruise;
+        AudioSource _stationary;
+        bool _accelerating;
         bool _braking;
-        float _movingTime;
-        AudioClip _smoothedBrakeLoop;
+        bool _cruiseEstablished;
 
         void Awake()
         {
             if (train == null)
                 train = GetComponentInParent<TrainController>();
+            _cruise = CreateLoop("Running motor", cruiseLoop, 0.55f);
+            _stationary = CreateLoop("Stationary motor", stationaryLoop, 0.45f);
+        }
+
+        AudioSource CreateLoop(string label, AudioClip clip, float volume)
+        {
+            var child = new GameObject(label);
+            child.transform.SetParent(transform, false);
+            var source = child.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = true;
+            source.clip = clip;
+            source.volume = volume;
+            if (wheels != null)
+            {
+                source.outputAudioMixerGroup = wheels.outputAudioMixerGroup;
+                source.spatialBlend = wheels.spatialBlend;
+                source.rolloffMode = wheels.rolloffMode;
+                source.minDistance = wheels.minDistance;
+                source.maxDistance = wheels.maxDistance;
+            }
+            return source;
         }
 
         void Update()
         {
-            if (train == null || AudioListener.pause)
+            if (train == null || AudioListener.pause || Time.timeScale <= 0f)
                 return;
 
-            var moving = !train.IsStopped;
-            var braking = moving && (train.Notch < ThrottleNotch.Neutral ||
+            bool moving = !train.IsStopped;
+            bool braking = moving && (train.Notch < ThrottleNotch.Neutral ||
                 train.ProtectionBraking || train.DeadmanBraking || train.ForceBrake);
+            // Hysteresis prevents repeated starts near zero acceleration.
+            bool accelerating = moving && !braking && train.Notch > ThrottleNotch.Neutral
+                && train.Acceleration > (_accelerating ? 0.03f : 0.08f);
 
-            _movingTime = moving ? _movingTime + Time.deltaTime : 0f;
+            if (!moving)
+                _cruiseEstablished = false;
+            else if (!accelerating)
+                _cruiseEstablished = true;
+
+            SetLoop(wheels, moving);
+            SetLoop(_stationary, !moving);
+            // Once normal running begins, keep it under any subsequent acceleration.
+            SetLoop(_cruise, moving && _cruiseEstablished);
             if (departure != null)
             {
-                if (moving && !_moving && !braking)
+                float fullAcceleration = 1.1f;
+                if (train.Config != null && train.Config.tractionAccelerations != null)
+                    foreach (float a in train.Config.tractionAccelerations)
+                        fullAcceleration = Mathf.Max(fullAcceleration, a);
+                float target = Mathf.Lerp(0.9f, 1.18f,
+                    Mathf.Clamp01(train.Acceleration / fullAcceleration));
+                departure.pitch = Mathf.Lerp(departure.pitch, target, 1f - Mathf.Exp(-Time.deltaTime / 0.3f));
+                departure.loop = false;
+                if (accelerating && !_accelerating)
                     departure.Play();
-                else if (!moving || braking)
+                else if (!accelerating)
                     Stop(departure);
             }
 
-            SetWheelLoop(moving && train.SpeedKmh >= WheelMinSpeedKmh && _movingTime >= wheelDelay);
-            UpdateBrakes(braking);
-            _moving = moving;
+            if (brakes != null)
+            {
+                brakes.loop = false;
+                brakes.pitch = 1f;
+                if (braking && !_braking && brakeStart != null)
+                {
+                    brakes.clip = brakeStart;
+                    brakes.Play();
+                }
+                else if (!braking)
+                    Stop(brakes);
+                // No restart when the recording ends during prolonged braking.
+            }
+            _accelerating = accelerating;
             _braking = braking;
         }
 
-        void SetWheelLoop(bool playing)
+        static void SetLoop(AudioSource source, bool playing)
         {
-            if (wheels == null)
-                return;
-            if (!playing)
-                Stop(wheels);
-            else if (!wheels.isPlaying && wheels.clip != null)
-            {
-                wheels.loop = true;
-                wheels.Play();
-            }
-        }
-
-        void UpdateBrakes(bool braking)
-        {
-            if (brakes == null)
-                return;
-            if (!braking)
-            {
-                Stop(brakes);
-                return;
-            }
-
-            if (!_braking && brakeStart != null)
-            {
-                brakes.clip = brakeStart;
-                brakes.pitch = 1f;
-                brakes.loop = false;
-                brakes.Play();
-            }
-            else if (!brakes.isPlaying && brakeLoop != null)
-            {
-                if (_smoothedBrakeLoop == null)
-                    _smoothedBrakeLoop = CreateSmoothedBrakeLoop(brakeLoop);
-                brakes.clip = _smoothedBrakeLoop != null ? _smoothedBrakeLoop : brakeLoop;
-                brakes.loop = true;
-                brakes.Play();
-            }
-
-            if (brakes.loop)
-                brakes.pitch = Mathf.Lerp(0.92f, 1.04f, Mathf.Clamp01(train.SpeedKmh / 70f));
-        }
-
-        static AudioClip CreateSmoothedBrakeLoop(AudioClip clip)
-        {
-            int channels = clip.channels;
-            int overlap = Mathf.Min(Mathf.RoundToInt(0.12f * clip.frequency), clip.samples / 4);
-            if (overlap < 2)
-                return null;
-
-            var samples = new float[clip.samples * channels];
-            if (!clip.GetData(samples, 0))
-                return null;
-
-            // Overlap the tail with the head. At the wrap, playback continues
-            // with the very next frame after the faded-in head.
-            int loopFrames = clip.samples - overlap;
-            int bodyFrames = loopFrames - overlap;
-            var loop = new float[loopFrames * channels];
-            System.Array.Copy(samples, overlap * channels, loop, 0, bodyFrames * channels);
-            for (int frame = 0; frame < overlap; frame++)
-            {
-                float blend = Mathf.SmoothStep(0f, 1f, frame / (float)(overlap - 1));
-                for (int channel = 0; channel < channels; channel++)
-                {
-                    int head = frame * channels + channel;
-                    int tail = loopFrames * channels + head;
-                    loop[bodyFrames * channels + head] = Mathf.Lerp(samples[tail], samples[head], blend);
-                }
-            }
-
-            var smoothed = AudioClip.Create(clip.name + " (smoothed)", loopFrames, channels, clip.frequency, false);
-            smoothed.SetData(loop, 0);
-            return smoothed;
-        }
-
-        void OnDestroy()
-        {
-            if (_smoothedBrakeLoop != null)
-                Destroy(_smoothedBrakeLoop);
+            if (source == null) return;
+            source.loop = true;
+            source.pitch = 1f;
+            if (!playing) Stop(source);
+            else if (!source.isPlaying && source.clip != null) source.Play();
         }
 
         void OnDisable()
@@ -137,15 +115,14 @@ namespace LastTrain.Train
             Stop(departure);
             Stop(wheels);
             Stop(brakes);
-            _moving = false;
-            _braking = false;
-            _movingTime = 0f;
+            Stop(_cruise);
+            Stop(_stationary);
+            _accelerating = _braking = _cruiseEstablished = false;
         }
 
         static void Stop(AudioSource source)
         {
-            if (source != null && source.isPlaying)
-                source.Stop();
+            if (source != null && source.isPlaying) source.Stop();
         }
     }
 }

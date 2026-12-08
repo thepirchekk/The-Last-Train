@@ -15,7 +15,7 @@ MonoBehaviour:
   maxPitch: 10
   maxRoll: 8
   maxAngularSpeed: 20
-  pitchPerAcceleration: 4
+  pitchPerAcceleration: 7
   rollPerLateralAcceleration: 5.3
   smoothingTime: 0.25
   returnToNeutralSpeed: 10

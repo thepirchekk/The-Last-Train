@@ -63,7 +63,8 @@ namespace LastTrain.EditorTools
             so.FindProperty("departure").objectReferenceValue = departure;
             so.FindProperty("brakes").objectReferenceValue = brakes;
             so.FindProperty("brakeStart").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/brake-start.mp3");
-            so.FindProperty("brakeLoop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/brake-loop.mp3");
+            so.FindProperty("cruiseLoop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/train-running.mp3");
+            so.FindProperty("stationaryLoop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<AudioClip>(ProjectPaths.Audio + "/train-stationary.mp3");
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 

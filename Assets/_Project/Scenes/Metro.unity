@@ -938,7 +938,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: b99ed5e275c7a3441b4e5641033190a6, type: 2}
-  stopDistance: 5906.829
+  stopDistance: 5919.041
   approachZone: 120
   nameSigns:
   - {fileID: 1402673135}
@@ -4777,6 +4777,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 67748369}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &68181707
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 68181708}
+  m_Layer: 0
+  m_Name: Curved tunnel upgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &68181708
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68181707}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &69569005
 GameObject:
   m_ObjectHideFlags: 0
@@ -8766,232 +8797,232 @@ MonoBehaviour:
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.Monsters.MonsterSpawnPoints
   track: {fileID: 227606405}
   points:
-  - distance: 80
+  - distance: 79.999985
     side: -1
     ceiling: 0
-  - distance: 167.12285
+  - distance: 167.12283
     side: 1
     ceiling: 0
-  - distance: 416.96906
+  - distance: 417.85822
     side: -1
     ceiling: 0
-  - distance: 497.74524
-    side: 1
-    ceiling: 1
-  - distance: 584.70386
-    side: -1
-    ceiling: 0
-  - distance: 692.24536
-    side: 1
-    ceiling: 0
-  - distance: 800.5389
-    side: -1
-    ceiling: 0
-  - distance: 874.1789
+  - distance: 499.39136
     side: 1
     ceiling: 1
-  - distance: 1074.7767
+  - distance: 586.7036
     side: -1
     ceiling: 0
-  - distance: 1164.5265
+  - distance: 694.54126
     side: 1
     ceiling: 0
-  - distance: 1267.3152
+  - distance: 804.0626
     side: -1
     ceiling: 0
-  - distance: 1343.3876
-    side: 1
-    ceiling: 1
-  - distance: 1424.6635
-    side: -1
-    ceiling: 0
-  - distance: 1520.7057
-    side: 1
-    ceiling: 0
-  - distance: 1816.3761
-    side: -1
-    ceiling: 0
-  - distance: 1918.3535
+  - distance: 878.80786
     side: 1
     ceiling: 1
-  - distance: 1988.8633
+  - distance: 1079.4834
     side: -1
     ceiling: 0
-  - distance: 2061.1064
+  - distance: 1169.2334
     side: 1
     ceiling: 0
-  - distance: 2151.6243
+  - distance: 1272.0222
     side: -1
     ceiling: 0
-  - distance: 2228.6938
-    side: 1
-    ceiling: 1
-  - distance: 2501.447
-    side: -1
-    ceiling: 0
-  - distance: 2582.0107
-    side: 1
-    ceiling: 0
-  - distance: 2653.32
-    side: -1
-    ceiling: 0
-  - distance: 2736.494
+  - distance: 1348.0945
     side: 1
     ceiling: 1
-  - distance: 2826.8828
+  - distance: 1429.3708
     side: -1
     ceiling: 0
-  - distance: 2929.8423
+  - distance: 1525.4128
     side: 1
     ceiling: 0
-  - distance: 3216.4731
+  - distance: 1821.6475
     side: -1
     ceiling: 0
-  - distance: 3292.5933
-    side: 1
-    ceiling: 1
-  - distance: 3382.015
-    side: -1
-    ceiling: 0
-  - distance: 3472.5947
-    side: 1
-    ceiling: 0
-  - distance: 3577.9712
-    side: -1
-    ceiling: 0
-  - distance: 3650.6785
+  - distance: 1924.1963
     side: 1
     ceiling: 1
-  - distance: 3896.6409
+  - distance: 1994.8447
     side: -1
     ceiling: 0
-  - distance: 3978.3179
+  - distance: 2067.1646
     side: 1
     ceiling: 0
-  - distance: 4074.4067
+  - distance: 2158.2485
     side: -1
     ceiling: 0
-  - distance: 4173.2275
-    side: 1
-    ceiling: 1
-  - distance: 4259.194
-    side: -1
-    ceiling: 0
-  - distance: 4353.122
-    side: 1
-    ceiling: 0
-  - distance: 4598.826
-    side: -1
-    ceiling: 0
-  - distance: 4699.8276
+  - distance: 2236.1064
     side: 1
     ceiling: 1
-  - distance: 4776.2534
+  - distance: 2509.4268
     side: -1
     ceiling: 0
-  - distance: 4859.114
+  - distance: 2589.9912
     side: 1
     ceiling: 0
-  - distance: 4968.993
+  - distance: 2661.3003
     side: -1
     ceiling: 0
-  - distance: 5053.8726
-    side: 1
-    ceiling: 1
-  - distance: 5266.9653
-    side: -1
-    ceiling: 0
-  - distance: 5372.8516
-    side: 1
-    ceiling: 0
-  - distance: 5481.0303
-    side: -1
-    ceiling: 0
-  - distance: 5581.113
+  - distance: 2744.474
     side: 1
     ceiling: 1
-  - distance: 5678.091
+  - distance: 2834.8633
     side: -1
     ceiling: 0
-  - distance: 5785.075
+  - distance: 2937.8223
     side: 1
     ceiling: 0
-  - distance: 5958.851
+  - distance: 3224.7588
     side: -1
     ceiling: 0
-  - distance: 6032.791
-    side: 1
-    ceiling: 1
-  - distance: 6125.889
-    side: -1
-    ceiling: 0
-  - distance: 6220.111
-    side: 1
-    ceiling: 0
-  - distance: 6304.771
-    side: -1
-    ceiling: 0
-  - distance: 6379.927
+  - distance: 3301.1206
     side: 1
     ceiling: 1
-  - distance: 6456.5474
+  - distance: 3390.6523
     side: -1
     ceiling: 0
-  - distance: 6733.554
+  - distance: 3481.3208
     side: 1
     ceiling: 0
-  - distance: 6818.956
+  - distance: 3587.2559
     side: -1
     ceiling: 0
-  - distance: 6920.81
-    side: 1
-    ceiling: 1
-  - distance: 7022.3223
-    side: -1
-    ceiling: 0
-  - distance: 7101.163
-    side: 1
-    ceiling: 0
-  - distance: 7192.1436
-    side: -1
-    ceiling: 0
-  - distance: 7403.2334
+  - distance: 3660.5376
     side: 1
     ceiling: 1
-  - distance: 7476.1816
+  - distance: 3906.7397
     side: -1
     ceiling: 0
-  - distance: 7555.7026
+  - distance: 3988.416
     side: 1
     ceiling: 0
-  - distance: 7650.5786
+  - distance: 4084.5059
     side: -1
     ceiling: 0
-  - distance: 7755.525
-    side: 1
-    ceiling: 1
-  - distance: 7854.9126
-    side: -1
-    ceiling: 0
-  - distance: 8045.2373
-    side: 1
-    ceiling: 0
-  - distance: 8123.9253
-    side: -1
-    ceiling: 0
-  - distance: 8210.458
+  - distance: 4183.328
     side: 1
     ceiling: 1
-  - distance: 8288.772
+  - distance: 4269.294
     side: -1
     ceiling: 0
-  - distance: 8382.907
+  - distance: 4363.2256
     side: 1
     ceiling: 0
-  - distance: 8477.601
+  - distance: 4608.925
     side: -1
     ceiling: 0
-  - distance: 8584.798
+  - distance: 4709.9277
+    side: 1
+    ceiling: 1
+  - distance: 4786.3535
+    side: -1
+    ceiling: 0
+  - distance: 4869.214
+    side: 1
+    ceiling: 0
+  - distance: 4979.0938
+    side: -1
+    ceiling: 0
+  - distance: 5063.9727
+    side: 1
+    ceiling: 1
+  - distance: 5277.2295
+    side: -1
+    ceiling: 0
+  - distance: 5383.868
+    side: 1
+    ceiling: 0
+  - distance: 5492.493
+    side: -1
+    ceiling: 0
+  - distance: 5592.621
+    side: 1
+    ceiling: 1
+  - distance: 5689.84
+    side: -1
+    ceiling: 0
+  - distance: 5797.2637
+    side: 1
+    ceiling: 0
+  - distance: 5971.0625
+    side: -1
+    ceiling: 0
+  - distance: 6045.003
+    side: 1
+    ceiling: 1
+  - distance: 6138.1016
+    side: -1
+    ceiling: 0
+  - distance: 6232.3213
+    side: 1
+    ceiling: 0
+  - distance: 6316.9824
+    side: -1
+    ceiling: 0
+  - distance: 6392.1387
+    side: 1
+    ceiling: 1
+  - distance: 6468.758
+    side: -1
+    ceiling: 0
+  - distance: 6747.1064
+    side: 1
+    ceiling: 0
+  - distance: 6833.5273
+    side: -1
+    ceiling: 0
+  - distance: 6935.8047
+    side: 1
+    ceiling: 1
+  - distance: 7037.626
+    side: -1
+    ceiling: 0
+  - distance: 7117.1387
+    side: 1
+    ceiling: 0
+  - distance: 7209.037
+    side: -1
+    ceiling: 0
+  - distance: 7420.13
+    side: 1
+    ceiling: 1
+  - distance: 7493.077
+    side: -1
+    ceiling: 0
+  - distance: 7572.5986
+    side: 1
+    ceiling: 0
+  - distance: 7667.4736
+    side: -1
+    ceiling: 0
+  - distance: 7772.421
+    side: 1
+    ceiling: 1
+  - distance: 7871.8086
+    side: -1
+    ceiling: 0
+  - distance: 8062.13
+    side: 1
+    ceiling: 0
+  - distance: 8140.8213
+    side: -1
+    ceiling: 0
+  - distance: 8227.361
+    side: 1
+    ceiling: 1
+  - distance: 8305.676
+    side: -1
+    ceiling: 0
+  - distance: 8399.8125
+    side: 1
+    ceiling: 0
+  - distance: 8494.504
+    side: -1
+    ceiling: 0
+  - distance: 8601.699
     side: 1
     ceiling: 1
 --- !u!4 &101737348
@@ -16171,7 +16202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 47bcd1ba8af1e0c4c800bf93dea8ae79, type: 2}
-  stopDistance: 3805.4214
+  stopDistance: 3815.5186
   approachZone: 120
   nameSigns:
   - {fileID: 1561714581}
@@ -18437,23 +18468,23 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: -8
+        x: -32
         y: 1
         z: 607.5
       TangentIn:
-        x: -0
-        y: -0
-        z: -90.813805
+        x: 0
+        y: 0
+        z: -90.75639
       TangentOut:
         x: 0
         y: 0
-        z: 90.872406
+        z: 90.929504
       Rotation:
         value:
-          x: 0
-          y: 0.007324657
-          z: 0
-          w: 0.9999732
+          x: -0.00075396535
+          y: 0.007173501
+          z: -0.104525745
+          w: 0.99449605
     - Position:
         x: 8
         y: 1
@@ -18545,23 +18576,23 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: -11
+        x: -31
         y: 1
         z: 2007.5
       TangentIn:
-        x: -0
-        y: -0
-        z: -90.81806
+        x: 0
+        y: 0
+        z: -90.757805
       TangentOut:
         x: 0
         y: 0
-        z: 90.879135
+        z: 90.93907
       Rotation:
         value:
-          x: 0
-          y: 0.009160825
-          z: 0
-          w: 0.99995804
+          x: -0.0009473798
+          y: 0.009013717
+          z: -0.10452418
+          w: 0.99448115
     - Position:
         x: 4
         y: 1
@@ -18653,23 +18684,23 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: -9
+        x: -25
         y: 1
         z: 3407.5
       TangentIn:
-        x: -0
-        y: -0
-        z: -90.829056
+        x: 0
+        y: 0
+        z: -90.76112
       TangentOut:
         x: 0
         y: 0
-        z: 90.897484
+        z: 90.96497
       Rotation:
         value:
-          x: 0
-          y: 0.012829815
-          z: 0
-          w: 0.99991775
+          x: -0.0013319158
+          y: 0.012672333
+          z: -0.104519986
+          w: 0.9944412
     - Position:
         x: 6
         y: 1
@@ -18815,23 +18846,23 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 10
+        x: 26
         y: 1
         z: 5507.5
       TangentIn:
-        x: -0
-        y: -0
-        z: -90.884636
+        x: 0
+        y: 0
+        z: -90.94254
       TangentOut:
         x: 0
         y: 0
-        z: 90.82598
+        z: 90.7678
       Rotation:
         value:
-          x: 0
-          y: 0.010997705
-          z: 0
-          w: 0.9999396
+          x: 0.0011417144
+          y: 0.010862687
+          z: 0.104522236
+          w: 0.9944626
     - Position:
         x: 8
         y: 1
@@ -18923,23 +18954,23 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 11
+        x: 35
         y: 1
         z: 6907.5
       TangentIn:
-        x: -0
-        y: -0
-        z: -90.8852
+        x: 0
+        y: 0
+        z: -90.956505
       TangentOut:
         x: 0
         y: 0
-        z: 90.811966
+        z: 90.74013
       Rotation:
         value:
-          x: 0
-          y: 0.009155411
-          z: 0
-          w: 0.99995816
+          x: 0.0009424177
+          y: 0.0089665055
+          z: 0.10452422
+          w: 0.9944815
     - Position:
         x: 4
         y: 1
@@ -19113,6 +19144,36 @@ MonoBehaviour:
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
+    - Mode: 4
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 4
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 4
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
+    - Mode: 3
+      Tension: 0.5
     - Mode: 0
       Tension: 0.5
     - Mode: 3
@@ -19125,7 +19186,7 @@ MonoBehaviour:
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
-    - Mode: 0
+    - Mode: 4
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
@@ -19137,37 +19198,7 @@ MonoBehaviour:
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 3
-      Tension: 0.5
-    - Mode: 0
+    - Mode: 4
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
@@ -24284,7 +24315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 5269a5446a328d843b2494899cf7bca4, type: 2}
-  stopDistance: 4505.868
+  stopDistance: 4515.9697
   approachZone: 120
   nameSigns:
   - {fileID: 922601438}
@@ -26162,7 +26193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 2a6de8dfc1a2bc94486575f6eb1d64c3, type: 2}
-  stopDistance: 8008.542
+  stopDistance: 8025.4385
   approachZone: 120
   nameSigns:
   - {fileID: 978829663}
@@ -31676,7 +31707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: a3985134c43d9724a8a7bfe32fbddf47, type: 2}
-  stopDistance: 2404.2856
+  stopDistance: 2412.266
   approachZone: 120
   nameSigns:
   - {fileID: 920793101}
@@ -65580,8 +65611,8 @@ MonoBehaviour:
   departure: {fileID: 1690318514}
   brakes: {fileID: 518354026}
   brakeStart: {fileID: 8300000, guid: 5c159398909d4859923729ad8434d49f, type: 3}
-  brakeLoop: {fileID: 8300000, guid: 60f077bf431a4295a71c8b39d86076b2, type: 3}
-  wheelDelay: 2
+  cruiseLoop: {fileID: 8300000, guid: 31f1cfb004bd48c393454c160c0a4550, type: 3}
+  stationaryLoop: {fileID: 8300000, guid: df1708d6163849a88106d07b1a293a36, type: 3}
 --- !u!1001 &857294422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68494,7 +68525,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 618c7d75f2fbcc4489e065e28a96a688, type: 2}
-  stopDistance: 5206.4375
+  stopDistance: 5216.537
   approachZone: 120
   nameSigns:
   - {fileID: 142407074}
@@ -82249,7 +82280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: d809dde4f7d862c41a4efb5e73ae47c7, type: 2}
-  stopDistance: 1003.1935
+  stopDistance: 1007.9004
   approachZone: 120
   nameSigns:
   - {fileID: 1268917877}
@@ -86078,7 +86109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 2e8d19fcf1d4c36408a23cfc4436798b, type: 2}
-  stopDistance: 1703.7795
+  stopDistance: 1708.4873
   approachZone: 120
   nameSigns:
   - {fileID: 819664115}
@@ -94908,7 +94939,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 30fbde1aa8659304aa15d906642737e5, type: 2}
-  stopDistance: 302.54297
+  stopDistance: 302.5429
   approachZone: 120
   nameSigns:
   - {fileID: 732479698}
@@ -115634,7 +115665,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 1e0d080cd9df0fb4b8bb63116c14ec4a, type: 2}
-  stopDistance: 3104.9966
+  stopDistance: 3112.9766
   approachZone: 120
   nameSigns:
   - {fileID: 551981352}
@@ -120692,7 +120723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: fc9d9f37f1f2a3e48acd3b7a39842f0c, type: 2}
-  stopDistance: 6607.4004
+  stopDistance: 6619.6113
   approachZone: 120
   nameSigns:
   - {fileID: 83395520}
@@ -132381,7 +132412,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 9eacecf903c0c9d43b89bdb7a12c2459, type: 2}
-  stopDistance: 7308.0986
+  stopDistance: 7324.995
   approachZone: 120
   nameSigns:
   - {fileID: 993687900}
@@ -136322,7 +136353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LastTrain.Runtime::LastTrain.World.StationController
   config: {fileID: 11400000, guid: 5bc6e280f5416e54299ea7e7dd8e32e1, type: 2}
-  stopDistance: 8708.768
+  stopDistance: 8725.672
   approachZone: 120
   nameSigns:
   - {fileID: 1840786783}
@@ -152313,3 +152344,4 @@ SceneRoots:
   - {fileID: 1968728013}
   - {fileID: 2000959292}
   - {fileID: 600481143}
+  - {fileID: 68181708}
